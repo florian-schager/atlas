@@ -1,5 +1,5 @@
 id: ec-davies23-lll
-title: Improved Lovász local lemma
+title: Improved Lovász Local Lemma
 problem: edge-coloring
 colors:
   latex: (1+\varepsilon)\Delta

@@ -1,0 +1,19 @@
+id: lll-cps14-sublogarithmic
+title: Resampling and dangerous components
+problem: lll
+criterion:
+  class: exponential
+  latex: 4ep \cdot 2^{d} d^{4} < 1
+bound: upper
+model: LOCAL
+randomness: randomized
+graph_class: general
+runtime:
+  latex: \mathcal{O}(\log_{1/z} n / \log\log_{1/z} n)
+  expr: O(log(n) / log(log(n)))
+year: 2014
+sources:
+- paper: cps14
+  reference: Corollary 3.13
+comments: z = 4ep·2^d·d⁴; proof deferred to the full version
+status: pending

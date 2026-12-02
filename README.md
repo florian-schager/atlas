@@ -12,9 +12,11 @@ graph algorithms, with the state of the art highlighted for every range of the m
 - network decomposition
 - degree splitting (directed and undirected)
 - sinkless orientation
+- the distributed Lovász Local Lemma (LLL)
 
 Every result records its runtime, the model (LOCAL or CONGEST), whether it is deterministic or randomized, the
-graph class and assumptions it needs, the number of colors (for colorings), and the theorem in the paper it comes
+graph class and assumptions it needs, the number of colors (for colorings) or the class of criterion (for the
+LLL: any, exponential, polynomial or the optimal ep(d+1) < 1), and the theorem in the paper it comes
 from, with a link to it where possible. The site also lists the reductions between the problems and a
 bibliography of all papers, and overviews of the LOCAL and CONGEST models compare the best lower and upper bound of every
 problem for a chosen regime of Δ and classify the gap between them.
@@ -77,6 +79,8 @@ Conventions:
   and the site shows a warning next to it.
 - `public_url` on a paper points to a freely accessible version (preferably arXiv) and is left out if none is
   known.
+- `status` of a result or reduction is `approved`, `pending` (not yet reviewed) or `rejected`. The site only
+  shows approved entries; the others are bundled only for review (see below).
 
 ## Running the site locally
 
@@ -88,13 +92,22 @@ python -m venv .venv
 source .venv/bin/activate        # on Windows: .venv\Scripts\activate
 pip install -r requirements.txt
 python scripts/validate.py       # check every entry against its schema and the references between entries
-python scripts/build_site.py     # bundle data/ into site/data.js
-python scripts/serve.py          # serve the site at http://localhost:8765
+python scripts/serve.py          # bundle data/ into site/data.js and serve the site at http://localhost:8765
 ```
+
+`scripts/serve.py` rebuilds the site when it starts and again on the next page load after a file in `data/` or a
+front-end file (`app.js`, `style.css`, ...) changed, so edits show up on reload. To bundle the data without
+serving it, run `python scripts/build_site.py`.
 
 When served by `scripts/serve.py`, the site shows **Edit** buttons instead of **Report an issue**: they open forms
 that check the entry and write it back to `data/`. `scripts/link_theorems.py` adds links to theorems in the HTML
 versions of papers on arXiv.
+
+To review pending and rejected entries, start the server with `--include-unapproved` (e.g.
+`python scripts/serve.py 8770 --include-unapproved`). The edit forms then mark each entry's status; rejected
+entries are greyed out and never count as state of the art. This writes the unapproved entries into
+`site/data.js`, so rebuild without the flag (or restart the server without it) before committing. Run only one
+server at a time: all of them write the same `site/data.js`.
 
 ## Maintainer
 

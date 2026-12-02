@@ -1,6 +1,9 @@
 """Bundle the YAML entries in data/ into site/data.js for the static front-end.
 
-Usage: python scripts/build_site.py
+Usage: python scripts/build_site.py [--include-unapproved]
+
+With --include-unapproved, pending and rejected results and reductions are bundled too, to review them with the
+edit form (which marks each result's status). Do not deploy a site built this way.
 
 References are resolved here (author names, venue names, earliest year of a paper),
 so the front-end only has to render. The output is a plain script that sets
@@ -9,13 +12,14 @@ window.ATLAS_DATA, which also works when the page is opened directly from disk.
 import hashlib
 import json
 import re
+import sys
 from pathlib import Path
 
 import yaml
 
 ROOT = Path(__file__).resolve().parent.parent
 PROBLEM_ORDER = ["maximal-matching", "mis", "vertex-coloring", "edge-coloring", "network-decomposition",
-                 "degree-splitting", "sinkless-orientation"]
+                 "degree-splitting", "sinkless-orientation", "lll"]
 
 
 def load(folder):
@@ -52,10 +56,11 @@ def main():
         }
 
     out_results = sorted(results.values(), key=lambda r: (r["year"], r["id"]))
-    out_results = [r for r in out_results if r.get("status") == "approved"]
+    shown = {"approved", "pending", "rejected"} if "--include-unapproved" in sys.argv[1:] else {"approved"}
+    out_results = [r for r in out_results if r.get("status") in shown]
 
     out_reductions = sorted(
-        (r for r in reductions.values() if r.get("status") == "approved"),
+        (r for r in reductions.values() if r.get("status") in shown),
         key=lambda r: (PROBLEM_ORDER.index(r["from"]["problem"]), PROBLEM_ORDER.index(r["to"]["problem"]), r["id"]))
 
     bundle = {

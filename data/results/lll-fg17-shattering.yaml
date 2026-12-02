@@ -1,0 +1,19 @@
+id: lll-fg17-shattering
+title: Shattering
+problem: lll
+criterion:
+  class: polynomial
+  latex: p(ed)^{4\lambda} < 1,\ \lambda \geq 8
+bound: upper
+model: LOCAL
+randomness: randomized
+graph_class: general
+runtime:
+  latex: \mathcal{O}(d^{2}) + \lambda \cdot \log^{1/\lambda} n \cdot 2^{\mathcal{O}(\sqrt{\log\log n})}
+  expr: O(Delta^2) + lambda * log(n)^(1/lambda) * 2^(O(sqrt(log(log(n)))))
+year: 2017
+sources:
+- paper: fg17
+  reference: Theorem 3.1
+  url: https://arxiv.org/html/1705.04840v2#S3.Thmtheorem1
+status: pending

@@ -11,8 +11,6 @@
   --color-1: #b4462a;
   --color-2: #2f6aa3;
   --color-3: #3f8a4f;
-  --chip-det: #e6edf5;
-  --chip-det-text: #284a6e;
   --chip-rand: #efe7f4;
   --chip-rand-text: #5b3474;
   --row-hover: #f5f3ee;
@@ -71,8 +69,6 @@
     --color-1: #e57a5c;
     --color-2: #6aa6e0;
     --color-3: #74c085;
-    --chip-det: #1f2c3a;
-    --chip-det-text: #a9c6e6;
     --chip-rand: #2c2234;
     --chip-rand-text: #d2b4e6;
     --row-hover: #24241f;
@@ -472,7 +468,7 @@ h2 { font-family: var(--serif); font-weight: 600; font-size: 1.6rem; margin: 0; 
 }
 .col-best { white-space: nowrap; font-size: 0.9rem; }
 .col-best div + div { margin-top: 4px; }
-.col-best .none { color: var(--muted); }
+.col-best .none, .col-runtime .none { color: var(--muted); }
 .sub.original { font-size: 0.78rem; }
 
 /* Year: as narrow as its content; the "State of the art" label sits in the runtime column. */
@@ -484,9 +480,14 @@ h2 { font-family: var(--serif); font-weight: 600; font-size: 1.6rem; margin: 0; 
 .runtime-xlong { font-size: 0.78em; }
 .col-model { white-space: nowrap; }
 .chip { display: inline-block; font-size: 0.78rem; font-weight: 600; padding: 2px 8px; border-radius: 999px; margin-right: 4px; }
-.chip.deterministic { background: var(--chip-det); color: var(--chip-det-text); }
 .chip.randomized { background: var(--chip-rand); color: var(--chip-rand-text); }
+/* Randomized results show a small die instead of "Rand." (see randomnessChip in app.js). */
+.chip.dice-chip { padding-left: 6px; padding-right: 6px; }
+.chip.dice-chip .dice { vertical-align: -0.22em; }
 .chip.model { background: transparent; border: 1px solid var(--border); color: var(--text); font-weight: 500; }
+a.chip.model { text-decoration: none; }
+a.chip.model:hover { color: var(--accent); border-color: var(--accent); }
+a.chip.model:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 /* The reduction a result is obtained by, e.g. "Line graph" (see .reduction-chips). */
 .chip.via {
   font-weight: 500; color: var(--muted); text-decoration: none; background: transparent; border: 1px dashed var(--edge);
@@ -494,6 +495,7 @@ h2 { font-family: var(--serif); font-weight: 600; font-size: 1.6rem; margin: 0; 
 a.chip.via:hover { color: var(--accent); border-color: var(--accent); }
 a.chip.via:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .sub { display: block; color: var(--muted); font-size: 0.82rem; margin-top: 2px; }
+.col-source { min-width: 17ch; }
 .col-source a, .col-source .label { font-weight: 600; }
 .col-comments { color: var(--muted); min-width: 24ch; max-width: 34ch; }
 .empty { color: var(--muted); margin-top: 16px; }
@@ -556,6 +558,7 @@ a.chip.via:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px
 .swatch-color.color-3 { background: var(--color-3); }
 #colors-filter .katex { font-size: 1em; }
 .col-colors { white-space: nowrap; }
+.col-colors .criterion-line + .criterion-line { margin-top: 2px; }
 /* Filter options without results under the current settings are hidden. */
 .pills button[hidden], .segmented button[hidden] { display: none; }
 
@@ -630,6 +633,14 @@ html:not([data-editable]) .entry-edit, html[data-editable] .entry-report { displ
   color: var(--warn-text); background: var(--warn-bg-hover); border-color: var(--warn-text);
 }
 .bib-edit-btn.entry-report:focus-visible { outline-color: var(--warn-text); }
+
+/* Review status of a result, next to "Edit": only while editing (scripts/serve.py). Rejected results are dimmed. */
+html:not([data-editable]) .status-chip { display: none; }
+.chip.status-chip { font-size: 0.72rem; padding: 1px 7px; margin-right: 6px; vertical-align: middle; border: 1px solid; }
+.chip.status-approved { color: var(--add-text); background: var(--add-bg); border-color: var(--add-border); }
+.chip.status-pending { color: var(--warn-text); background: var(--warn-bg); border-color: var(--warn-border); }
+.chip.status-rejected { color: var(--danger-text); background: var(--danger-bg); border-color: var(--danger-border); }
+html[data-editable] .results-table tbody tr.status-rejected > td:not(.col-edit) { opacity: 0.5; }
 .bib-form.report-form { max-width: 640px; }
 .report-form fieldset { gap: 8px; }
 .report-form legend { margin-bottom: 4px; }

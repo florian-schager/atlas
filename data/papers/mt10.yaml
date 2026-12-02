@@ -1,0 +1,15 @@
+id: mt10
+label: MT, 2010
+title: A constructive proof of the general Lovász Local Lemma
+authors:
+- moser-robin
+- tardos-gabor
+public_url: https://arxiv.org/abs/0903.0544
+versions:
+- type: preprint
+  venue: arxiv
+  year: 2009
+  arxiv: '0903.0544'
+- type: journal
+  venue: jacm
+  year: 2010

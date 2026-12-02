@@ -1,0 +1,14 @@
+id: kuhn09
+label: Kuhn, 2009
+title: 'Local multicoloring algorithms: Computing a nearly-optimal TDMA schedule in constant time'
+authors:
+- kuhn-fabian
+public_url: https://arxiv.org/abs/0902.1868
+versions:
+- type: preprint
+  venue: arxiv
+  year: 2009
+  arxiv: '0902.1868'
+- type: conference
+  venue: stacs
+  year: 2009

@@ -1,0 +1,29 @@
+id: lll-to-network-decomposition-square
+title: Fix variables cluster by cluster
+from:
+  problem: lll
+  criterion:
+    class: polynomial
+    latex: p(ed)^{C} < 1
+to:
+  problem: network-decomposition
+instance:
+  graph: square
+  n:
+    latex: n
+    expr: n
+  Delta:
+    latex: \Delta^{2}
+    expr: Delta^2
+runtime:
+  latex: \mathcal{O}(T + C \cdot (D + 1))
+  expr: O(T) + O(C * (D + 1))
+models:
+- LOCAL
+year: 2017
+sources:
+- paper: fg17
+  reference: Theorem 3.5
+  url: https://arxiv.org/html/1705.04840v2#S3.Thmtheorem5
+comments: of the dependency graph; weak diameter suffices
+status: pending

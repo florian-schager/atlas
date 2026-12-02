@@ -843,7 +843,7 @@ window.ATLAS_DATA = {
   "bfhklrsu16": {
    "id": "bfhklrsu16",
    "label": "BFHKLRSU, 2016",
-   "title": "A lower bound for the distributed Lovász local lemma",
+   "title": "A lower bound for the distributed Lovász Local Lemma",
    "authors": [
     "Sebastian Brandt",
     "Orr Fischer",
@@ -879,7 +879,7 @@ window.ATLAS_DATA = {
    "raw": {
     "id": "bfhklrsu16",
     "label": "BFHKLRSU, 2016",
-    "title": "A lower bound for the distributed Lovász local lemma",
+    "title": "A lower bound for the distributed Lovász Local Lemma",
     "authors": [
      "brandt-sebastian",
      "fischer-orr",
@@ -1135,6 +1135,62 @@ window.ATLAS_DATA = {
     ]
    }
   },
+  "bmu19": {
+   "id": "bmu19",
+   "label": "BMU, 2019",
+   "title": "A sharp threshold phenomenon for the distributed complexity of the Lovász Local Lemma",
+   "authors": [
+    "Sebastian Brandt",
+    "Yannic Maus",
+    "Jara Uitto"
+   ],
+   "sort_key": "brandt-sebastian maus-yannic uitto-jara 2019",
+   "public_url": "https://arxiv.org/abs/1908.06270",
+   "versions": [
+    {
+     "type": "preprint",
+     "venue": "arXiv",
+     "venue_name": "arXiv",
+     "year": 2019,
+     "title": null,
+     "doi": null,
+     "arxiv": "1908.06270"
+    },
+    {
+     "type": "conference",
+     "venue": "PODC",
+     "venue_name": "ACM Symposium on Principles of Distributed Computing",
+     "year": 2019,
+     "title": null,
+     "doi": null,
+     "arxiv": null
+    }
+   ],
+   "raw": {
+    "id": "bmu19",
+    "label": "BMU, 2019",
+    "title": "A sharp threshold phenomenon for the distributed complexity of the Lovász Local Lemma",
+    "authors": [
+     "brandt-sebastian",
+     "maus-yannic",
+     "uitto-jara"
+    ],
+    "public_url": "https://arxiv.org/abs/1908.06270",
+    "versions": [
+     {
+      "type": "preprint",
+      "venue": "arxiv",
+      "year": 2019,
+      "arxiv": "1908.06270"
+     },
+     {
+      "type": "conference",
+      "venue": "podc",
+      "year": 2019
+     }
+    ]
+   }
+  },
   "bmv26": {
    "id": "bmv26",
    "label": "BMV, 2026",
@@ -1330,7 +1386,7 @@ window.ATLAS_DATA = {
   "chlpu18": {
    "id": "chlpu18",
    "label": "CHLPU, 2018",
-   "title": "Distributed edge coloring and a special case of the constructive Lovász local lemma",
+   "title": "Distributed edge coloring and a special case of the constructive Lovász Local Lemma",
    "authors": [
     "Yi-Jun Chang",
     "Qizheng He",
@@ -1372,7 +1428,7 @@ window.ATLAS_DATA = {
    "raw": {
     "id": "chlpu18",
     "label": "CHLPU, 2018",
-    "title": "Distributed edge coloring and a special case of the constructive Lovász local lemma",
+    "title": "Distributed edge coloring and a special case of the constructive Lovász Local Lemma",
     "authors": [
      "chang-yi-jun",
      "he-qizheng",
@@ -1528,6 +1584,63 @@ window.ATLAS_DATA = {
     ]
    }
   },
+  "cps14": {
+   "id": "cps14",
+   "label": "CPS, 2014",
+   "title": "Distributed algorithms for the Lovász Local Lemma and graph coloring",
+   "authors": [
+    "Kai-Min Chung",
+    "Seth Pettie",
+    "Hsin-Hao Su"
+   ],
+   "sort_key": "chung-kai-min pettie-seth su-hsin-hao 2014",
+   "public_url": "https://web.eecs.umich.edu/~pettie/papers/LLL.pdf",
+   "versions": [
+    {
+     "type": "conference",
+     "venue": "PODC",
+     "venue_name": "ACM Symposium on Principles of Distributed Computing",
+     "year": 2014,
+     "title": null,
+     "doi": "10.1145/2611462.2611465",
+     "arxiv": null
+    },
+    {
+     "type": "journal",
+     "venue": "Distrib. Comput.",
+     "venue_name": "Distributed Computing",
+     "year": 2017,
+     "title": null,
+     "doi": "10.1007/s00446-016-0287-6",
+     "arxiv": null
+    }
+   ],
+   "raw": {
+    "id": "cps14",
+    "label": "CPS, 2014",
+    "title": "Distributed algorithms for the Lovász Local Lemma and graph coloring",
+    "authors": [
+     "chung-kai-min",
+     "pettie-seth",
+     "su-hsin-hao"
+    ],
+    "public_url": "https://web.eecs.umich.edu/~pettie/papers/LLL.pdf",
+    "versions": [
+     {
+      "type": "conference",
+      "venue": "podc",
+      "year": 2014,
+      "doi": "10.1145/2611462.2611465"
+     },
+     {
+      "type": "journal",
+      "venue": "distributed-computing",
+      "year": 2017,
+      "doi": "10.1007/s00446-016-0287-6"
+     }
+    ]
+   }
+  },
   "cps17": {
    "id": "cps17",
    "label": "CPS, 2017",
@@ -1641,7 +1754,7 @@ window.ATLAS_DATA = {
   "davies23": {
    "id": "davies23",
    "label": "Davies, 2023",
-   "title": "Improved distributed algorithms for the Lovász local lemma and edge coloring",
+   "title": "Improved distributed algorithms for the Lovász Local Lemma and edge coloring",
    "authors": [
     "Peter Davies-Peck"
    ],
@@ -1670,7 +1783,7 @@ window.ATLAS_DATA = {
    "raw": {
     "id": "davies23",
     "label": "Davies, 2023",
-    "title": "Improved distributed algorithms for the Lovász local lemma and edge coloring",
+    "title": "Improved distributed algorithms for the Lovász Local Lemma and edge coloring",
     "authors": [
      "davies-peck-peter"
     ],
@@ -1818,7 +1931,7 @@ window.ATLAS_DATA = {
   "fg17": {
    "id": "fg17",
    "label": "FG, 2017",
-   "title": "Sublogarithmic distributed algorithms for Lovász local lemma, and the complexity hierarchy",
+   "title": "Sublogarithmic distributed algorithms for Lovász Local Lemma, and the complexity hierarchy",
    "authors": [
     "Manuela Fischer",
     "Mohsen Ghaffari"
@@ -1839,7 +1952,7 @@ window.ATLAS_DATA = {
    "raw": {
     "id": "fg17",
     "label": "FG, 2017",
-    "title": "Sublogarithmic distributed algorithms for Lovász local lemma, and the complexity hierarchy",
+    "title": "Sublogarithmic distributed algorithms for Lovász Local Lemma, and the complexity hierarchy",
     "authors": [
      "fischer-manuela",
      "ghaffari-mohsen"
@@ -3706,6 +3819,58 @@ window.ATLAS_DATA = {
     ]
    }
   },
+  "kuhn09": {
+   "id": "kuhn09",
+   "label": "Kuhn, 2009",
+   "title": "Local multicoloring algorithms: Computing a nearly-optimal TDMA schedule in constant time",
+   "authors": [
+    "Fabian Kuhn"
+   ],
+   "sort_key": "kuhn-fabian 2009",
+   "public_url": "https://arxiv.org/abs/0902.1868",
+   "versions": [
+    {
+     "type": "preprint",
+     "venue": "arXiv",
+     "venue_name": "arXiv",
+     "year": 2009,
+     "title": null,
+     "doi": null,
+     "arxiv": "0902.1868"
+    },
+    {
+     "type": "conference",
+     "venue": "STACS",
+     "venue_name": "Symposium on Theoretical Aspects of Computer Science",
+     "year": 2009,
+     "title": null,
+     "doi": null,
+     "arxiv": null
+    }
+   ],
+   "raw": {
+    "id": "kuhn09",
+    "label": "Kuhn, 2009",
+    "title": "Local multicoloring algorithms: Computing a nearly-optimal TDMA schedule in constant time",
+    "authors": [
+     "kuhn-fabian"
+    ],
+    "public_url": "https://arxiv.org/abs/0902.1868",
+    "versions": [
+     {
+      "type": "preprint",
+      "venue": "arxiv",
+      "year": 2009,
+      "arxiv": "0902.1868"
+     },
+     {
+      "type": "conference",
+      "venue": "stacs",
+      "year": 2009
+     }
+    ]
+   }
+  },
   "kuhn20": {
    "id": "kuhn20",
    "label": "Kuhn, 2020",
@@ -4046,6 +4211,60 @@ window.ATLAS_DATA = {
       "venue": "disc",
       "year": 2026,
       "doi": "10.4230/LIPIcs.DISC.2026.25"
+     }
+    ]
+   }
+  },
+  "mt10": {
+   "id": "mt10",
+   "label": "MT, 2010",
+   "title": "A constructive proof of the general Lovász Local Lemma",
+   "authors": [
+    "Robin A. Moser",
+    "Gábor Tardos"
+   ],
+   "sort_key": "moser-robin tardos-gabor 2009",
+   "public_url": "https://arxiv.org/abs/0903.0544",
+   "versions": [
+    {
+     "type": "preprint",
+     "venue": "arXiv",
+     "venue_name": "arXiv",
+     "year": 2009,
+     "title": null,
+     "doi": null,
+     "arxiv": "0903.0544"
+    },
+    {
+     "type": "journal",
+     "venue": "J. ACM",
+     "venue_name": "Journal of the ACM",
+     "year": 2010,
+     "title": null,
+     "doi": null,
+     "arxiv": null
+    }
+   ],
+   "raw": {
+    "id": "mt10",
+    "label": "MT, 2010",
+    "title": "A constructive proof of the general Lovász Local Lemma",
+    "authors": [
+     "moser-robin",
+     "tardos-gabor"
+    ],
+    "public_url": "https://arxiv.org/abs/0903.0544",
+    "versions": [
+     {
+      "type": "preprint",
+      "venue": "arxiv",
+      "year": 2009,
+      "arxiv": "0903.0544"
+     },
+     {
+      "type": "journal",
+      "venue": "jacm",
+      "year": 2010
      }
     ]
    }
@@ -4994,6 +5213,31 @@ window.ATLAS_DATA = {
    "status": "approved"
   },
   {
+   "id": "vc-linial87-one-round",
+   "title": "Linial's one-round color reduction",
+   "problem": "vertex-coloring",
+   "colors": {
+    "latex": "5\\Delta^{2}\\log n",
+    "expr": "5 * Delta^2 * log(n)"
+   },
+   "bound": "upper",
+   "model": "LOCAL",
+   "randomness": "deterministic",
+   "graph_class": "general",
+   "runtime": {
+    "latex": "1",
+    "expr": "1"
+   },
+   "year": 1987,
+   "sources": [
+    {
+     "paper": "linial87",
+     "reference": "Theorem 4.1 (SICOMP 1992)"
+    }
+   ],
+   "status": "approved"
+  },
+  {
    "id": "mis-aglp89-network-decomposition",
    "title": "MIS via network decomposition",
    "problem": "mis",
@@ -5740,6 +5984,58 @@ window.ATLAS_DATA = {
    "status": "approved"
   },
   {
+   "id": "vc-kw06-logstar",
+   "title": "Random partition and Linial's algorithm",
+   "problem": "vertex-coloring",
+   "colors": {
+    "latex": "\\mathcal{O}(\\Delta \\log n)",
+    "expr": "O(Delta * log(n))"
+   },
+   "bound": "upper",
+   "model": "LOCAL",
+   "randomness": "randomized",
+   "graph_class": "general",
+   "runtime": {
+    "latex": "\\mathcal{O}(\\log^{\\star} n)",
+    "expr": "O(logstar(n))"
+   },
+   "year": 2006,
+   "sources": [
+    {
+     "paper": "kw06",
+     "reference": "Section 6 (before Corollary 6.2)"
+    }
+   ],
+   "comments": "O(Δ²)-coloring in each part of a random partition",
+   "status": "approved"
+  },
+  {
+   "id": "vc-kw06-one-round",
+   "title": "Random partition and one-round color reduction",
+   "problem": "vertex-coloring",
+   "colors": {
+    "latex": "\\mathcal{O}(\\Delta \\log^{2} n)",
+    "expr": "O(Delta * log(n)^2)"
+   },
+   "bound": "upper",
+   "model": "LOCAL",
+   "randomness": "randomized",
+   "graph_class": "general",
+   "runtime": {
+    "latex": "1",
+    "expr": "1"
+   },
+   "year": 2006,
+   "sources": [
+    {
+     "paper": "kw06",
+     "reference": "Theorem 6.1"
+    }
+   ],
+   "comments": "O(Δ log n log m) colors from an m-coloring",
+   "status": "approved"
+  },
+  {
    "id": "vc-kw06-randomized",
    "title": "One-round color reductions",
    "problem": "vertex-coloring",
@@ -5848,6 +6144,63 @@ window.ATLAS_DATA = {
      "paper": "bek09"
     }
    ],
+   "status": "approved"
+  },
+  {
+   "id": "lll-mt10-parallel-resampling",
+   "title": "Parallel resampling via MIS",
+   "problem": "lll",
+   "criterion": {
+    "class": "optimal",
+    "latex": "ep(d+1) < 1"
+   },
+   "bound": "upper",
+   "model": "LOCAL",
+   "randomness": "randomized",
+   "graph_class": "general",
+   "runtime": {
+    "latex": "\\mathcal{O}(\\log n \\cdot \\log_{1/ep(d+1)} n)",
+    "expr": "O(log(n)^2)"
+   },
+   "year": 2009,
+   "sources": [
+    {
+     "paper": "mt10",
+     "reference": "Theorem 1.3",
+     "url": "https://arxiv.org/html/0903.0544v3#S1.Thmtheorem3"
+    },
+    {
+     "paper": "cps14",
+     "reference": "Section 1"
+    }
+   ],
+   "comments": "an MIS of the violated events (Luby) in each resampling round",
+   "status": "pending"
+  },
+  {
+   "id": "vc-kuhn09-multicoloring",
+   "title": "One-shot multicoloring",
+   "problem": "vertex-coloring",
+   "colors": {
+    "latex": "\\mathcal{O}(\\Delta \\log n)",
+    "expr": "O(Delta * log(n))"
+   },
+   "bound": "upper",
+   "model": "LOCAL",
+   "randomness": "randomized",
+   "graph_class": "general",
+   "runtime": {
+    "latex": "1",
+    "expr": "1"
+   },
+   "year": 2009,
+   "sources": [
+    {
+     "paper": "kuhn09",
+     "reference": "Theorem 4.2"
+    }
+   ],
+   "comments": "via multicoloring: each node gets a (1−ε)/(d+1)-fraction of the colors",
    "status": "approved"
   },
   {
@@ -6177,37 +6530,134 @@ window.ATLAS_DATA = {
    "status": "approved"
   },
   {
-   "id": "ds-lb-bfhklrsu16-randomized",
-   "title": "Sinkless orientation",
-   "problem": "degree-splitting",
-   "reduce_to": "so-lb-bfhklrsu16-randomized",
-   "variant": "directed",
-   "discrepancy": {
-    "latex": "\\varepsilon\\Delta",
-    "expr": "eps*Delta"
+   "id": "lll-cps14-local-minima",
+   "title": "Resampling local ID minima",
+   "problem": "lll",
+   "criterion": {
+    "class": "polynomial",
+    "latex": "epd^{2} < 1"
    },
-   "bound": "lower",
+   "bound": "upper",
    "model": "LOCAL",
    "randomness": "randomized",
    "graph_class": "general",
    "runtime": {
-    "latex": "\\Omega(\\log_{\\Delta} \\log n)",
-    "expr": "Omega(log(log(n))/log(Delta))"
+    "latex": "\\mathcal{O}(\\log_{1/epd^{2}} n)",
+    "expr": "O(log(n))"
    },
-   "year": 2015,
+   "year": 2014,
    "sources": [
     {
-     "paper": "bfhklrsu16",
-     "reference": "Corollary 23",
-     "url": "https://arxiv.org/html/1511.00900v1#Thmtheorem23"
-    },
-    {
-     "paper": "ckp16",
-     "reference": "Theorem 4",
-     "url": "https://arxiv.org/html/1602.08166v2#Thmtheorem4"
+     "paper": "cps14",
+     "reference": "Corollary 3.4"
     }
    ],
-   "comments": "any ε < 1",
+   "status": "pending"
+  },
+  {
+   "id": "lll-cps14-sublogarithmic",
+   "title": "Resampling and dangerous components",
+   "problem": "lll",
+   "criterion": {
+    "class": "exponential",
+    "latex": "4ep \\cdot 2^{d} d^{4} < 1"
+   },
+   "bound": "upper",
+   "model": "LOCAL",
+   "randomness": "randomized",
+   "graph_class": "general",
+   "runtime": {
+    "latex": "\\mathcal{O}(\\log_{1/z} n / \\log\\log_{1/z} n)",
+    "expr": "O(log(n) / log(log(n)))"
+   },
+   "year": 2014,
+   "sources": [
+    {
+     "paper": "cps14",
+     "reference": "Corollary 3.13"
+    }
+   ],
+   "comments": "z = 4ep·2^d·d⁴; proof deferred to the full version",
+   "status": "pending"
+  },
+  {
+   "id": "lll-cps14-weak-mis",
+   "title": "Resampling via weak MIS",
+   "problem": "lll",
+   "criterion": {
+    "class": "optimal",
+    "latex": "ep(d+1) < 1"
+   },
+   "bound": "upper",
+   "model": "LOCAL",
+   "randomness": "randomized",
+   "graph_class": "general",
+   "runtime": {
+    "latex": "\\mathcal{O}(\\log^{2} d \\cdot \\log_{1/ep(d+1)} n)",
+    "expr": "O(log(Delta)^2 * log(n))"
+   },
+   "year": 2014,
+   "sources": [
+    {
+     "paper": "cps14",
+     "reference": "Corollary 3.8"
+    }
+   ],
+   "comments": "a weak MIS in O(log² d) rounds per resampling round",
+   "status": "pending"
+  },
+  {
+   "id": "lll-lb-cps14",
+   "title": "Linial's lower bound on the cycle",
+   "problem": "lll",
+   "reduce_to": "vc-lb-linial87-cycles",
+   "criterion": {
+    "class": "any",
+    "latex": "p \\cdot f(d) < 1,\\ \\text{any } f"
+   },
+   "bound": "lower",
+   "model": "LOCAL",
+   "randomness": "deterministic",
+   "graph_class": "cycles",
+   "runtime": {
+    "latex": "\\tfrac{1}{2}(\\log^{\\star} n - 1) - f(2) + 2",
+    "expr": "Omega(logstar(n))"
+   },
+   "year": 2014,
+   "sources": [
+    {
+     "paper": "cps14",
+     "reference": "Theorem 3.14"
+    }
+   ],
+   "comments": "d = 2; holds for every fixed f",
+   "status": "approved"
+  },
+  {
+   "id": "lll-lb-cps14-randomized",
+   "title": "Naor's lower bound on the cycle",
+   "problem": "lll",
+   "reduce_to": "vc-lb-naor91-cycles",
+   "criterion": {
+    "class": "any",
+    "latex": "p \\cdot f(d) < 1,\\ \\text{any } f"
+   },
+   "bound": "lower",
+   "model": "LOCAL",
+   "randomness": "randomized",
+   "graph_class": "cycles",
+   "runtime": {
+    "latex": "\\tfrac{1}{2}\\log^{\\star} n - f(2)",
+    "expr": "Omega(logstar(n))"
+   },
+   "year": 2014,
+   "sources": [
+    {
+     "paper": "cps14",
+     "reference": "Theorem 3.14"
+    }
+   ],
+   "comments": "d = 2; success probability at least 1/2; holds for every fixed f",
    "status": "approved"
   },
   {
@@ -6264,6 +6714,32 @@ window.ATLAS_DATA = {
    "status": "approved"
   },
   {
+   "id": "lll-ghaffari16-weak-mis",
+   "title": "Resampling via faster weak MIS",
+   "problem": "lll",
+   "criterion": {
+    "class": "optimal",
+    "latex": "ep(d+1) < 1"
+   },
+   "bound": "upper",
+   "model": "LOCAL",
+   "randomness": "randomized",
+   "graph_class": "general",
+   "runtime": {
+    "latex": "\\mathcal{O}(\\log d \\cdot \\log_{1/ep(d+1)} n)",
+    "expr": "O(log(Delta) * log(n))"
+   },
+   "year": 2015,
+   "sources": [
+    {
+     "paper": "ghaffari16",
+     "reference": "Section 1.3 (C6)"
+    }
+   ],
+   "comments": "improves the weak MIS of [[lll-cps14-weak-mis]]",
+   "status": "pending"
+  },
+  {
    "id": "mis-ghaffari15-local-complexity",
    "title": "MIS via local complexity",
    "problem": "mis",
@@ -6291,10 +6767,10 @@ window.ATLAS_DATA = {
    "bound": "lower",
    "model": "LOCAL",
    "randomness": "randomized",
-   "graph_class": "general",
+   "graph_class": "bounded-degree",
    "runtime": {
-    "latex": "\\Omega(\\log_{\\Delta} \\log n)",
-    "expr": "Omega(log(log(n))/log(Delta))"
+    "latex": "\\Omega(\\log \\log n)",
+    "expr": "Omega(log(log(n)))"
    },
    "year": 2015,
    "sources": [
@@ -6302,14 +6778,9 @@ window.ATLAS_DATA = {
      "paper": "bfhklrsu16",
      "reference": "Corollary 23",
      "url": "https://arxiv.org/html/1511.00900v1#Thmtheorem23"
-    },
-    {
-     "paper": "ckp16",
-     "reference": "Theorem 4",
-     "url": "https://arxiv.org/html/1602.08166v2#Thmtheorem4"
     }
    ],
-   "comments": "Ω(log log n) on Δ-regular graphs, dependence on Δ from [[ckp16]]",
+   "comments": "on 3-regular graphs",
    "status": "approved"
   },
   {
@@ -6653,6 +7124,35 @@ window.ATLAS_DATA = {
    "status": "approved"
   },
   {
+   "id": "ds-lb-ckp16-randomized",
+   "title": "Sinkless orientation",
+   "problem": "degree-splitting",
+   "reduce_to": "so-lb-ckp16-randomized",
+   "variant": "directed",
+   "discrepancy": {
+    "latex": "\\varepsilon\\Delta",
+    "expr": "eps*Delta"
+   },
+   "bound": "lower",
+   "model": "LOCAL",
+   "randomness": "randomized",
+   "graph_class": "general",
+   "runtime": {
+    "latex": "\\Omega(\\log_{\\Delta} \\log n)",
+    "expr": "Omega(log(log(n))/log(Delta))"
+   },
+   "year": 2016,
+   "sources": [
+    {
+     "paper": "ckp16",
+     "reference": "Proof of Theorem 4",
+     "url": "https://arxiv.org/html/1602.08166v2#Thmtheorem4"
+    }
+   ],
+   "comments": "any ε < 1",
+   "status": "pending"
+  },
+  {
    "id": "ec-gs17-degree-splitting",
    "title": "Degree splitting",
    "problem": "edge-coloring",
@@ -6677,6 +7177,72 @@ window.ATLAS_DATA = {
     }
    ],
    "status": "approved"
+  },
+  {
+   "id": "lll-lb-ckp16-deterministic",
+   "title": "Sinkless orientation",
+   "problem": "lll",
+   "reduce_to": "so-lb-ckp16-deterministic",
+   "criterion": {
+    "class": "polynomial",
+    "latex": "p = 2^{-d}"
+   },
+   "bound": "lower",
+   "model": "LOCAL",
+   "randomness": "deterministic",
+   "graph_class": "general",
+   "runtime": {
+    "latex": "\\Omega(\\log_{d} n)",
+    "expr": "Omega(log(n)/log(Delta))"
+   },
+   "year": 2016,
+   "sources": [
+    {
+     "paper": "ckp16",
+     "reference": "Theorem 4",
+     "url": "https://arxiv.org/html/1602.08166v2#Thmtheorem4"
+    },
+    {
+     "paper": "bfhklrsu16",
+     "reference": "Theorem 5",
+     "url": "https://arxiv.org/html/1511.00900v1#Thmtheorem5"
+    }
+   ],
+   "comments": "p = 2^{-d} meets every polynomial criterion for d ≥ d₀",
+   "status": "pending"
+  },
+  {
+   "id": "lll-lb-ckp16-randomized",
+   "title": "Sinkless orientation",
+   "problem": "lll",
+   "reduce_to": "so-lb-ckp16-randomized",
+   "criterion": {
+    "class": "polynomial",
+    "latex": "p = 2^{-d}"
+   },
+   "bound": "lower",
+   "model": "LOCAL",
+   "randomness": "randomized",
+   "graph_class": "general",
+   "runtime": {
+    "latex": "\\Omega(\\log_{d} \\log n)",
+    "expr": "Omega(log(log(n))/log(Delta))"
+   },
+   "year": 2016,
+   "sources": [
+    {
+     "paper": "ckp16",
+     "reference": "Proof of Theorem 4",
+     "url": "https://arxiv.org/html/1602.08166v2#Thmtheorem4"
+    },
+    {
+     "paper": "bfhklrsu16",
+     "reference": "Theorem 5",
+     "url": "https://arxiv.org/html/1511.00900v1#Thmtheorem5"
+    }
+   ],
+   "comments": "p = 2^{-d} meets every polynomial criterion for d ≥ d₀",
+   "status": "pending"
   },
   {
    "id": "mis-cps17-congest-diameter",
@@ -6768,6 +7334,29 @@ window.ATLAS_DATA = {
     }
    ],
    "comments": "on Δ-regular graphs of high girth",
+   "status": "approved"
+  },
+  {
+   "id": "so-lb-ckp16-randomized",
+   "title": "Round elimination via sinkless coloring",
+   "problem": "sinkless-orientation",
+   "bound": "lower",
+   "model": "LOCAL",
+   "randomness": "randomized",
+   "graph_class": "general",
+   "runtime": {
+    "latex": "\\Omega(\\log_{\\Delta} \\log n)",
+    "expr": "Omega(log(log(n))/log(Delta))"
+   },
+   "year": 2016,
+   "sources": [
+    {
+     "paper": "ckp16",
+     "reference": "Theorem 4",
+     "url": "https://arxiv.org/html/1602.08166v2#Thmtheorem4"
+    }
+   ],
+   "comments": "on Δ-regular bipartite graphs with girth O(log_Δ n)",
    "status": "approved"
   },
   {
@@ -7120,6 +7709,143 @@ window.ATLAS_DATA = {
    "status": "approved"
   },
   {
+   "id": "lll-fg17-bounded-degree",
+   "title": "Shattering, bootstrapped",
+   "problem": "lll",
+   "criterion": {
+    "class": "polynomial",
+    "latex": "p(ed)^{32} < 1"
+   },
+   "bound": "upper",
+   "model": "LOCAL",
+   "randomness": "randomized",
+   "graph_class": "general",
+   "assumptions": [
+    "max-degree-loglog15"
+   ],
+   "runtime": {
+    "latex": "2^{\\mathcal{O}(\\sqrt{\\log\\log n})}",
+    "expr": "2^(O(sqrt(log(log(n)))))"
+   },
+   "year": 2017,
+   "sources": [
+    {
+     "paper": "fg17",
+     "reference": "Theorem 1.1",
+     "url": "https://arxiv.org/html/1705.04840v2#S1.Thmtheorem1"
+    }
+   ],
+   "status": "pending"
+  },
+  {
+   "id": "lll-fg17-deterministic",
+   "title": "Network decomposition of the square graph",
+   "problem": "lll",
+   "reduce_to": "nd-fg17-tradeoff",
+   "criterion": {
+    "class": "polynomial",
+    "latex": "p(ed)^{\\lambda} < 1"
+   },
+   "bound": "upper",
+   "model": "LOCAL",
+   "randomness": "deterministic",
+   "graph_class": "general",
+   "runtime": {
+    "latex": "\\lambda \\cdot n^{1/\\lambda} \\cdot 2^{\\mathcal{O}(\\sqrt{\\log n})}",
+    "expr": "lambda * n^(1/lambda) * 2^(O(sqrt(log(n))))"
+   },
+   "year": 2017,
+   "sources": [
+    {
+     "paper": "fg17",
+     "reference": "Theorem 3.5",
+     "url": "https://arxiv.org/html/1705.04840v2#S3.Thmtheorem5"
+    }
+   ],
+   "comments": "any λ ≥ 1",
+   "status": "approved"
+  },
+  {
+   "id": "lll-fg17-shattering",
+   "title": "Shattering",
+   "problem": "lll",
+   "criterion": {
+    "class": "polynomial",
+    "latex": "p(ed)^{4\\lambda} < 1,\\ \\lambda \\geq 8"
+   },
+   "bound": "upper",
+   "model": "LOCAL",
+   "randomness": "randomized",
+   "graph_class": "general",
+   "runtime": {
+    "latex": "\\mathcal{O}(d^{2}) + \\lambda \\cdot \\log^{1/\\lambda} n \\cdot 2^{\\mathcal{O}(\\sqrt{\\log\\log n})}",
+    "expr": "O(Delta^2) + lambda * log(n)^(1/lambda) * 2^(O(sqrt(log(log(n)))))"
+   },
+   "year": 2017,
+   "sources": [
+    {
+     "paper": "fg17",
+     "reference": "Theorem 3.1",
+     "url": "https://arxiv.org/html/1705.04840v2#S3.Thmtheorem1"
+    }
+   ],
+   "status": "pending"
+  },
+  {
+   "id": "lll-ghk18-deterministic",
+   "title": "Derandomization via network decomposition",
+   "problem": "lll",
+   "criterion": {
+    "class": "polynomial",
+    "latex": "20000 d^{8} p \\leq 1"
+   },
+   "bound": "upper",
+   "model": "LOCAL",
+   "randomness": "deterministic",
+   "graph_class": "general",
+   "runtime": {
+    "latex": "\\mathrm{poly}(d) \\cdot 2^{\\mathcal{O}(\\sqrt{\\log n})}",
+    "expr": "poly(Delta) * 2^(O(sqrt(log(n))))"
+   },
+   "year": 2017,
+   "sources": [
+    {
+     "paper": "ghk18",
+     "reference": "Theorem 1.7",
+     "url": "https://arxiv.org/html/1711.02194v4#S1.Thmtheorem7"
+    }
+   ],
+   "comments": "case i = 1 of exp⁽ⁱ⁾(O(log d + √(log⁽ⁱ⁾ n))), any i ≥ 1",
+   "status": "approved"
+  },
+  {
+   "id": "lll-ghk18-randomized",
+   "title": "Shattering with derandomized post-shattering",
+   "problem": "lll",
+   "criterion": {
+    "class": "polynomial",
+    "latex": "20000 d^{8} p \\leq 1"
+   },
+   "bound": "upper",
+   "model": "LOCAL",
+   "randomness": "randomized",
+   "graph_class": "general",
+   "runtime": {
+    "latex": "\\mathrm{poly}(d) \\cdot 2^{\\mathcal{O}(\\sqrt{\\log\\log n})}",
+    "expr": "poly(Delta) * 2^(O(sqrt(log(log(n)))))"
+   },
+   "year": 2017,
+   "sources": [
+    {
+     "paper": "ghk18",
+     "reference": "Theorem 1.6",
+     "url": "https://arxiv.org/html/1711.02194v4#S1.Thmtheorem6"
+    }
+   ],
+   "comments": "case i = 1 of exp⁽ⁱ⁾(O(log d + √(log⁽ⁱ⁺¹⁾ n))), any i ≥ 1",
+   "status": "pending"
+  },
+  {
    "id": "mm-fischer17-rounding",
    "title": "Maximal matching via rounding",
    "problem": "maximal-matching",
@@ -7442,6 +8168,64 @@ window.ATLAS_DATA = {
    "sources": [
     {
      "paper": "sv19"
+    }
+   ],
+   "status": "approved"
+  },
+  {
+   "id": "lll-bmu19-rank-2",
+   "title": "Fixing variables along an edge coloring",
+   "problem": "lll",
+   "criterion": {
+    "class": "exponential",
+    "latex": "p < 2^{-d}"
+   },
+   "bound": "upper",
+   "model": "LOCAL",
+   "randomness": "deterministic",
+   "graph_class": "general",
+   "assumptions": [
+    "variable-rank-2"
+   ],
+   "runtime": {
+    "latex": "\\mathcal{O}(d + \\log^{*} n)",
+    "expr": "O(Delta + logstar(n))"
+   },
+   "year": 2019,
+   "sources": [
+    {
+     "paper": "bmu19",
+     "reference": "Corollary 1.2",
+     "url": "https://arxiv.org/html/1908.06270v2#S1.Thmtheorem2"
+    }
+   ],
+   "status": "approved"
+  },
+  {
+   "id": "lll-bmu19-rank-3",
+   "title": "Fixing variables along a coloring of G²",
+   "problem": "lll",
+   "criterion": {
+    "class": "exponential",
+    "latex": "p < 2^{-d}"
+   },
+   "bound": "upper",
+   "model": "LOCAL",
+   "randomness": "deterministic",
+   "graph_class": "general",
+   "assumptions": [
+    "variable-rank-3"
+   ],
+   "runtime": {
+    "latex": "\\mathcal{O}(d^{2} + \\log^{*} n)",
+    "expr": "O(Delta^2 + logstar(n))"
+   },
+   "year": 2019,
+   "sources": [
+    {
+     "paper": "bmu19",
+     "reference": "Corollary 1.4",
+     "url": "https://arxiv.org/html/1908.06270v2#S1.Thmtheorem4"
     }
    ],
    "status": "approved"
@@ -8243,7 +9027,7 @@ window.ATLAS_DATA = {
   },
   {
    "id": "ec-davies23-lll",
-   "title": "Improved Lovász local lemma",
+   "title": "Improved Lovász Local Lemma",
    "problem": "edge-coloring",
    "colors": {
     "latex": "(1+\\varepsilon)\\Delta",
@@ -8295,6 +9079,60 @@ window.ATLAS_DATA = {
     }
    ],
    "status": "approved"
+  },
+  {
+   "id": "lll-davies23-exponential",
+   "title": "Resilient instances",
+   "problem": "lll",
+   "criterion": {
+    "class": "exponential",
+    "latex": "p \\leq d^{-c},\\ p \\leq 2^{-d / \\log^{\\mathcal{O}(1)} \\log n}"
+   },
+   "bound": "upper",
+   "model": "LOCAL",
+   "randomness": "randomized",
+   "graph_class": "general",
+   "runtime": {
+    "latex": "\\log^{\\mathcal{O}(1)} \\log n",
+    "expr": "poly(log(log(n)))"
+   },
+   "year": 2022,
+   "sources": [
+    {
+     "paper": "davies23",
+     "reference": "Corollary 21",
+     "url": "https://arxiv.org/html/2208.08701v2#Thmtheorem21"
+    }
+   ],
+   "comments": "some constant c",
+   "status": "pending"
+  },
+  {
+   "id": "lll-davies23-polynomial",
+   "title": "Resilient instances",
+   "problem": "lll",
+   "criterion": {
+    "class": "polynomial",
+    "latex": "p \\leq d^{-c}"
+   },
+   "bound": "upper",
+   "model": "LOCAL",
+   "randomness": "randomized",
+   "graph_class": "general",
+   "runtime": {
+    "latex": "\\mathcal{O}(d / \\log d + \\log^{\\mathcal{O}(1)} \\log n)",
+    "expr": "O(Delta / log(Delta)) + poly(log(log(n)))"
+   },
+   "year": 2022,
+   "sources": [
+    {
+     "paper": "davies23",
+     "reference": "Corollary 20",
+     "url": "https://arxiv.org/html/2208.08701v2#Thmtheorem20"
+    }
+   ],
+   "comments": "some constant c; Theorem 2 trades the criterion for the runtime",
+   "status": "pending"
   },
   {
    "id": "mis-fggkr22-local-rounding",
@@ -9237,7 +10075,7 @@ window.ATLAS_DATA = {
    "randomness": "randomized",
    "graph_class": "general",
    "runtime": {
-    "latex": "\\mathcal{O}\\left(\\sqrt{\\Delta \\log \\Delta} \\cdot (\\log_{\\Delta}\\log n \\cdot \\log^{\\star} n + \\log\\log n)\\right)",
+    "latex": "\\begin{aligned}&\\mathcal{O}\\bigl(\\sqrt{\\Delta \\log \\Delta} \\cdot {} \\\\ &\\qquad (\\log_{\\Delta}\\log n \\cdot \\log^{\\star} n + \\log\\log n)\\bigr)\\end{aligned}",
     "expr": "O(sqrt(Delta * log(Delta)) * (log(log(n)) / log(Delta) * logstar(n) + log(log(n))))"
    },
    "year": 2025,
@@ -10230,6 +11068,53 @@ window.ATLAS_DATA = {
    "status": "approved"
   },
   {
+   "id": "vertex-coloring-to-lll-cycle",
+   "title": "Monochromatic edges as bad events",
+   "from": {
+    "problem": "vertex-coloring",
+    "colors": {
+     "latex": "3",
+     "expr": "3"
+    }
+   },
+   "to": {
+    "problem": "lll",
+    "criterion": {
+     "class": "any",
+     "latex": "p \\cdot f(d) < 1,\\ \\text{any } f"
+    }
+   },
+   "instance": {
+    "graph": "line-graph",
+    "n": {
+     "latex": "n",
+     "expr": "n"
+    },
+    "Delta": {
+     "latex": "2",
+     "expr": "2"
+    }
+   },
+   "graph_class": "cycles",
+   "runtime": {
+    "latex": "T + f(2) - 2",
+    "expr": "T + O(1)"
+   },
+   "models": [
+    "LOCAL",
+    "CONGEST"
+   ],
+   "year": 2014,
+   "sources": [
+    {
+     "paper": "cps14",
+     "reference": "Proof of Theorem 3.14"
+    }
+   ],
+   "comments": "oriented cycle; f(2) + 1 random colors, then reduced to 3",
+   "status": "pending"
+  },
+  {
    "id": "edge-coloring-to-vertex-coloring-line-graph",
    "title": "Line graph",
    "from": {
@@ -10421,6 +11306,93 @@ window.ATLAS_DATA = {
    ],
    "comments": "an orientation with discrepancy below deg(v) leaves no sink",
    "status": "approved"
+  },
+  {
+   "id": "sinkless-orientation-to-lll",
+   "title": "Sinks as bad events",
+   "from": {
+    "problem": "sinkless-orientation"
+   },
+   "to": {
+    "problem": "lll",
+    "criterion": {
+     "class": "polynomial",
+     "latex": "p = 2^{-\\Delta}"
+    }
+   },
+   "instance": {
+    "graph": "same",
+    "n": {
+     "latex": "n",
+     "expr": "n"
+    },
+    "Delta": {
+     "latex": "\\Delta",
+     "expr": "Delta"
+    }
+   },
+   "assumptions": [
+    "min-degree-log-max-degree"
+   ],
+   "runtime": {
+    "latex": "T",
+    "expr": "T"
+   },
+   "models": [
+    "LOCAL"
+   ],
+   "year": 2015,
+   "sources": [
+    {
+     "paper": "bfhklrsu16",
+     "reference": "Theorem 5",
+     "url": "https://arxiv.org/html/1511.00900v1#Thmtheorem5"
+    }
+   ],
+   "comments": "random orientation; a node of degree k is a sink with probability 2^-k",
+   "status": "pending"
+  },
+  {
+   "id": "lll-to-network-decomposition-square",
+   "title": "Fix variables cluster by cluster",
+   "from": {
+    "problem": "lll",
+    "criterion": {
+     "class": "polynomial",
+     "latex": "p(ed)^{C} < 1"
+    }
+   },
+   "to": {
+    "problem": "network-decomposition"
+   },
+   "instance": {
+    "graph": "square",
+    "n": {
+     "latex": "n",
+     "expr": "n"
+    },
+    "Delta": {
+     "latex": "\\Delta^{2}",
+     "expr": "Delta^2"
+    }
+   },
+   "runtime": {
+    "latex": "\\mathcal{O}(T + C \\cdot (D + 1))",
+    "expr": "O(T) + O(C * (D + 1))"
+   },
+   "models": [
+    "LOCAL"
+   ],
+   "year": 2017,
+   "sources": [
+    {
+     "paper": "fg17",
+     "reference": "Theorem 3.5",
+     "url": "https://arxiv.org/html/1705.04840v2#S3.Thmtheorem5"
+    }
+   ],
+   "comments": "of the dependency graph; weak diameter suffices",
+   "status": "pending"
   }
  ],
  "authors": {
@@ -10437,6 +11409,7 @@ window.ATLAS_DATA = {
   "casagrande-filippo": "Filippo Casagrande",
   "censor-hillel-keren": "Keren Censor-Hillel",
   "chang-yi-jun": "Yi-Jun Chang",
+  "chung-kai-min": "Kai-Min Chung",
   "cole-richard": "Richard Cole",
   "czygrinow-andrzej": "Andrzej Czygrinow",
   "damore-francesco": "Francesco d'Amore",
@@ -10480,6 +11453,7 @@ window.ATLAS_DATA = {
   "luby-michael": "Michael Luby",
   "maus-yannic": "Yannic Maus",
   "moscibroda-thomas": "Thomas Moscibroda",
+  "moser-robin": "Robin A. Moser",
   "naor-moni": "Moni Naor",
   "narayanan-ananth": "Ananth Narayanan",
   "nieberg-tim": "Tim Nieberg",
@@ -10505,6 +11479,7 @@ window.ATLAS_DATA = {
   "su-hsin-hao": "Hsin-Hao Su",
   "suomela-jukka": "Jukka Suomela",
   "szegedy-mario": "Mario Szegedy",
+  "tardos-gabor": "Gábor Tardos",
   "tonoyan-tigran": "Tigran Tonoyan",
   "uitto-jara": "Jara Uitto",
   "vicari-elias": "Elias Vicari",
@@ -10597,6 +11572,11 @@ window.ATLAS_DATA = {
   "soda": {
    "name": "Annual ACM-SIAM Symposium on Discrete Algorithms",
    "short_name": "SODA",
+   "type": "conference"
+  },
+  "stacs": {
+   "name": "Symposium on Theoretical Aspects of Computer Science",
+   "short_name": "STACS",
    "type": "conference"
   },
   "stoc": {

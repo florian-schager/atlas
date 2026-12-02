@@ -9,7 +9,7 @@
   "properties": {
     "id": { "type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$" },
     "title": { "description": "Short descriptive name, e.g. 'Maximal matching via rounding'.", "type": "string" },
-    "problem": { "enum": ["maximal-matching", "mis", "vertex-coloring", "edge-coloring", "network-decomposition", "degree-splitting", "sinkless-orientation"] },
+    "problem": { "enum": ["maximal-matching", "mis", "vertex-coloring", "edge-coloring", "network-decomposition", "degree-splitting", "sinkless-orientation", "lll"] },
     "reduce_to": {
       "description": "Id of the result this one is obtained from by a reduction (see data/reductions/), e.g. a maximal matching algorithm from an MIS algorithm on the line graph. Left out for algorithms that solve the problem directly.",
       "type": "string"
@@ -28,6 +28,14 @@
     "colors": {
       "description": "Number of colors, for coloring problems. Same format as runtime.",
       "$ref": "#/$defs/expression"
+    },
+    "criterion": {
+      "description": "LLL criterion, for the Lovász Local Lemma: a class, compared like palettes of colorings, and the criterion as stated. From the weakest assumption to the strongest: optimal (ep(d+1) < 1), polynomial (p · poly(d) < 1), exponential (p < 2^(-Θ(d)) or similar), any (p · f(d) < 1 for an arbitrary f).",
+      "type": "object", "additionalProperties": false, "required": ["class", "latex"],
+      "properties": {
+        "class": { "enum": ["optimal", "polynomial", "exponential", "any"] },
+        "latex": { "description": "The criterion as stated, e.g. 'p(ed)^{32} < 1'.", "type": "string" }
+      }
     },
     "variant": {
       "description": "For degree splitting: 'directed' (orient the edges so that in- and out-degree are balanced) or 'undirected' (color the edges red and blue so that both colors are balanced).",
@@ -51,7 +59,7 @@
     "assumptions": {
       "description": "Extra input or knowledge the algorithm relies on.",
       "type": "array",
-      "items": { "enum": ["given-2-coloring", "given-orientation-towards-root", "max-degree-log21", "min-degree-log7", "max-degree-log", "max-degree-log1delta", "max-degree-constant", "max-degree-poly", "eps-greater-inverse-delta", "max-degree-log-eps2", "eps-greater-log-over-delta", "eps4-greater-log-delta-over-delta", "eps4-greater-log-delta-loglog2-over-delta"] },
+      "items": { "enum": ["given-2-coloring", "given-orientation-towards-root", "max-degree-log21", "min-degree-log7", "max-degree-log", "max-degree-log1delta", "max-degree-constant", "max-degree-poly", "eps-greater-inverse-delta", "max-degree-log-eps2", "eps-greater-log-over-delta", "eps4-greater-log-delta-over-delta", "eps4-greater-log-delta-loglog2-over-delta", "max-degree-loglog15", "variable-rank-2", "variable-rank-3", "min-degree-log-max-degree"] },
       "uniqueItems": true
     },
     "runtime": { "$ref": "#/$defs/expression" },

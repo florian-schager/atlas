@@ -1,0 +1,21 @@
+id: lll-bmu19-rank-2
+title: Fixing variables along an edge coloring
+problem: lll
+criterion:
+  class: exponential
+  latex: p < 2^{-d}
+bound: upper
+model: LOCAL
+randomness: deterministic
+graph_class: general
+assumptions:
+- variable-rank-2
+runtime:
+  latex: \mathcal{O}(d + \log^{*} n)
+  expr: O(Delta + logstar(n))
+year: 2019
+sources:
+- paper: bmu19
+  reference: Corollary 1.2
+  url: https://arxiv.org/html/1908.06270v2#S1.Thmtheorem2
+status: approved

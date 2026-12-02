@@ -9,7 +9,7 @@ model: LOCAL
 randomness: randomized
 graph_class: general
 runtime:
-  latex: \mathcal{O}\left(\sqrt{\Delta \log \Delta} \cdot (\log_{\Delta}\log n \cdot \log^{\star} n + \log\log n)\right)
+  latex: \begin{aligned}&\mathcal{O}\bigl(\sqrt{\Delta \log \Delta} \cdot {} \\ &\qquad (\log_{\Delta}\log n \cdot \log^{\star} n + \log\log n)\bigr)\end{aligned}
   expr: O(sqrt(Delta * log(Delta)) * (log(log(n)) / log(Delta) * logstar(n) + log(log(n))))
 year: 2025
 sources:

@@ -1,0 +1,20 @@
+id: lll-ghk18-deterministic
+title: Derandomization via network decomposition
+problem: lll
+criterion:
+  class: polynomial
+  latex: 20000 d^{8} p \leq 1
+bound: upper
+model: LOCAL
+randomness: deterministic
+graph_class: general
+runtime:
+  latex: \mathrm{poly}(d) \cdot 2^{\mathcal{O}(\sqrt{\log n})}
+  expr: poly(Delta) * 2^(O(sqrt(log(n))))
+year: 2017
+sources:
+- paper: ghk18
+  reference: Theorem 1.7
+  url: https://arxiv.org/html/1711.02194v4#S1.Thmtheorem7
+comments: case i = 1 of exp⁽ⁱ⁾(O(log d + √(log⁽ⁱ⁾ n))), any i ≥ 1
+status: approved

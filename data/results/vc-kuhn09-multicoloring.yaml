@@ -1,0 +1,19 @@
+id: vc-kuhn09-multicoloring
+title: One-shot multicoloring
+problem: vertex-coloring
+colors:
+  latex: \mathcal{O}(\Delta \log n)
+  expr: O(Delta * log(n))
+bound: upper
+model: LOCAL
+randomness: randomized
+graph_class: general
+runtime:
+  latex: '1'
+  expr: '1'
+year: 2009
+sources:
+- paper: kuhn09
+  reference: Theorem 4.2
+comments: 'via multicoloring: each node gets a (1−ε)/(d+1)-fraction of the colors'
+status: approved

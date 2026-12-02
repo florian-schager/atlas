@@ -1,0 +1,18 @@
+id: vc-linial87-one-round
+title: Linial's one-round color reduction
+problem: vertex-coloring
+colors:
+  latex: 5\Delta^{2}\log n
+  expr: 5 * Delta^2 * log(n)
+bound: upper
+model: LOCAL
+randomness: deterministic
+graph_class: general
+runtime:
+  latex: '1'
+  expr: '1'
+year: 1987
+sources:
+- paper: linial87
+  reference: Theorem 4.1 (SICOMP 1992)
+status: approved

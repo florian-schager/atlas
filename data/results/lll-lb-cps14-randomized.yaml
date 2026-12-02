@@ -1,0 +1,20 @@
+id: lll-lb-cps14-randomized
+title: Naor's lower bound on the cycle
+problem: lll
+reduce_to: vc-lb-naor91-cycles
+criterion:
+  class: any
+  latex: p \cdot f(d) < 1,\ \text{any } f
+bound: lower
+model: LOCAL
+randomness: randomized
+graph_class: cycles
+runtime:
+  latex: \tfrac{1}{2}\log^{\star} n - f(2)
+  expr: Omega(logstar(n))
+year: 2014
+sources:
+- paper: cps14
+  reference: Theorem 3.14
+comments: d = 2; success probability at least 1/2; holds for every fixed f
+status: approved

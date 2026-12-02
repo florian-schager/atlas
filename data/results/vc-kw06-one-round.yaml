@@ -1,0 +1,19 @@
+id: vc-kw06-one-round
+title: Random partition and one-round color reduction
+problem: vertex-coloring
+colors:
+  latex: \mathcal{O}(\Delta \log^{2} n)
+  expr: O(Delta * log(n)^2)
+bound: upper
+model: LOCAL
+randomness: randomized
+graph_class: general
+runtime:
+  latex: '1'
+  expr: '1'
+year: 2006
+sources:
+- paper: kw06
+  reference: Theorem 6.1
+comments: O(Δ log n log m) colors from an m-coloring
+status: approved

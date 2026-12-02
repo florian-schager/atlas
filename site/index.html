@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Atlas of Distributed Algorithms</title>
-  <link rel="stylesheet" href="style.css?v=9cc2af09a5">
+  <link rel="stylesheet" href="style.css?v=22a66a8b2b">
   <link rel="icon" href="favicon.svg?v=e57b830f71" type="image/svg+xml">
 </head>
 <body>
@@ -22,6 +22,7 @@
             <a href="network-decomposition.html">Network decomposition</a>
             <a href="degree-splitting.html">Degree splitting</a>
             <a href="sinkless-orientation.html">Sinkless orientation</a>
+            <a href="lll.html">Lovász Local Lemma</a>
           </div>
         </details>
         <details class="nav-menu">
@@ -180,11 +181,27 @@
         <span class="card-desc">An orientation of the edges in which every node has an outgoing edge.</span>
         <span class="card-count" data-count="sinkless-orientation"></span>
       </a>
+      <a class="problem-card" href="lll.html">
+        <!-- Lovász Local Lemma: two bad events (top) on random variables (bottom), both avoided. -->
+        <svg class="card-map" viewBox="560 100 140 100" aria-hidden="true" focusable="false">
+          <path id="isl-lll" class="map-land" d="M572 148 C570 122 600 108 632 110 C666 112 690 130 688 152 C686 178 660 192 628 190 C596 188 574 174 572 148 Z"/>
+          <use class="map-shore" href="#isl-lll" transform="translate(630 151) scale(.84) translate(-630 -151)"/>
+          <g class="map-graph">
+            <path class="edge" d="M614 132 L596 170 M614 132 L620 170 M614 132 L644 170 M646 132 L620 170 M646 132 L644 170 M646 132 L668 170"/>
+            <circle class="node" cx="614" cy="130" r="6"/><circle class="node" cx="646" cy="130" r="6"/>
+            <circle class="node c1" cx="596" cy="170" r="5"/><circle class="node c2" cx="620" cy="170" r="5"/>
+            <circle class="node c1" cx="644" cy="170" r="5"/><circle class="node c2" cx="668" cy="170" r="5"/>
+          </g>
+        </svg>
+        <span class="card-title">Lovász Local Lemma</span>
+        <span class="card-desc">An assignment to random variables that avoids every bad event.</span>
+        <span class="card-count" data-count="lll"></span>
+      </a>
     </template>
 
     <div class="landing-more">
       <p>
-        A curated database of algorithms and lower bounds for seven fundamental problems in distributed graph
+        A curated database of algorithms and lower bounds for eight fundamental problems in distributed graph
         algorithms, in the LOCAL and CONGEST models, deterministic and randomized. For every range of the
         maximum degree Δ, the atlas highlights which results are the state of the art.
       </p>
@@ -205,7 +222,7 @@
     </a>
   </main>
 
-  <script src="data.js?v=4bce79a8fd"></script>
-  <script src="app.js?v=7fc04e0547"></script>
+  <script src="data.js?v=8cc1c06bd5"></script>
+  <script src="app.js?v=db171502b9"></script>
 </body>
 </html>

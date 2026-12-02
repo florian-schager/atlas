@@ -1,0 +1,17 @@
+id: cps14
+label: CPS, 2014
+title: Distributed algorithms for the Lovász Local Lemma and graph coloring
+authors:
+- chung-kai-min
+- pettie-seth
+- su-hsin-hao
+public_url: https://web.eecs.umich.edu/~pettie/papers/LLL.pdf
+versions:
+- type: conference
+  venue: podc
+  year: 2014
+  doi: 10.1145/2611462.2611465
+- type: journal
+  venue: distributed-computing
+  year: 2017
+  doi: 10.1007/s00446-016-0287-6

@@ -1,0 +1,33 @@
+id: vertex-coloring-to-lll-cycle
+title: Monochromatic edges as bad events
+from:
+  problem: vertex-coloring
+  colors:
+    latex: '3'
+    expr: '3'
+to:
+  problem: lll
+  criterion:
+    class: any
+    latex: p \cdot f(d) < 1,\ \text{any } f
+instance:
+  graph: line-graph
+  n:
+    latex: n
+    expr: n
+  Delta:
+    latex: '2'
+    expr: '2'
+graph_class: cycles
+runtime:
+  latex: T + f(2) - 2
+  expr: T + O(1)
+models:
+- LOCAL
+- CONGEST
+year: 2014
+sources:
+- paper: cps14
+  reference: Proof of Theorem 3.14
+comments: oriented cycle; f(2) + 1 random colors, then reduced to 3
+status: pending

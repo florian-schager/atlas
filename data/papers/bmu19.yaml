@@ -1,0 +1,16 @@
+id: bmu19
+label: BMU, 2019
+title: A sharp threshold phenomenon for the distributed complexity of the Lovász Local Lemma
+authors:
+- brandt-sebastian
+- maus-yannic
+- uitto-jara
+public_url: https://arxiv.org/abs/1908.06270
+versions:
+- type: preprint
+  venue: arxiv
+  year: 2019
+  arxiv: '1908.06270'
+- type: conference
+  venue: podc
+  year: 2019

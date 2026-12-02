@@ -12,6 +12,17 @@
   const A = window.Asymptotics;
   const PROBLEM = document.body.dataset.problem;
 
+  // An LLL criterion is handled like a palette: its class is the key in the problem's COLOR_TREE, so results are
+  // only compared within a class, and the classes form a hierarchy like palettes. The palette is not enumerable,
+  // so the YAML shown or saved for a result keeps only `criterion`.
+  for (const r of data.results) {
+    if (r.criterion && !r.colors) {
+      Object.defineProperty(r, "colors", { value: { latex: r.criterion.latex, expr: r.criterion.class }, enumerable: false });
+    }
+  }
+  // Label of a result's palette: colors for colorings, the criterion for the LLL.
+  const PALETTE_LABEL = PROBLEM === "lll" ? "Criterion" : "Colors";
+
   // ---------- vocabulary ----------
 
   const GRAPH_CLASSES = {
@@ -48,6 +59,10 @@
     "eps-greater-log-over-delta": "ε = Ω(log n / Δ)",
     "eps4-greater-log-delta-over-delta": "ε⁴ = Ω(log Δ / Δ)",
     "eps4-greater-log-delta-loglog2-over-delta": "ε⁴ = Ω(log Δ · log² log n / Δ)",
+    "max-degree-loglog15": "d = O(log^(1/5) log n)",
+    "variable-rank-2": "Each variable in ≤ 2 events",
+    "variable-rank-3": "Each variable in ≤ 3 events",
+    "min-degree-log-max-degree": "Min. degree ≥ C log(max. degree)",
   };
   const VARIANTS = { directed: "Directed", undirected: "Undirected" };
   // Assumptions that bound Delta from below: results relying on them only apply in these regimes.
@@ -61,6 +76,8 @@
     "max-degree-log-eps2": ["log", "log2", "log3", ...LARGE_DELTA],
     "eps-greater-log-over-delta": ["log", "log2", "log3", ...LARGE_DELTA],
     "eps4-greater-log-delta-loglog2-over-delta": ["exploglog", "sqrtlog", "log", "log2", "log3", ...LARGE_DELTA],
+    // An upper bound on Delta (the dependency degree d of an LLL instance).
+    "max-degree-loglog15": ["const", "logstar"],
   };
 
   // Lower bounds on the degree imply weaker ones: a result assuming the weaker bound also applies.
@@ -77,20 +94,22 @@
     "eps-greater-log-over-delta": ["max-degree-log", "max-degree-constant"],
     "eps4-greater-log-delta-loglog2-over-delta": ["eps4-greater-log-delta-over-delta", "max-degree-constant"],
     "eps4-greater-log-delta-over-delta": ["max-degree-constant"],
+    // LLL instances whose variables each affect at most 2 events also have rank at most 3.
+    "variable-rank-2": ["variable-rank-3"],
   };
   const assumptionClosure = (list) => new Set((list || []).flatMap((a) => [a, ...(ASSUMPTION_IMPLIES[a] || [])]));
-
-  // A lower bound for a class with small Delta (e.g. Omega(log* n) on cycles) also holds for every larger Delta,
-  // since graphs of maximum degree at most Delta include that class, as long as neither the bound nor the problem
-  // depends on Delta. Colorings and degree splittings are excluded: their palette or allowed discrepancy grows
-  // with Delta, which can make them easier.
-  const holdsForAllDelta = (r) => r.bound === "lower" && !r.colors && !r.discrepancy && !/\bDelta\b/.test(r.runtime.expr);
 
   // Problems where a lower bound proved for a smaller maximum degree also holds for every larger one: add a
   // disjoint star to raise the maximum degree. Not for colorings and degree splitting, whose palette or allowed
   // discrepancy grows with Delta, nor for sinkless orientation, where Delta is the minimum degree (a star's leaves
-  // would be sinks).
+  // would be sinks), nor for the LLL, whose criterion gets stricter as d grows.
   const LOWER_BOUNDS_CARRY_UP = new Set(["maximal-matching", "mis", "network-decomposition"]);
+
+  // A lower bound for a class with small Delta (e.g. Omega(log* n) on cycles) also holds for every larger Delta,
+  // since graphs of maximum degree at most Delta include that class, as long as the bound does not depend on Delta
+  // and the problem is one of LOWER_BOUNDS_CARRY_UP. Otherwise it only holds for the class's own Delta.
+  const holdsForAllDelta = (r) => r.bound === "lower" && LOWER_BOUNDS_CARRY_UP.has(r.problem)
+    && !/\bDelta\b/.test(r.runtime.expr);
 
   // Regimes of Delta a result applies in, or null for all of them.
   function allowedRegimes(r) {
@@ -148,6 +167,17 @@
         // Delta + O(log n) also contains the Delta + O(1) palettes (`includes`), besides its own.
         { id: "logn", parent: "all", order: 2, latex: "\\Delta + \\mathcal{O}(\\log n)", includes: ["o1"],
           keys: ["Delta+O(log(n))", "Delta+O(log(n)/log(log(n)))"] },
+      ],
+    },
+    // LLL criteria, from the strongest assumption (any f, the root) to the weakest (ep(d+1) < 1). As with palettes,
+    // an algorithm for a weaker criterion also solves instances meeting a stronger one, and a lower bound for a
+    // stronger criterion also holds for a weaker one.
+    lll: {
+      nodes: [
+        { id: "all", parent: null, label: "Any", latex: "\\text{any}", keys: ["any"] },
+        { id: "exponential", parent: "all", latex: "\\text{exponential}", keys: ["exponential"] },
+        { id: "polynomial", parent: "exponential", latex: "\\text{polynomial}", keys: ["polynomial"] },
+        { id: "optimal", parent: "polynomial", latex: "ep(d+1) < 1", keys: ["optimal"] },
       ],
     },
   };
@@ -256,7 +286,7 @@
     if (!palette) return true;
     if (s.bound === "upper") return inColorOptionOf(problem, s, palette.id);
     const delta = FIXED_DELTA[s.graph_class];
-    if (delta !== undefined) {
+    if (delta !== undefined && !s.criterion) {   // LLL criteria are classes, not color counts
       const mine = paletteValue(s.colors.expr, delta), wanted = paletteValue(palette.keys[0], delta);
       return mine !== null && wanted !== null && wanted <= mine;
     }
@@ -285,9 +315,12 @@
   }
 
   // Roughly how many characters a formula takes when rendered (commands like \log count as their text).
+  // A formula split into lines with \\ (e.g. in an aligned environment) counts its longest line.
   function visibleLength(latex) {
+    const lines = latex.replace(/\\(begin|end)\{\w+\}|&/g, "").split("\\\\");
+    if (lines.length > 1) return Math.max(...lines.map(visibleLength));
     return latex
-      .replace(/\\(left|right|mathcal|mathrm|widetilde|text|operatorname|displaystyle)\b/g, "")
+      .replace(/\\(left|right|bigl|bigr|mathcal|mathrm|widetilde|text|operatorname|displaystyle)\b/g, "")
       .replace(/\\(log|max|min|poly|exp)\b/g, (m) => m.slice(1))
       .replace(/\\[a-zA-Z]+/g, "x")
       .replace(/\\[,;!: ]/g, "")
@@ -321,6 +354,7 @@
     "network-decomposition": { name: "Network decomposition", page: "network-decomposition.html" },
     "degree-splitting": { name: "Degree splitting", page: "degree-splitting.html" },
     "sinkless-orientation": { name: "Sinkless orientation", page: "sinkless-orientation.html" },
+    lll: { name: "Lovász Local Lemma", page: "lll.html" },
   };
   const problemInfo = (id) => PROBLEMS[id] || { name: humanize(id), page: null };
   // Per-problem table options. bestColumn: false drops the "State of the art for" column (the badge stays).
@@ -337,8 +371,26 @@
     return p.page ? el("a", { href: p.page, text: text || p.name }) : el("span", { text: text || p.name });
   }
 
+  // A model chip, linking to the model's page (local.html, congest.html).
+  function modelChip(model) {
+    return el("a", { class: "chip model", href: `${model.toLowerCase()}.html`, title: `The ${model} model`, text: model });
+  }
+
   function modelChips(models) {
-    return models.map((m) => el("span", { class: "chip model", text: m }));
+    return models.map(modelChip);
+  }
+
+  // The randomness chip: a small die for randomized results (the full word is in the tooltip), none for
+  // deterministic ones.
+  function randomnessChips(randomness) {
+    if (randomness !== "randomized") return [];
+    const pips = [[5, 5], [11, 5], [8, 8], [5, 11], [11, 11]]
+      .map(([cx, cy]) => svg("circle", { cx, cy, r: 1.3, fill: "currentColor" }));
+    const die = svg("svg", { class: "dice", viewBox: "0 0 16 16", width: "1.15em", height: "1.15em", "aria-hidden": "true" }, [
+      svg("rect", { x: 1.5, y: 1.5, width: 13, height: 13, rx: 3, fill: "none", stroke: "currentColor", "stroke-width": 1.4 }),
+      ...pips,
+    ]);
+    return [el("span", { class: "chip randomized dice-chip", title: "Randomized", role: "img", "aria-label": "Randomized" }, [die])];
   }
 
   // Table cell listing the papers of a result or reduction; no sources means folklore.
@@ -438,8 +490,9 @@
     Only algorithms for general graphs are marked; algorithms for smaller graph classes are listed but not ranked.
     The randomness filter lists only algorithms of that kind. A CONGEST result also counts for LOCAL, and a result
     without an assumption also counts where the assumption holds.
-    For colorings, only results with the same number of colors are compared, and for degree splitting only
-    results for the same variant and discrepancy.
+    For colorings, only results with the same number of colors are compared, for degree splitting only
+    results for the same variant and discrepancy, and for the Lovász Local Lemma only results for the same class
+    of criteria.
     Results obtained by a reduction from another problem say so in the Comments column (see Reductions).`;
 
   const FOOTER_LOWER = `
@@ -453,7 +506,8 @@
     every lower bound that holds in the chosen setting; the graph class filter lists the bounds stated for that class.
     With all classes shown, the lower bounds are compared as bounds for general graphs, so a bound for cycles competes
     with one for trees. A bound for cycles, paths or bounded-degree graphs that does not involve Δ (such as
-    Ω(log* n)) holds for every Δ, except for colorings, whose palette grows with Δ.`;
+    Ω(log* n)) holds for every Δ for maximal matching, MIS and network decomposition, and only for constant Δ
+    for the other problems.`;
 
   const RESULTS_TEMPLATE = `
     <div class="results-head">
@@ -522,11 +576,11 @@
       </div>
       <div class="filter-item is-wide" id="colors-group" data-options hidden>
         <button type="button" class="filter-toggle" aria-expanded="false" aria-controls="fp-colors">
-          <span class="filter-label">Colors</span>
+          <span class="filter-label">${PALETTE_LABEL}</span>
           <span class="filter-value" id="fv-colors"></span>
           <span class="chevron" aria-hidden="true"></span>
         </button>
-        <div class="filter-popover" id="fp-colors" role="group" aria-label="Colors" hidden>
+        <div class="filter-popover" id="fp-colors" role="group" aria-label="${PALETTE_LABEL}" hidden>
           <div class="pills" id="colors-filter"></div>
         </div>
       </div>
@@ -767,6 +821,11 @@
     const isSplitting = r.problem === "degree-splitting";
     const discrepancy = isSplitting ? exprPair("Discrepancy", r.discrepancy) : null;
     const variant = isSplitting ? select(Object.entries(VARIANTS), r.variant, { "aria-label": "Variant" }) : null;
+    const isLll = r.problem === "lll";
+    const criterionClass = isLll ? select(COLOR_TREES.lll.nodes.map((n) => [n.keys[0], humanize(n.keys[0])]),
+      r.criterion && r.criterion.class, { "aria-label": "Criterion class" }) : null;
+    const criterionLatex = isLll ? input(r.criterion && r.criterion.latex,
+      { "aria-label": "Criterion (LaTeX)", placeholder: "LaTeX, e.g. p(ed)^{32} < 1" }) : null;
 
     const bound = select([["upper", "Upper bound"], ["lower", "Lower bound"]], r.bound);
     const model = select([["LOCAL", "LOCAL"], ["CONGEST", "CONGEST"]], r.model);
@@ -812,6 +871,7 @@
       colors && colors.node, decColors && decColors.node, decDiameter && decDiameter.node,
       decType && field("Diameter type", decType),
       variant && field("Variant", variant), discrepancy && discrepancy.node,
+      isLll && field("Criterion", el("div", { class: "bib-row expr-pair" }, [criterionClass, criterionLatex])),
     ].filter(Boolean);
     const form = el("form", { class: "bib-form result-form" }, [
       field("Title", title),
@@ -850,6 +910,7 @@
       if (colors) out.colors = pair(colors);
       if (variant) out.variant = variant.value;
       if (discrepancy) out.discrepancy = pair(discrepancy);
+      if (isLll) out.criterion = { class: criterionClass.value, latex: criterionLatex.value.trim() };
       Object.assign(out, { bound: bound.value, model: model.value, randomness: randomness.value,
                            graph_class: graphClass.value });
       const chosen = [...assumptions.querySelectorAll("input:checked")].map((c) => c.value);
@@ -1029,6 +1090,7 @@
           + ` · ${r.bound === "lower" ? "lower bound" : "algorithm"} · ${r.model} · ${r.randomness} · ${GRAPH_CLASSES[r.graph_class] || humanize(r.graph_class)}`,
         `**Runtime:** $${r.runtime.latex}$`,
         ...(r.discrepancy ? [`**Discrepancy:** $${r.discrepancy.latex}$`] : []),
+        ...(r.criterion ? [`**Criterion:** $${r.criterion.latex}$ (${r.criterion.class})`] : []),
         ...(sources.length ? [`**Source:** ${sources.join("; ")}`] : []),
       ],
     };
@@ -1160,23 +1222,24 @@
   // ---------- landing page: problem graph ----------
 
   // Island centres for a wide screen and for a phone. Network decomposition sits in the middle, the four
-  // symmetry-breaking problems around it, and sinkless orientation / degree splitting below.
+  // symmetry-breaking problems around it, and sinkless orientation between the LLL and degree splitting below.
   const GRAPH_LAYOUTS = {
     wide: {
-      width: 960, height: 690, maxIsland: 200, font: 17,
+      width: 960, height: 720, maxIsland: 200, font: 17,
       nodes: {
         "maximal-matching": [230, 100], mis: [730, 100], "network-decomposition": [480, 285],
         "edge-coloring": [230, 450], "vertex-coloring": [730, 450],
-        "sinkless-orientation": [370, 595], "degree-splitting": [590, 595],
+        lll: [285, 600], "sinkless-orientation": [480, 655], "degree-splitting": [690, 595],
       },
     },
     tall: {
-      width: 440, height: 880, maxIsland: 150, font: 17, loopUp: true,
+      width: 440, height: 1010, maxIsland: 150, font: 17, loopUp: true,
       nodes: {
         "maximal-matching": [112, 125], mis: [328, 125], "network-decomposition": [220, 310],
         "edge-coloring": [112, 525], "vertex-coloring": [328, 525],
-        "sinkless-orientation": [112, 760], "degree-splitting": [328, 760],
+        "sinkless-orientation": [112, 760], "degree-splitting": [340, 760], lll: [220, 925],
       },
+      bends: { "vertex-coloring>lll": -0.03 },   // left of degree splitting, right of sinkless orientation
     },
   };
 
@@ -1303,7 +1366,8 @@
         // A gentle curve, bending to the right of its direction, so that A→B and B→A do not overlap.
         const dx = B.x - A.x, dy = B.y - A.y, len = Math.hypot(dx, dy);
         const nx = -dy / len, ny = dx / len;
-        const bend = (key === "vertex-coloring>maximal-matching" ? 0.2 : 0.09) * len;   // around the middle island
+        // Around the middle island, or a layout's own bend (negative: to the left) past an island in the way.
+        const bend = ((L.bends || {})[key] ?? (key === "vertex-coloring>maximal-matching" ? 0.2 : 0.09)) * len;
         const ctrl = [A.x + dx / 2 - nx * bend * 2, A.y + dy / 2 - ny * bend * 2];
         // Where the curve leaves / reaches an island: towards the control point, just outside island and label.
         const rim = (G, gap) => {
@@ -1461,7 +1525,8 @@
     // when all classes are shown, so that e.g. a bound for cycles competes with one for trees.
     function settingOf(r) {
       const graph_class = r.bound === "lower" ? (state.graphClass === "all" ? "general" : state.graphClass) : r.graph_class;
-      return { ...r, graph_class, model: state.model, randomness: state.randomness };
+      // `colors` explicitly: for the LLL it is the non-enumerable palette of the criterion, which a spread drops.
+      return { ...r, colors: r.colors, graph_class, model: state.model, randomness: state.randomness };
     }
 
     const TRIVIAL = A.simplify("1", CONST).term;
@@ -1553,7 +1618,7 @@
 
     // Describe the sampled regimes where a result is best as ranges of Delta.
     function bestRanges(r) {
-      const set = bestIn.get(r.id);
+      const set = bestIn.get(r.id) || new Set();
       const idx = A.REGIMES.map((g, i) => (set.has(g.id) ? i : -1)).filter((i) => i >= 0);
       if (!idx.length) return [];
       const allowed = allowedRegimes(r);
@@ -1604,7 +1669,8 @@
       };
       // Coloring problems also choose a palette: COLOR_TREE nodes with an exact color count, the first shown first.
       // A problem with colors but no palettes listed here gets no timeline.
-      const TIMELINE_PALETTES = { "vertex-coloring": ["delta1", "delta"], "edge-coloring": ["two1", "two2", "eps"] };
+      const TIMELINE_PALETTES = { "vertex-coloring": ["delta1", "delta"], "edge-coloring": ["two1", "two2", "eps"],
+        lll: ["polynomial", "optimal", "exponential"] };
       const PALETTES = hasColors ? (TIMELINE_PALETTES[PROBLEM] || []).map((id) => COLOR_NODE[id]) : [null];
       if (!PALETTES.length) return null;
       view.palette = PALETTES[0];
@@ -1649,7 +1715,8 @@
           // restrict Delta (handled by the regime) or give the algorithm extra input such as a 2-coloring, which only
           // makes it stronger; other assumptions leave it out.
           const lowerOk = (a) => ASSUMPTION_REGIMES[a] || a.startsWith("given-");
-          const pool = results.filter((s) => appliesTo(s, palette ? { ...target, colors: s.colors } : target)
+          const pool = results.filter((s) => s.status !== "rejected"
+            && appliesTo(s, palette ? { ...target, colors: s.colors } : target)
             && paletteFits(s, palette)
             && (bound === "upper" || (s.assumptions || []).every(lowerOk)));
           for (const r of pool.sort((a, b) => a.year - b.year || a.id.localeCompare(b.id))) {
@@ -1731,7 +1798,7 @@
         ]);
       };
       const controls = el("div", { class: "evo-controls" }, [
-        ...(view.palette ? [segmented("Colors", PALETTES.map((p) => [p.id, tex(p.latex)]), (id) => id === view.palette.id,
+        ...(view.palette ? [segmented(PALETTE_LABEL, PALETTES.map((p) => [p.id, tex(p.latex)]), (id) => id === view.palette.id,
           (id) => { view.palette = PALETTES.find((p) => p.id === id); })] : []),
         segmented("Model", MODELS.map((m) => [m, m]), (m) => m === view.model, (m) => { view.model = m; }),
         segmented("Max. degree Δ", EVO_REGIMES.map((g) => [g.id, tex(g.label)]), (id) => id === view.regime.id,
@@ -1751,7 +1818,10 @@
         + "algorithms for bounded-degree graphs), each red region the runtimes ruled out by the strongest known lower "
         + "bound, with runtimes simplified to functions of n. The vertical axis lists the growth classes that occur in "
         + "order. "
-        + (view.palette
+        + (view.palette && PROBLEM === "lll"
+          ? "Algorithms for a weaker criterion count for a criterion, and lower bounds for a stronger one. A lower "
+            + "bound for a smaller degree d does not carry over, since the criterion depends on d."
+          : view.palette
           ? "Algorithms with fewer colors count for a palette, and lower bounds for more colors. A lower bound for a "
             + "smaller maximum degree does not carry over, since the palette grows with Δ."
           : LOWER_BOUNDS_CARRY_UP.has(PROBLEM)
@@ -1903,7 +1973,8 @@
       }
       const s = simplified.get(r.id).get(regime.id);
       if (s.na) {
-        cell.append(runtimeTex(r.runtime.latex), el("span", { class: "sub", text: "Not for this Δ" }));
+        // The result does not hold for this Delta (its graph class or assumptions rule it out).
+        cell.append(el("span", { class: "none", text: "—" }), el("span", { class: "sub", text: "Not applicable" }));
       } else if (s.error) {
         const text = /diameter/.test(s.error) ? "Depends on the diameter D" : "Could not simplify";
         cell.append(runtimeTex(r.runtime.latex), el("span", { class: "sub", text }));
@@ -1925,8 +1996,25 @@
       return cell;
     }
 
+    // The palette cell: a number of colors, or an LLL criterion with one line per condition (the criterion split
+    // at its top-level commas, e.g. "p(ed)^{4\lambda} < 1,\ \lambda \geq 8" into two lines).
+    function paletteNodes(r) {
+      if (!r.criterion) return [tex(r.colors.latex)];
+      const parts = [];
+      let depth = 0, start = 0;
+      const s = r.criterion.latex;
+      for (let i = 0; i < s.length; i++) {
+        if (s[i] === "{") depth++;
+        else if (s[i] === "}") depth--;
+        else if (s[i] === "," && depth === 0) { parts.push(s.slice(start, i)); start = i + 1; }
+      }
+      parts.push(s.slice(start));
+      return parts.map((p) => p.replace(/^(\s|\\[ ,;:!])+/, "").trim()).filter(Boolean)
+        .map((p) => el("div", { class: "criterion-line" }, [tex(p)]));
+    }
+
     function isBest(r, regime) {
-      const set = bestIn.get(r.id);
+      const set = bestIn.get(r.id) || new Set();
       return regime ? set.has(regime.id) : set.size > 0;
     }
 
@@ -1943,10 +2031,14 @@
                                      title: "Edit this result", text: "Edit" });
       const reportBtn = el("button", { type: "button", class: "bib-edit-btn entry-report", "aria-expanded": "false",
                                        title: "Report an issue with this result", text: "Report an issue" });
-      const tr = el("tr", { id: r.id, class: best ? "is-best" : null }, [
+      // The review status, shown next to "Edit" only while editing (see .status-chip in style.css).
+      const status = r.status || "approved";
+      const statusChip = el("span", { class: `chip status-chip status-${status}`,
+                                      title: `Status: ${status}`, text: humanize(status) });
+      const tr = el("tr", { id: r.id, class: [best ? "is-best" : null, `status-${status}`].filter(Boolean).join(" ") }, [
         yearCell,
         runtime,
-        ...(hasColors ? [el("td", { class: "col-colors" }, r.colors ? [tex(r.colors.latex)] : [])] : []),
+        ...(hasColors ? [el("td", { class: "col-colors" }, r.colors ? paletteNodes(r) : [])] : []),
         ...(hasDiscrepancy ? [el("td", { class: "col-colors" }, r.discrepancy ? [tex(r.discrepancy.latex)] : [])] : []),
         ...(hasDecomp ? [
           el("td", { class: "col-colors" }, r.decomposition ? [tex(r.decomposition.colors.latex)] : []),
@@ -1956,13 +2048,13 @@
           ] : []),
         ] : hasBestColumn ? [bestCell(r)] : []),
         el("td", { class: "col-model" }, [
-          el("span", { class: `chip ${r.randomness}`, text: r.randomness === "deterministic" ? "Det." : "Rand." }),
-          el("span", { class: "chip model", text: r.model }),
+          ...randomnessChips(r.randomness),
+          modelChip(r.model),
         ]),
         graphClass,
         sourceCell(r.sources),
         el("td", { class: "col-comments" }, [reductionChips(r), ...(r.comments ? commentNodes(r.comments) : [])].filter(Boolean)),
-        el("td", { class: "col-edit" }, [editBtn, reportBtn]),
+        el("td", { class: "col-edit" }, [statusChip, editBtn, reportBtn]),
       ]);
       editBtn.addEventListener("click", () => toggleResultForm(r, tr, editBtn));
       reportBtn.addEventListener("click", () => toggleResultReport(r, tr, reportBtn));
@@ -2003,7 +2095,8 @@
       const segmentValue = (r, key) => (key === "diameter" ? r.decomposition && r.decomposition.diameter_type : r[key]);
       const without = (...skip) => results.filter((r) => Object.entries(FILTERS).every(([k, f]) => skip.includes(k) || f(r)));
       const filtered = without(null);
-      bestIn = computeBest(filtered);
+      // Rejected results (only bundled for review, see build_site.py) are listed but not ranked.
+      bestIn = computeBest(filtered.filter((r) => r.status !== "rejected"));
       const rows = filtered.filter((r) => !state.onlyBest || isBest(r, regime)).sort(sorter(regime));
 
       // Options only appear when the active table has results for them. An option without results under the
@@ -2157,7 +2250,7 @@
     }
     if (hasColors) {
       document.getElementById("sort-runtime").closest("th")
-        .after(el("th", { scope: "col", text: "Colors" }));
+        .after(el("th", { scope: "col", text: PALETTE_LABEL }));
     }
     if (hasDecomp) {
       // No Delta: drop the slider, its note and the "State of the art for" column; add colors and diameter.
@@ -2437,6 +2530,7 @@
     "clique-product": { name: "Product", latex: "G \\times K_{\\Delta+1}", short: "G × K" },
     components: { name: "Remaining components", latex: "C \\subseteq G", short: null },
     "split-vertices": { name: "Split vertices", latex: "G^{\\pm}", short: null },
+    square: { name: "Square graph", latex: "G^{2}", short: "G²" },
   };
 
   function reductionName(r) {
@@ -2444,12 +2538,14 @@
   }
 
   // Diagram: the four symmetry-breaking problems in the corners, network decomposition in the middle, and
-  // sinkless orientation with the problems it reduces to (edge coloring, degree splitting) in a row below.
+  // sinkless orientation with the problems it reduces to (edge coloring, degree splitting) in a row below, and
+  // the LLL below them, in the middle so that its arrow to network decomposition passes between the boxes.
   const MAP_NODES = {
     "maximal-matching": [110, 50], mis: [470, 50],
     "edge-coloring": [110, 290], "vertex-coloring": [470, 290],
     "network-decomposition": [290, 170],
-    "sinkless-orientation": [110, 400], "degree-splitting": [470, 400],
+    "sinkless-orientation": [110, 400], "degree-splitting": [490, 400],
+    lll: [270, 500],
   };
   const SVG_NS = "http://www.w3.org/2000/svg";
 
@@ -2544,6 +2640,7 @@
     function problemCell(p) {
       const cell = el("td", { class: "col-problem" }, [problemLink(p.problem)]);
       if (p.colors) cell.append(el("span", { class: "sub" }, [tex(`${p.colors.latex} \\text{ colors}`)]));
+      if (p.criterion) cell.append(el("span", { class: "sub" }, [tex(p.criterion.latex), ` (${p.criterion.class})`]));
       return cell;
     }
 
@@ -2561,6 +2658,9 @@
       if (r.graph_class) {
         cell.append(el("span", { class: "sub", text: `Only on ${(GRAPH_CLASSES[r.graph_class] || humanize(r.graph_class)).toLowerCase()}` }));
       }
+      for (const a of r.assumptions || []) {
+        cell.append(el("span", { class: "sub", text: `Needs: ${ASSUMPTIONS[a] || humanize(a)}` }));
+      }
       return cell;
     }
 
@@ -2572,7 +2672,7 @@
       instanceCell(r),
       el("td", { class: "col-model" }, [
         ...modelChips(r.models),
-        ...(r.randomness === "randomized" ? [el("span", { class: "chip randomized", text: "Rand." })] : []),
+        ...randomnessChips(r.randomness),
       ]),
       sourceCell(r.sources),
       el("td", { class: "col-technique" }, [
@@ -2698,8 +2798,8 @@
         el("span", { class: "bib-result-problem" }, [name]),
         el("span", { class: "bib-result-runtime" }, [tex(r.runtime.latex)]),
         el("span", { class: "bib-result-model" }, [
-          el("span", { class: `chip ${r.randomness}`, text: r.randomness === "deterministic" ? "Det." : "Rand." }),
-          el("span", { class: "chip model", text: r.model }),
+          ...randomnessChips(r.randomness),
+          modelChip(r.model),
         ]),
         el("span", { class: "bib-result-meta", text: extras }),
       ]);
@@ -2942,6 +3042,8 @@
     { id: "ds", problem: "degree-splitting", name: "Degree splitting", variant: "directed",
       discrepancy: "eps*Delta", note: "directed, discrepancy εΔ for a constant ε > 0" },
     { id: "so", problem: "sinkless-orientation", name: "Sinkless orientation", note: "minimum degree Δ ≥ 3" },
+    { id: "lll", problem: "lll", palette: "polynomial", name: "Lovász Local Lemma",
+      note: "polynomial criterion, Δ = dependency degree d" },
   ];
 
   // The regimes of Delta offered in the overview; "worst" takes, for every bound, the worst case over all sampled Delta.
@@ -3019,7 +3121,7 @@
         variant: row.variant, discrepancy: row.discrepancy ? { expr: row.discrepancy } : undefined,
       };
       const lowerOk = (a) => ASSUMPTION_REGIMES[a] || a.startsWith("given-");
-      return data.results.filter((s) => s.problem === row.problem
+      return data.results.filter((s) => s.problem === row.problem && s.status !== "rejected"
         && appliesTo(s, palette ? { ...target, colors: s.colors } : target)
         && paletteFitsOf(row.problem, s, palette)
         && (bound === "upper" || (s.assumptions || []).every(lowerOk))

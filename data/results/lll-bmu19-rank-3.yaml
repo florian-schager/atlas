@@ -1,0 +1,21 @@
+id: lll-bmu19-rank-3
+title: Fixing variables along a coloring of G²
+problem: lll
+criterion:
+  class: exponential
+  latex: p < 2^{-d}
+bound: upper
+model: LOCAL
+randomness: deterministic
+graph_class: general
+assumptions:
+- variable-rank-3
+runtime:
+  latex: \mathcal{O}(d^{2} + \log^{*} n)
+  expr: O(Delta^2 + logstar(n))
+year: 2019
+sources:
+- paper: bmu19
+  reference: Corollary 1.4
+  url: https://arxiv.org/html/1908.06270v2#S1.Thmtheorem4
+status: approved

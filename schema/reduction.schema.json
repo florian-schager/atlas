@@ -22,8 +22,8 @@
       "required": ["graph", "n", "Delta"],
       "properties": {
         "graph": {
-          "description": "same: the input graph G; line-graph: L(G); clique-product: G x K_{Delta+1}; components: the connected components of a subgraph of G that remain after a first phase (e.g. shattering); split-vertices: the bipartite graph with a black and a white copy of every node, with an edge from the black copy of u to the white copy of v for every edge oriented from u to v (with its sides given).",
-          "enum": ["same", "line-graph", "clique-product", "components", "split-vertices"]
+          "description": "same: the input graph G; line-graph: L(G); clique-product: G x K_{Delta+1}; components: the connected components of a subgraph of G that remain after a first phase (e.g. shattering); split-vertices: the bipartite graph with a black and a white copy of every node, with an edge from the black copy of u to the white copy of v for every edge oriented from u to v (with its sides given); square: G^2, the nodes of G, adjacent if their distance in G is at most 2.",
+          "enum": ["same", "line-graph", "clique-product", "components", "split-vertices", "square"]
         },
         "n": { "description": "Number of nodes (an upper bound).", "$ref": "#/$defs/expression" },
         "Delta": { "description": "Maximum degree (an upper bound).", "$ref": "#/$defs/expression" }
@@ -32,6 +32,12 @@
     "graph_class": {
       "description": "Only for reductions that work on one graph class, e.g. 3-coloring an oriented cycle from an MIS. Left out for reductions that work on all graphs.",
       "enum": ["general", "bounded-degree", "growth-bounded", "bounded-arboricity", "girth-7", "bipartite", "trees", "paths", "cycles"]
+    },
+    "assumptions": {
+      "description": "Assumptions the reduction needs on the input, e.g. a minimum degree for sinkless orientation as an LLL. Algorithms derived through it carry them.",
+      "type": "array",
+      "items": { "enum": ["given-2-coloring", "given-orientation-towards-root", "max-degree-log21", "min-degree-log7", "max-degree-log", "max-degree-log1delta", "max-degree-constant", "max-degree-poly", "eps-greater-inverse-delta", "max-degree-log-eps2", "eps-greater-log-over-delta", "eps4-greater-log-delta-over-delta", "eps4-greater-log-delta-loglog2-over-delta", "max-degree-loglog15", "variable-rank-2", "variable-rank-3", "min-degree-log-max-degree"] },
+      "uniqueItems": true
     },
     "runtime": {
       "description": "Total rounds for `from`. T is the runtime of the algorithm for `to` on the instance; the output parameters of `to` are c (colors of a coloring) and C, D (colors and cluster diameter of a network decomposition).",
@@ -75,8 +81,16 @@
       "additionalProperties": false,
       "required": ["problem"],
       "properties": {
-        "problem": { "enum": ["maximal-matching", "mis", "vertex-coloring", "edge-coloring", "network-decomposition", "degree-splitting", "sinkless-orientation"] },
-        "colors": { "description": "Number of colors, for coloring problems, in terms of the input graph.", "$ref": "#/$defs/expression" }
+        "problem": { "enum": ["maximal-matching", "mis", "vertex-coloring", "edge-coloring", "network-decomposition", "degree-splitting", "sinkless-orientation", "lll"] },
+        "colors": { "description": "Number of colors, for coloring problems, in terms of the input graph.", "$ref": "#/$defs/expression" },
+        "criterion": {
+          "description": "LLL criterion of the instance, for the Lovász Local Lemma (see result.schema.json).",
+          "type": "object", "additionalProperties": false, "required": ["class", "latex"],
+          "properties": {
+            "class": { "enum": ["optimal", "polynomial", "exponential", "any"] },
+            "latex": { "type": "string" }
+          }
+        }
       }
     },
     "expression": {

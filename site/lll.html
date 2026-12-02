@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lovász Local Lemma · Atlas of Distributed Algorithms</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+  <link rel="stylesheet" href="style.css?v=22a66a8b2b">
+  <link rel="icon" href="favicon.svg?v=e57b830f71" type="image/svg+xml">
+</head>
+<body data-problem="lll">
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="index.html">Atlas of Distributed Algorithms</a>
+      <nav class="site-nav" aria-label="Site">
+        <details class="nav-menu">
+          <summary class="active">Problems</summary>
+          <div class="nav-menu-list">
+            <a href="maximal-matching.html">Maximal matching</a>
+            <a href="mis.html">MIS</a>
+            <a href="vertex-coloring.html">Vertex coloring</a>
+            <a href="edge-coloring.html">Edge coloring</a>
+            <a href="network-decomposition.html">Network decomposition</a>
+            <a href="degree-splitting.html">Degree splitting</a>
+            <a href="sinkless-orientation.html">Sinkless orientation</a>
+            <a class="active" aria-current="page" href="lll.html">Lovász Local Lemma</a>
+          </div>
+        </details>
+        <details class="nav-menu">
+          <summary>Models</summary>
+          <div class="nav-menu-list">
+            <a href="local.html">LOCAL</a>
+            <a href="congest.html">CONGEST</a>
+          </div>
+        </details>
+        <a href="reductions.html">Reductions</a>
+        <a href="bibliography.html">Bibliography</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="problem">
+      <div class="problem-text" id="problem-text">
+        <p class="eyebrow">Problem</p>
+        <h1>Lovász Local Lemma</h1>
+        <p>
+          In the <em>distributed Lovász Local Lemma</em> (LLL), independent random variables determine a set of
+          bad events, each of probability at most $p$ and each sharing variables with at most $d$ other events.
+          The communication network is the dependency graph: one node per event, adjacent if the events share a
+          variable. If $ep(d+1) &lt; 1$, the lemma guarantees an assignment that avoids all bad events, and the
+          nodes have to agree on one. Many coloring and orientation problems are instances of the LLL.
+        </p>
+        <p class="params">
+          Runtimes are given in rounds, in terms of the number of events $n$ and the dependency degree $d$
+          (written $\Delta$ in the filters). Results are grouped by the criterion they need, from the optimal
+          $ep(d+1) &lt; 1$ through polynomial ($p \cdot \mathrm{poly}(d) &lt; 1$) and exponential
+          ($p &lt; 2^{-\Theta(d)}$) criteria to bounds that hold for any criterion $p \cdot f(d) &lt; 1$.
+        </p>
+      </div>
+
+      <figure class="illustration">
+        <svg viewBox="0 0 480 290" role="img" aria-labelledby="fig-title fig-desc">
+          <title id="fig-title">Hypergraph 2-coloring as an LLL</title>
+          <desc id="fig-desc">Four hyperedges at the top, each on three of six nodes at the bottom. Every node has a color, red or blue, and no hyperedge has all its nodes in one color, so no bad event occurs.</desc>
+          <g class="edges">
+            <line x1="126" y1="55" x2="50" y2="235"/>
+            <line x1="126" y1="55" x2="126" y2="235"/>
+            <line x1="126" y1="55" x2="202" y2="235"/>
+            <line x1="202" y1="55" x2="126" y2="235"/>
+            <line x1="202" y1="55" x2="202" y2="235"/>
+            <line x1="202" y1="55" x2="278" y2="235"/>
+            <line x1="278" y1="55" x2="202" y2="235"/>
+            <line x1="278" y1="55" x2="278" y2="235"/>
+            <line x1="278" y1="55" x2="354" y2="235"/>
+            <line x1="354" y1="55" x2="278" y2="235"/>
+            <line x1="354" y1="55" x2="354" y2="235"/>
+            <line x1="354" y1="55" x2="430" y2="235"/>
+          </g>
+          <g class="nodes">
+            <circle class="free" cx="126" cy="55" r="13"/>
+            <circle class="free" cx="202" cy="55" r="13"/>
+            <circle class="free" cx="278" cy="55" r="13"/>
+            <circle class="free" cx="354" cy="55" r="13"/>
+            <circle class="color-1" cx="50" cy="235" r="10"/>
+            <circle class="color-2" cx="126" cy="235" r="10"/>
+            <circle class="color-1" cx="202" cy="235" r="10"/>
+            <circle class="color-2" cx="278" cy="235" r="10"/>
+            <circle class="color-1" cx="354" cy="235" r="10"/>
+            <circle class="color-1" cx="430" cy="235" r="10"/>
+          </g>
+        </svg>
+        <figcaption>
+          <span class="caption-text">
+            Hypergraph $2$-coloring: each node (bottom) picks a random color, and a hyperedge (top) is a bad
+            event if all its nodes get the same color. Events that share a node are adjacent in the dependency graph.
+          </span>
+        </figcaption>
+      </figure>
+    </section>
+
+    <section class="results" id="results"></section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap" id="footer-text"></div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"></script>
+  <script src="data.js?v=8cc1c06bd5"></script>
+  <script src="asymptotics.js?v=21cf5400d7"></script>
+  <script src="app.js?v=db171502b9"></script>
+</body>
+</html>

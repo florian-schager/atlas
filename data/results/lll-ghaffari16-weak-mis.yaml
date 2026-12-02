@@ -1,0 +1,19 @@
+id: lll-ghaffari16-weak-mis
+title: Resampling via faster weak MIS
+problem: lll
+criterion:
+  class: optimal
+  latex: ep(d+1) < 1
+bound: upper
+model: LOCAL
+randomness: randomized
+graph_class: general
+runtime:
+  latex: \mathcal{O}(\log d \cdot \log_{1/ep(d+1)} n)
+  expr: O(log(Delta) * log(n))
+year: 2015
+sources:
+- paper: ghaffari16
+  reference: Section 1.3 (C6)
+comments: improves the weak MIS of [[lll-cps14-weak-mis]]
+status: pending

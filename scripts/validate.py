@@ -92,6 +92,18 @@ def check_references(entries):
                 errors.append(f"results/{rid}: degree splitting results need '{key}'")
             if not splitting and key in result:
                 errors.append(f"results/{rid}: '{key}' is only for degree splitting results")
+        lll = result.get("problem") == "lll"
+        if lll and "criterion" not in result:
+            errors.append(f"results/{rid}: LLL results need 'criterion'")
+        if not lll and "criterion" in result:
+            errors.append(f"results/{rid}: 'criterion' is only for LLL results")
+        # An algorithm derived through a reduction that needs assumptions on the input carries them.
+        if target is not None and result.get("bound") == "upper":
+            for x in fits:
+                missing = set(x.get("assumptions", [])) - set(result.get("assumptions", []))
+                if missing:
+                    errors.append(f"results/{rid}: derived through {x['id']}, so it needs the assumptions "
+                                  f"{', '.join(sorted(missing))}")
     for folder in ("results", "reductions"):
         for rid, entry in entries[folder].items():
             for s in entry.get("sources", []):

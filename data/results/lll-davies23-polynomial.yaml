@@ -1,0 +1,20 @@
+id: lll-davies23-polynomial
+title: Resilient instances
+problem: lll
+criterion:
+  class: polynomial
+  latex: p \leq d^{-c}
+bound: upper
+model: LOCAL
+randomness: randomized
+graph_class: general
+runtime:
+  latex: \mathcal{O}(d / \log d + \log^{\mathcal{O}(1)} \log n)
+  expr: O(Delta / log(Delta)) + poly(log(log(n)))
+year: 2022
+sources:
+- paper: davies23
+  reference: Corollary 20
+  url: https://arxiv.org/html/2208.08701v2#Thmtheorem20
+comments: some constant c; Theorem 2 trades the criterion for the runtime
+status: pending

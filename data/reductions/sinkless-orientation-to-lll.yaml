@@ -1,0 +1,31 @@
+id: sinkless-orientation-to-lll
+title: Sinks as bad events
+from:
+  problem: sinkless-orientation
+to:
+  problem: lll
+  criterion:
+    class: polynomial
+    latex: p = 2^{-\Delta}
+instance:
+  graph: same
+  n:
+    latex: n
+    expr: n
+  Delta:
+    latex: \Delta
+    expr: Delta
+assumptions:
+- min-degree-log-max-degree
+runtime:
+  latex: T
+  expr: T
+models:
+- LOCAL
+year: 2015
+sources:
+- paper: bfhklrsu16
+  reference: Theorem 5
+  url: https://arxiv.org/html/1511.00900v1#Thmtheorem5
+comments: random orientation; a node of degree k is a sink with probability 2^-k
+status: pending

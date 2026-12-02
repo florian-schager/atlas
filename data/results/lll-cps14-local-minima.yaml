@@ -1,0 +1,18 @@
+id: lll-cps14-local-minima
+title: Resampling local ID minima
+problem: lll
+criterion:
+  class: polynomial
+  latex: epd^{2} < 1
+bound: upper
+model: LOCAL
+randomness: randomized
+graph_class: general
+runtime:
+  latex: \mathcal{O}(\log_{1/epd^{2}} n)
+  expr: O(log(n))
+year: 2014
+sources:
+- paper: cps14
+  reference: Corollary 3.4
+status: pending

@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Reductions · Atlas of Distributed Algorithms</title>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
-  <link rel="stylesheet" href="style.css?v=9cc2af09a5">
+  <link rel="stylesheet" href="style.css?v=22a66a8b2b">
   <link rel="icon" href="favicon.svg?v=e57b830f71" type="image/svg+xml">
 </head>
 <body data-page="reductions">
@@ -23,6 +23,7 @@
             <a href="network-decomposition.html">Network decomposition</a>
             <a href="degree-splitting.html">Degree splitting</a>
             <a href="sinkless-orientation.html">Sinkless orientation</a>
+            <a href="lll.html">Lovász Local Lemma</a>
           </div>
         </details>
         <details class="nav-menu">
@@ -54,6 +55,8 @@
           <dd>Line graph: one node per edge of $G$, adjacent if the edges share an endpoint.</dd>
           <dt>$G \times K_{\Delta+1}$</dt>
           <dd>$\Delta+1$ copies of every node; the copies of a node form a clique, and the $i$-th copies of adjacent nodes are adjacent.</dd>
+          <dt>$G^2$</dt>
+          <dd>Square graph: the nodes of $G$, adjacent if their distance in $G$ is at most $2$.</dd>
           <dt>$(C, D)$-ND</dt>
           <dd>Network decomposition: clusters of diameter at most $D$, colored with $C$ colors so that adjacent clusters get different colors.</dd>
           <dt>$c$</dt>
@@ -62,7 +65,7 @@
       </div>
 
       <figure class="illustration">
-        <svg class="reduction-map" id="reduction-map" viewBox="0 0 580 450" role="img" aria-labelledby="map-title">
+        <svg class="reduction-map" id="reduction-map" viewBox="0 0 580 540" role="img" aria-labelledby="map-title">
           <title id="map-title">Reductions between the problems</title>
         </svg>
         <figcaption>
@@ -114,7 +117,7 @@
 
   <script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"></script>
-  <script src="data.js?v=4bce79a8fd"></script>
-  <script src="app.js?v=7fc04e0547"></script>
+  <script src="data.js?v=8cc1c06bd5"></script>
+  <script src="app.js?v=db171502b9"></script>
 </body>
 </html>

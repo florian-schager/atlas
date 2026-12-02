@@ -1,8 +1,11 @@
 """Serve the site locally, with an API for editing papers from the bibliography page.
 
-Usage: python scripts/serve.py [port]        (default port 8765, http://localhost:8765)
+Usage: python scripts/serve.py [port] [--include-unapproved]        (default port 8765, http://localhost:8765)
 
-GET  /api/status         -> {"editable": true}; the edit forms show working Save buttons only then.
+The site is rebuilt (scripts/build_site.py, with --include-unapproved if given) when the server starts, and again
+when a page or data.js is requested after a file in data/ or a front-end asset (app.js, style.css, ...) changed.
+
+GET  /api/status        -> {"editable": true}; the edit forms show working Save buttons only then.
 POST /api/papers/<id>    -> body: the paper as JSON (same fields as data/papers/<id>.yaml).
                             The entry is checked against schema/paper.schema.json and against the
                             existing authors and venues, written to data/papers/<id>.yaml, and the
@@ -16,6 +19,7 @@ Only existing entries can be edited (id and problem stay), and the server only l
 import json
 import re
 import sys
+import threading
 from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
@@ -34,6 +38,27 @@ FIELD_ORDER = ["id", "label", "title", "authors", "public_url", "versions"]
 VERSION_ORDER = ["type", "venue", "year", "title", "doi", "arxiv", "url"]
 RESULT_ORDER = list(RESULT_SCHEMA["properties"])          # id, title, problem, ... status
 SOURCE_ORDER = ["paper", "name", "reference", "url", "ai_generated"]
+
+# Front-end files whose content hashes build_site.stamp_assets writes into the pages (data.js is its output).
+STAMPED_ASSETS = ("asymptotics.js", "app.js", "style.css", "favicon.svg")
+_build_lock = threading.Lock()
+_built_from = None   # the inputs (see build_inputs) the current site/data.js was built from
+
+
+def build_inputs():
+    """Every data file and stamped asset with its modification time; changes when one is added, removed or edited."""
+    files = [*(ROOT / "data").rglob("*.yaml"), *(SITE / a for a in STAMPED_ASSETS if (SITE / a).exists())]
+    return tuple(sorted((str(p.relative_to(ROOT)), p.stat().st_mtime_ns) for p in files))
+
+
+def rebuild(force=False):
+    """Rebuild the site if its inputs changed since the last build (always with force)."""
+    global _built_from
+    with _build_lock:   # requests are handled in parallel threads
+        inputs = build_inputs()
+        if force or inputs != _built_from:
+            build_site.main()
+            _built_from = inputs
 
 
 def load(folder):
@@ -119,6 +144,10 @@ class Handler(SimpleHTTPRequestHandler):
     def do_GET(self):
         if self.path == "/api/status":
             return self._json(200, {"editable": True})
+        path = self.path.split("?", 1)[0]
+        # A page load requests the page first, so the asset versions written into it are already current.
+        if path == "/" or path.endswith(".html") or path == "/data.js":
+            rebuild()
         return super().do_GET()
 
     def _body(self):
@@ -138,7 +167,7 @@ class Handler(SimpleHTTPRequestHandler):
             return self._json(400, {"errors": errors})
         target.write_text(yaml.safe_dump(result, allow_unicode=True, sort_keys=False, width=1000),
                           encoding="utf-8", newline="\n")
-        build_site.main()
+        rebuild(force=True)
         return self._json(200, {"saved": f"data/results/{rid}.yaml"})
 
     def do_POST(self):
@@ -161,7 +190,7 @@ class Handler(SimpleHTTPRequestHandler):
             return self._json(400, {"errors": errors})
         target.write_text(yaml.safe_dump(paper, allow_unicode=True, sort_keys=False, width=1000),
                           encoding="utf-8", newline="\n")
-        build_site.main()
+        rebuild(force=True)
         return self._json(200, {"saved": f"data/papers/{pid}.yaml"})
 
 
@@ -172,7 +201,9 @@ class Server(ThreadingHTTPServer):
 
 
 def main():
-    port = int(sys.argv[1]) if len(sys.argv) > 1 else 8765
+    # --include-unapproved (see build_site.py) is read by build_site.main() from sys.argv on every rebuild.
+    port = next((int(a) for a in sys.argv[1:] if a.isdigit()), 8765)
+    rebuild(force=True)
     server = Server(("127.0.0.1", port), partial(Handler, directory=str(SITE)))
     print(f"Serving {SITE} at http://localhost:{port} (paper editing enabled)")
     server.serve_forever()
