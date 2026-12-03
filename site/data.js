@@ -4567,6 +4567,45 @@ window.ATLAS_DATA = {
     ]
    }
   },
+  "nolin26": {
+   "id": "nolin26",
+   "label": "Nolin, 2026",
+   "title": "Brief Announcement: Sinkless Orientation Made Trivial",
+   "authors": [
+    "Alexandre Nolin"
+   ],
+   "sort_key": "nolin-alexandre 2026",
+   "public_url": "https://dl.acm.org/doi/10.1145/3796701.3815953",
+   "links": [],
+   "versions": [
+    {
+     "type": "conference",
+     "venue": "PODC",
+     "venue_name": "ACM Symposium on Principles of Distributed Computing",
+     "year": 2026,
+     "title": null,
+     "doi": "10.1145/3796701.3815953",
+     "arxiv": null
+    }
+   ],
+   "raw": {
+    "id": "nolin26",
+    "label": "Nolin, 2026",
+    "title": "Brief Announcement: Sinkless Orientation Made Trivial",
+    "authors": [
+     "nolin-alexandre"
+    ],
+    "public_url": "https://dl.acm.org/doi/10.1145/3796701.3815953",
+    "versions": [
+     {
+      "type": "conference",
+      "venue": "podc",
+      "year": 2026,
+      "doi": "10.1145/3796701.3815953"
+     }
+    ]
+   }
+  },
   "pr01": {
    "id": "pr01",
    "label": "PR, 2001",
@@ -7663,7 +7702,7 @@ window.ATLAS_DATA = {
     "expr": "eps*Delta"
    },
    "bound": "upper",
-   "model": "LOCAL",
+   "model": "CONGEST",
    "randomness": "deterministic",
    "graph_class": "general",
    "runtime": {
@@ -7691,7 +7730,7 @@ window.ATLAS_DATA = {
     "expr": "eps*Delta"
    },
    "bound": "upper",
-   "model": "LOCAL",
+   "model": "CONGEST",
    "randomness": "deterministic",
    "graph_class": "general",
    "runtime": {
@@ -10763,6 +10802,53 @@ window.ATLAS_DATA = {
      "reference": "Corollary 1.3"
     }
    ],
+   "status": "approved"
+  },
+  {
+   "id": "so-nolin26-congest",
+   "title": "Sinksparse orientation",
+   "problem": "sinkless-orientation",
+   "bound": "upper",
+   "model": "CONGEST",
+   "randomness": "deterministic",
+   "graph_class": "general",
+   "runtime": {
+    "latex": "\\mathcal{O}(\\log_{\\Delta} n)",
+    "expr": "O(log(n) / log(Delta))"
+   },
+   "year": 2026,
+   "sources": [
+    {
+     "paper": "nolin26",
+     "reference": "Theorem 1.1"
+    }
+   ],
+   "comments": "on all graphs of minimum degree Δ ≥ 3",
+   "status": "approved"
+  },
+  {
+   "id": "so-nolin26-congest-randomized",
+   "title": "Shattering",
+   "problem": "sinkless-orientation",
+   "bound": "upper",
+   "model": "CONGEST",
+   "randomness": "randomized",
+   "graph_class": "general",
+   "runtime": {
+    "latex": "\\mathcal{O}(\\log_{\\Delta}\\log n)",
+    "expr": "O(log(log(n)) / log(Delta))"
+   },
+   "year": 2026,
+   "sources": [
+    {
+     "paper": "nolin26",
+     "reference": "Theorem 1.1"
+    },
+    {
+     "paper": "gs17"
+    }
+   ],
+   "comments": "on all graphs of minimum degree Δ ≥ 3",
    "status": "approved"
   },
   {

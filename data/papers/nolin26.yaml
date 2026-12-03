@@ -1,0 +1,11 @@
+id: nolin26
+label: Nolin, 2026
+title: 'Brief Announcement: Sinkless Orientation Made Trivial'
+authors:
+- nolin-alexandre
+public_url: https://dl.acm.org/doi/10.1145/3796701.3815953
+versions:
+- type: conference
+  venue: podc
+  year: 2026
+  doi: 10.1145/3796701.3815953

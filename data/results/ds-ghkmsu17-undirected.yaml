@@ -6,7 +6,7 @@ discrepancy:
   latex: \varepsilon \deg(v) + 4
   expr: eps*Delta
 bound: upper
-model: LOCAL
+model: CONGEST
 randomness: deterministic
 graph_class: general
 runtime:
