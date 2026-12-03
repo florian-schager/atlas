@@ -1421,26 +1421,29 @@
   // ---------- landing page: problem graph ----------
 
   // Island centres for a wide screen and for a phone. Network decomposition sits in the middle, the four
-  // symmetry-breaking problems around it, and sinkless orientation between the LLL and degree splitting below.
+  // symmetry-breaking problems around it, and degree splitting (with sinkless orientation) and the LLL below.
   const GRAPH_LAYOUTS = {
     wide: {
-      width: 960, height: 720, maxIsland: 200, font: 17,
+      width: 960, height: 775, maxIsland: 200, font: 17, compass: [895, 700],
       nodes: {
         "maximal-matching": [230, 100], mis: [730, 100], "network-decomposition": [480, 285],
         "edge-coloring": [230, 450], "vertex-coloring": [730, 450],
-        lll: [285, 600], "sinkless-orientation": [480, 655], "degree-splitting": [690, 595],
+        "degree-splitting": [330, 630], lll: [660, 655],
       },
     },
     tall: {
-      width: 440, height: 1010, maxIsland: 150, font: 17, loopUp: true,
+      width: 440, height: 860, maxIsland: 150, font: 17, loopUp: true,
       nodes: {
         "maximal-matching": [112, 125], mis: [328, 125], "network-decomposition": [220, 310],
         "edge-coloring": [112, 525], "vertex-coloring": [328, 525],
-        "sinkless-orientation": [112, 760], "degree-splitting": [340, 760], lll: [220, 925],
+        "degree-splitting": [110, 740], lll: [310, 760],
       },
-      bends: { "vertex-coloring>lll": -0.03 },   // left of degree splitting, right of sinkless orientation
     },
   };
+
+  // Problems drawn as the core of another problem's island: special cases of it, every instance of the inner
+  // problem being one of the outer problem. The reduction between the two is left out, since the nesting shows it.
+  const NESTED = { "sinkless-orientation": "degree-splitting" };
 
   // Per reduction pair "from>to": the results derived through it, i.e. algorithms for `from` built on a result
   // for `to`, and lower bounds for `to` built on a result for `from` (see reductionFor).
@@ -1456,6 +1459,81 @@
       counts.get(key)[r.bound === "lower" ? "lower" : "upper"]++;
     }
     return counts;
+  }
+
+  // The sea behind the islands: shallows along the coasts, depth contours further out and a compass rose. Each
+  // contour follows all islands together, as the outline of the union of their coasts grown by its depth: a mask
+  // keeps what lies within that depth of some island but not within a slightly smaller one.
+  function drawSea(L, layoutName, shapes) {
+    const W = L.width, H = L.height;
+    const grown = (d, fill) => shapes.map((G) => svg("ellipse", { cx: G.x, cy: G.y, rx: G.rx + d, ry: G.ry + d, fill }));
+    const defs = svg("defs");
+    const sea = svg("g", { class: "pg-sea", "aria-hidden": "true" }, [defs, svg("g", { class: "pg-shallows" }, grown(12))]);
+    [22, 40, 62, 88].forEach((d, i) => {
+      const id = `pg-depth-${layoutName}-${i}`;
+      defs.append(svg("mask", { id, maskUnits: "userSpaceOnUse", x: 0, y: 0, width: W, height: H },
+        [...grown(d, "white"), ...grown(d - 1.2, "black")]));
+      sea.append(svg("rect", { x: 0, y: 0, width: W, height: H, class: "pg-contour", mask: `url(#${id})`, opacity: 1 - i * 0.22 }));
+    });
+    if (L.compass) {
+      const [x, y] = L.compass, r = 20;
+      const needle = (a, len, cls) => {
+        const p = (t, l) => `${x + Math.sin(t) * l},${y - Math.cos(t) * l}`;
+        return svg("path", { class: `needle${cls ? ` ${cls}` : ""}`, d: `M${p(a, len)} L${p(a + Math.PI / 2, 4)} L${p(a - Math.PI / 2, 4)} Z` });
+      };
+      sea.append(svg("g", { class: "pg-compass" }, [
+        svg("circle", { cx: x, cy: y, r }),
+        svg("circle", { cx: x, cy: y, r: r - 4 }),
+        ...[1, 3, 5, 7].map((k) => needle(k * Math.PI / 4, r * 0.6)),
+        needle(Math.PI / 2, r + 4), needle(Math.PI, r + 4), needle(-Math.PI / 2, r + 4),
+        needle(0, r + 4, "is-north"),
+        svg("text", { x, y: y - r - 9, "text-anchor": "middle", text: "N" }),
+      ]));
+    }
+    return sea;
+  }
+
+  // A small sailing ship seen from the side, bow to the right, its waterline on y = 0.
+  const ship = () => svg("g", { class: "pg-ship", opacity: 0 }, [
+    svg("path", { class: "sail", d: "M0.7 -11 L0.7 -2.6 L6.8 -2.6 Z M-0.7 -9 L-0.7 -2.6 L-5.6 -2.6 Z" }),
+    svg("path", { class: "mast", d: "M0 -11.6 L0 -1" }),
+    svg("path", { class: "hull", d: "M-7.6 -1.2 L7.8 -1.2 L4.8 2.8 L-5.6 2.8 Z" }),
+  ]);
+
+  // Ships sailing the lanes, evenly spaced, at the same speed everywhere, so that longer lanes take longer to
+  // cross. They fade in leaving port and out arriving, and face the way they sail. With reduced motion they stay
+  // put along their lanes; off screen they rest.
+  function sailShips(root, lanes) {
+    if (root.stopShips) root.stopShips();
+    const items = lanes.filter((l) => l.ships.length).map((l) => ({ ...l, len: l.path.getTotalLength() }));
+    const SPEED = 26;                                  // viewBox units per second
+    const still = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const place = (seconds) => {
+      for (const { path, ships, len } of items) {
+        ships.forEach((s, i) => {
+          const t = still.matches ? (i + 0.5) / ships.length : (seconds * SPEED / len + i / ships.length) % 1;
+          const l = t * len, p = path.getPointAtLength(l);
+          const ahead = path.getPointAtLength(Math.min(len, l + 2)), behind = path.getPointAtLength(Math.max(0, l - 2));
+          const fade = still.matches ? 1 : Math.max(0, Math.min(1, t / 0.06, (1 - t) / 0.06));
+          s.setAttribute("transform", `translate(${p.x.toFixed(1)} ${p.y.toFixed(1)}) scale(${ahead.x < behind.x ? -1 : 1} 1)`);
+          s.setAttribute("opacity", fade.toFixed(2));
+        });
+      }
+    };
+    let frame = 0, visible = true;
+    const start = performance.now();
+    const tick = (now) => { place((now - start) / 1000); frame = requestAnimationFrame(tick); };
+    const run = () => {
+      cancelAnimationFrame(frame);
+      if (still.matches || !visible) place((performance.now() - start) / 1000);
+      else frame = requestAnimationFrame(tick);
+    };
+    const io = new IntersectionObserver(([e]) => { visible = e.isIntersecting; run(); });
+    io.observe(root);
+    still.addEventListener("change", run);
+    root.stopShips = () => { cancelAnimationFrame(frame); io.disconnect(); still.removeEventListener("change", run); };
+    place(0);
+    run();
   }
 
   function drawProblemGraph(root, layoutName) {
@@ -1478,7 +1556,21 @@
     for (const r of data.results) total[r.problem] = (total[r.problem] || 0) + 1;
     const maxTotal = Math.max(1, ...Object.values(total));
     const geo = {};                                    // centre and ellipse radii used to attach arrows
+    const coresOf = (id) => Object.keys(NESTED).filter((inner) => NESTED[inner] === id);
+    // A disc with the same area as the land of an ordinary island for t results.
+    const discRadius = (t) => Math.max(20, 0.352 * L.maxIsland * Math.sqrt(t / maxTotal));
     for (const [id, [x, y]] of Object.entries(L.nodes)) {
+      const cores = coresOf(id);
+      if (cores.length) {
+        // A ring around its cores: the whole disc counts the results of the outer problem and of its cores.
+        const R = discRadius(cores.reduce((s, c) => s + (total[c] || 0), total[id] || 0));
+        geo[id] = { x, y, w: 2 * R, h: 2 * R, rx: R, ry: R, ring: true };
+        for (const c of cores) {
+          const r = discRadius(total[c] || 0);
+          geo[c] = { x, y, w: 2 * r, h: 2 * r, rx: r, ry: r, core: id };
+        }
+        continue;
+      }
       const w = Math.max(56, L.maxIsland * Math.sqrt((total[id] || 0) / maxTotal)), h = w * 100 / 140;
       geo[id] = { x, y, w, h, rx: w * 0.43, ry: h * 0.41 };
     }
@@ -1488,39 +1580,104 @@
     const pairs = new Map();
     for (const r of data.reductions || []) {
       if (!geo[r.from.problem] || !geo[r.to.problem]) continue;
+      if (NESTED[r.from.problem] === r.to.problem) continue;
       const key = `${r.from.problem}>${r.to.problem}`;
       if (!pairs.has(key)) pairs.set(key, []);
       pairs.get(key).push(r);
     }
-    const maxCount = Math.max(1, ...[...counts.values()].map((c) => c.upper + c.lower));
-    const strokeFor = (n) => (n ? 2 + 8 * n / maxCount : 1.4);
     const cx = L.width / 2, cy = L.height / 2;
+    const lanes = [];                                  // the ships on each lane, for sailShips
 
     const arrows = svg("g", { class: "pg-arrows" });
     const nodes = svg("g", { class: "pg-nodes" });
+    // Arrows from or to a core cross the ring around it, so they go on top of the islands.
+    const coreArrows = svg("g", { class: "pg-arrows" });
     root.setAttribute("viewBox", `0 0 ${L.width} ${L.height}`);
-    root.replaceChildren(arrows, nodes);
+    root.replaceChildren(drawSea(L, layoutName, Object.values(geo).filter((G) => !G.core)), arrows, nodes, coreArrows);
+
+    const summaryOf = (id) => {
+      const results = data.results.filter((r) => r.problem === id);
+      const lower = results.filter((r) => r.bound === "lower").length;
+      return { n: results.length, text: [plural(results.length - lower, "algorithm"), lower && plural(lower, "lower bound")].filter(Boolean).join(" · ") };
+    };
+    // A problem's name and result count, centred below y; returns the box around both.
+    const addLabel = (parent, x, y, title, n) => {
+      const name = svg("text", { x, y, class: "pg-name", "text-anchor": "middle", "font-size": L.font, text: title });
+      const count = svg("text", { x, y: y + L.font * 1.15, class: "pg-total", "text-anchor": "middle",
+        "font-size": L.font * 0.8, text: plural(n, "result") });
+      parent.append(name, count);
+      const a = name.getBBox(), b = count.getBBox();
+      return { x0: Math.min(a.x, b.x) - 6, x1: Math.max(a.x + a.width, b.x + b.width) + 6, y0: a.y - 2, y1: b.y + b.height + 4, name: a };
+    };
+    const node = (id, isl, s, children) => svg("a", {
+      href: isl.href, class: "pg-node", "data-problem": id, "aria-label": `${isl.title}: ${s.text}`,
+    }, [svg("title", { text: `${isl.title}\n${isl.desc}\n${s.text}` }), ...children]);
 
     for (const [id, G] of Object.entries(geo)) {
       const isl = islands[id];
-      if (!isl) continue;
-      const results = data.results.filter((r) => r.problem === id);
-      const lower = results.filter((r) => r.bound === "lower").length;
-      const summary = [plural(results.length - lower, "algorithm"), lower && plural(lower, "lower bound")].filter(Boolean).join(" · ");
-      const art = isl.art.cloneNode(true);
-      art.setAttribute("class", "pg-island");
-      for (const [k, v] of Object.entries({ x: G.x - G.w / 2, y: G.y - G.h / 2, width: G.w, height: G.h })) art.setAttribute(k, v);
-      const labelY = G.y + G.h / 2 + L.font * 0.6;
-      const name = svg("text", { x: G.x, y: labelY, class: "pg-name", "text-anchor": "middle", "font-size": L.font, text: isl.title });
-      const count = svg("text", { x: G.x, y: labelY + L.font * 1.15, class: "pg-total", "text-anchor": "middle",
-        "font-size": L.font * 0.8, text: plural(results.length, "result") });
-      nodes.append(svg("a", {
-        href: isl.href, class: "pg-node", "data-problem": id, "aria-label": `${isl.title}: ${summary}`,
-      }, [svg("title", { text: `${isl.title}\n${isl.desc}\n${summary}` }), art, name, count]));
-      // The label box, which arrows keep clear of as well.
-      const a = name.getBBox(), b = count.getBBox();
-      const x0 = Math.min(a.x, b.x) - 6, x1 = Math.max(a.x + a.width, b.x + b.width) + 6;
-      G.label = { x0, x1, y0: a.y - 2, y1: b.y + b.height + 4 };
+      if (!isl || G.core) continue;
+      const s = summaryOf(id);
+      if (!G.ring) {
+        const art = isl.art.cloneNode(true);
+        art.setAttribute("class", "pg-island");
+        for (const [k, v] of Object.entries({ x: G.x - G.w / 2, y: G.y - G.h / 2, width: G.w, height: G.h })) art.setAttribute(k, v);
+        const a = node(id, isl, s, [art]);
+        nodes.append(a);
+        // The label box, which arrows keep clear of as well.
+        G.label = addLabel(a, G.x, G.y + G.h / 2 + L.font * 0.6, isl.title, s.n);
+        continue;
+      }
+
+      // A ring around its cores, with a cycle split in two colors along it: every node has one edge of each.
+      const R = G.rx, cores = coresOf(id).filter((c) => islands[c]);
+      const r = Math.max(...cores.map((c) => geo[c].rx)), m = (R + r) / 2, k = 8;
+      const at = (i) => [G.x + m * Math.cos(2 * Math.PI * i / k - Math.PI / 2), G.y + m * Math.sin(2 * Math.PI * i / k - Math.PI / 2)];
+      const ring = svg("g", { class: "pg-island" }, [
+        svg("circle", { cx: G.x, cy: G.y, r: R, class: "map-land" }),
+        svg("circle", { cx: G.x, cy: G.y, r: R - 5, class: "map-shore" }),
+        svg("g", { class: "map-graph" }, [
+          ...Array.from({ length: k }, (_, i) => svg("path", {
+            d: `M${at(i)} A${m} ${m} 0 0 1 ${at(i + 1)}`, class: `edge ${i % 2 ? "e2" : "e1"}`,
+          })),
+          ...Array.from({ length: k }, (_, i) => svg("circle", { cx: at(i)[0], cy: at(i)[1], r: 4.5, class: "node" })),
+        ]),
+      ]);
+      const outer = node(id, isl, s, [ring]);
+      nodes.append(outer);
+
+      // The labels below, the outer problem first, each marked by a ring or a disc as in the island.
+      let y = G.y + R + L.font * 1.2;
+      const boxes = [];
+      const mark = (parent, box, core) => {
+        const cx = box.name.x - 11, cy = box.name.y + box.name.height / 2 + 1;
+        parent.append(svg("circle", { cx, cy, r: 5.5, class: core ? "pg-mark is-core" : "pg-mark" }));
+        box.x0 = Math.min(box.x0, cx - 9);
+      };
+      const own = addLabel(outer, G.x, y, isl.title, s.n);
+      mark(outer, own, false);
+      boxes.push(own);
+      for (const c of cores) {
+        const C = geo[c], ci = islands[c], cs = summaryOf(c);
+        // The core: a lagoon-coloured disc with the problem's own figure, scaled to fit.
+        const art = ci.art.cloneNode(true);
+        art.setAttribute("class", "pg-island");
+        art.querySelectorAll(".map-land, .map-shore").forEach((e) => e.remove());
+        // The figures sit in the middle of their cards: crop the viewBox to the figure.
+        const [vx, vy, vw, vh] = art.getAttribute("viewBox").split(/\s+/).map(Number);
+        const side = C.rx * 1.9;
+        art.setAttribute("viewBox", `${vx + vw * 0.23} ${vy + vh * 0.13} ${vw * 0.54} ${vh * 0.7}`);
+        for (const [kk, v] of Object.entries({ x: C.x - side / 2, y: C.y - side / 2, width: side, height: side })) art.setAttribute(kk, v);
+        const inner = node(c, ci, cs, [
+          svg("g", { class: "pg-island" }, [svg("circle", { cx: C.x, cy: C.y, r: C.rx, class: "map-land pg-core" })]), art,
+        ]);
+        nodes.append(inner);
+        y = boxes[boxes.length - 1].y1 + L.font * 0.9;
+        const box = addLabel(inner, G.x, y, ci.title, cs.n);
+        mark(inner, box, true);
+        boxes.push(box);
+      }
+      // Arrows keep clear of all the labels; a core's own arrows start at the core.
+      G.label = { x0: Math.min(...boxes.map((b) => b.x0)), x1: Math.max(...boxes.map((b) => b.x1)), y0: boxes[0].y0, y1: boxes[boxes.length - 1].y1 };
     }
 
     // Distance from an island's centre to the edge of island-plus-label in direction (ux, uy), |u| = 1.
@@ -1542,8 +1699,7 @@
     for (const [key, list] of pairs) {
       const [from, to] = key.split(">");
       const c = counts.get(key) || { upper: 0, lower: 0 }, n = c.upper + c.lower;
-      const sw = strokeFor(n);
-      const head = { len: 7 + sw * 1.3, half: 4 + sw * 0.9 };
+      const head = { len: 9, half: 4.5 };
       const A = geo[from], B = geo[to];
       let d, tip, dir, mid;
       if (from === to) {
@@ -1591,24 +1747,35 @@
       const title = `${from === to ? `${name(from)} → ${name(from)}` : `${name(from)} reduces to ${name(to)}`}\n`
         + (n ? `${what.join(" and ")} derived this way` : "No results derived this way yet")
         + `\n${list.map((r) => r.title).join(", ")}`;
-      arrows.append(svg("a", {
+      // A dotted shipping lane, with one ship for every result derived through the reduction.
+      const shaft = svg("path", { d, class: "shaft" });
+      const ships = Array.from({ length: n }, ship);
+      lanes.push({ path: shaft, ships });
+      (A.core || B.core ? coreArrows : arrows).append(svg("a", {
         href: `reductions.html#${list[0].id}`, class: `pg-arrow${n ? "" : " is-empty"}`,
         "data-from": from, "data-to": to, "aria-label": title.replace(/\n/g, ". "),
       }, [
         svg("title", { text: title }),
         svg("path", { d, class: "hit" }),
-        svg("path", { d, class: "shaft", "stroke-width": sw }),
+        shaft,
         svg("path", { d: headPath, class: "head" }),
+        svg("g", { class: "pg-ships" }, ships),
         ...(n ? [svg("text", { x: mid[0], y: mid[1] + 5, class: "pg-count", "text-anchor": "middle", text: n })] : []),
       ]));
     }
+    sailShips(root, lanes);
 
     // Hovering an island highlights its reductions.
+    // A core and the ring around it count as connected.
+    const allArrows = [...arrows.children, ...coreArrows.children];
     const focus = (id) => {
       root.classList.toggle("is-focused", !!id);
-      for (const a of arrows.children) a.classList.toggle("is-on", a.dataset.from === id || a.dataset.to === id);
-      for (const nd of nodes.children) nd.classList.toggle("is-on", nd.dataset.problem === id
-        || [...arrows.children].some((a) => a.classList.contains("is-on") && (a.dataset.from === nd.dataset.problem || a.dataset.to === nd.dataset.problem)));
+      for (const a of allArrows) a.classList.toggle("is-on", a.dataset.from === id || a.dataset.to === id);
+      for (const nd of nodes.children) {
+        const p = nd.dataset.problem;
+        nd.classList.toggle("is-on", p === id || NESTED[p] === id || NESTED[id] === p
+          || allArrows.some((a) => a.classList.contains("is-on") && (a.dataset.from === p || a.dataset.to === p)));
+      }
     };
     for (const nd of nodes.children) {
       nd.addEventListener("mouseenter", () => focus(nd.dataset.problem));

@@ -38,6 +38,10 @@
   --map-c1: #c0603f;
   --map-c2: #4a7fb3;
   --map-c3: #519a5f;
+  /* The sea around the islands of the problem overview: water, shallows near the coast and depth contours. */
+  --map-sea: #f4f6f3;
+  --map-shallow: #ebf0ec;
+  --map-depth: #cfdad5;
   /* State of the art over time: algorithm lines and the ruled-out region. */
   --evo-det: #2f6aa3;
   --evo-rand: #8a4fb0;
@@ -98,6 +102,9 @@
     --map-c1: #c96d50;
     --map-c2: #5b8fc2;
     --map-c3: #62a873;
+    --map-sea: #1b1d1c;
+    --map-shallow: #202422;
+    --map-depth: #2f3835;
     --evo-det: #6aa6e0;
     --evo-rand: #c39be0;
     --evo-ruled: #ef6b5c;
@@ -312,12 +319,20 @@ a.problem-card:focus-visible { outline: 2px solid var(--accent); outline-offset:
 
 /* Landing page: the problems as islands, sized by their number of results, with the reductions between them. */
 .problem-graph {
+  --graticule: color-mix(in srgb, var(--map-depth) 45%, transparent);
   margin: 0; border: 1px solid var(--border); border-radius: 12px; overflow: hidden;
-  background-color: var(--surface);
-  background-image: linear-gradient(to right, var(--map-line) 1px, transparent 1px),
-                    linear-gradient(to bottom, var(--map-line) 1px, transparent 1px);
-  background-size: 28px 28px; background-position: center;
+  background-color: var(--map-sea);
+  background-image: linear-gradient(to right, var(--graticule) 1px, transparent 1px),
+                    linear-gradient(to bottom, var(--graticule) 1px, transparent 1px);
+  background-size: 56px 56px; background-position: center;
 }
+.pg-sea { pointer-events: none; }
+.pg-shallows { fill: var(--map-shallow); }
+.pg-contour { fill: var(--map-depth); }
+.pg-compass { fill: none; stroke: var(--map-depth); stroke-width: 1.2; }
+.pg-compass .needle { fill: var(--map-depth); stroke: none; }
+.pg-compass .needle.is-north { fill: var(--map-edge); opacity: 0.6; }
+.pg-compass text { fill: var(--map-edge); stroke: none; opacity: 0.8; font: 600 12px var(--serif); }
 .problem-graph > svg { display: block; width: 100%; height: auto; padding: 8px 8px 0; }
 .problem-graph figcaption {
   display: flex; flex-wrap: wrap; gap: 4px 24px; padding: 12px 18px 14px;
@@ -330,16 +345,28 @@ a.problem-card:focus-visible { outline: 2px solid var(--accent); outline-offset:
 .pg-name { fill: var(--text); font-family: var(--serif); font-weight: 600; }
 .pg-total { fill: var(--muted); font-family: var(--sans); }
 .pg-node:hover .pg-name, .pg-node:focus-visible .pg-name { fill: var(--accent); }
-.pg-arrow .shaft { fill: none; stroke: var(--map-edge); stroke-linecap: round; }
+/* A problem drawn as the core of another one's island (a special case of it), and the marks in their labels. */
+.pg-island .map-land.pg-core { fill: color-mix(in srgb, var(--map-land) 55%, var(--map-coast)); }
+.pg-mark { fill: none; stroke: var(--map-coast); stroke-width: 3; }
+.pg-mark.is-core { fill: color-mix(in srgb, var(--map-land) 55%, var(--map-coast)); stroke-width: 1.5; }
+.pg-node:hover .pg-mark, .pg-node:focus-visible .pg-mark { stroke: var(--accent); }
+/* Reductions as dotted shipping lanes, with a ship for every result derived through them. */
+.pg-arrow .shaft { fill: none; stroke: var(--map-edge); stroke-width: 2.6; stroke-linecap: round; stroke-dasharray: 0 7; }
 .pg-arrow .head { fill: var(--map-edge); }
-.pg-arrow.is-empty .shaft { stroke-dasharray: 4 5; }
+.pg-arrow.is-empty .shaft { stroke-width: 1.8; stroke-dasharray: 0 6; opacity: 0.75; }
 .pg-arrow .hit { fill: none; stroke: transparent; stroke-width: 16; }
+.pg-ships { pointer-events: none; }
+.pg-ship .hull { fill: var(--map-node); }
+.pg-ship .mast { stroke: var(--map-node); stroke-width: 1.1; }
+.pg-ship .sail { fill: var(--surface); stroke: var(--map-edge); stroke-width: 0.9; stroke-linejoin: round; }
 .pg-count {
   fill: var(--muted); font: 600 13px var(--sans);
-  paint-order: stroke; stroke: var(--surface); stroke-width: 5px; stroke-linejoin: round;
+  paint-order: stroke; stroke: var(--map-sea); stroke-width: 5px; stroke-linejoin: round;
 }
 .pg-arrow:hover .shaft, .pg-arrow:focus-visible .shaft, .pg-arrow.is-on .shaft { stroke: var(--accent); }
 .pg-arrow:hover .head, .pg-arrow:focus-visible .head, .pg-arrow.is-on .head { fill: var(--accent); }
+.pg-arrow:hover .hull, .pg-arrow:focus-visible .hull, .pg-arrow.is-on .hull { fill: var(--accent); }
+.pg-arrow:hover .mast, .pg-arrow:focus-visible .mast, .pg-arrow.is-on .mast { stroke: var(--accent); }
 .pg-arrow:hover .pg-count, .pg-arrow.is-on .pg-count { fill: var(--accent); }
 .pg-arrow:focus { outline: none; }
 .pg-arrow, .pg-node { transition: opacity 0.15s ease; }

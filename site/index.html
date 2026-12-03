@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Atlas of Distributed Algorithms</title>
-  <link rel="stylesheet" href="style.css?v=51f25619a5">
+  <link rel="stylesheet" href="style.css?v=934ea4f0df">
   <link rel="icon" href="favicon.svg?v=e57b830f71" type="image/svg+xml">
 </head>
 <body>
@@ -44,10 +44,12 @@
     <figure class="problem-graph">
       <svg id="problem-graph" viewBox="0 0 960 690" aria-label="The problems in the atlas and the reductions between them"></svg>
       <figcaption>
-        <span>Each island is a problem; its area grows with the number of results in the atlas.</span>
-        <span>An arrow A → B is a reduction from A to B: an algorithm for B gives one for A, and a lower bound
-        for A gives one for B. Its thickness and number count the results derived through it; dashed arrows
-        have none yet.</span>
+        <span>Each island is a problem; its area grows with the number of results in the atlas. An island at the
+        core of another is a special case of it: every sinkless orientation instance is also a degree splitting
+        instance.</span>
+        <span>A shipping lane A → B is a reduction from A to B: an algorithm for B gives one for A, and a lower
+        bound for A gives one for B. Its ships and number count the results derived through it; lanes without
+        ships have none yet.</span>
       </figcaption>
     </figure>
 
@@ -223,6 +225,6 @@
   </main>
 
   <script src="data.js?v=09ca6bce6c"></script>
-  <script src="app.js?v=cf7fc0c644"></script>
+  <script src="app.js?v=d53cf7c45b"></script>
 </body>
 </html>
