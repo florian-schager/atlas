@@ -28,4 +28,4 @@ sources:
   reference: Theorem 5
   url: https://arxiv.org/html/1511.00900v1#Thmtheorem5
 comments: random orientation; a node of degree k is a sink with probability 2^-k
-status: pending
+status: approved

@@ -1,0 +1,19 @@
+id: lll-fghmn26-polyloglog
+title: LLL exponent amplification
+problem: lll
+criterion:
+  class: polynomial
+  latex: p d^{1000} < 1
+bound: upper
+model: LOCAL
+randomness: randomized
+graph_class: general
+runtime:
+  latex: \mathrm{poly}(\log \log n)
+  expr: poly(log(log(n)))
+year: 2026
+sources:
+- paper: fghmn26
+  reference: Theorem 1.1
+comments: exponents not optimized
+status: approved

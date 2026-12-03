@@ -64,14 +64,17 @@
     "variable-rank-3": "Each variable in ≤ 3 events",
     "min-degree-log-max-degree": "Min. degree ≥ C log(max. degree)",
   };
-  const VARIANTS = { directed: "Directed", undirected: "Undirected" };
+  // Assumptions shown in the Comments column rather than under the graph class. They still limit the regimes
+  // of Delta a result applies in (ASSUMPTION_REGIMES).
+  const ASSUMPTIONS_IN_COMMENTS = new Set(["max-degree-loglog15"]);
+  const VARIANTS ={ directed: "Directed", undirected: "Undirected" };
   // Assumptions that bound Delta from below: results relying on them only apply in these regimes.
-  const LARGE_DELTA = ["exp14", "exp13", "exp12", "exp23", "nk", "n"];
+  const LARGE_DELTA = ["exp14", "exp13", "exp12", "exp23", "sqrtn", "n"];
   const ASSUMPTION_REGIMES = {
     "max-degree-log21": LARGE_DELTA, "min-degree-log7": LARGE_DELTA,
     "max-degree-log": ["log", "log2", "log3", ...LARGE_DELTA],
     "max-degree-log1delta": ["log2", "log3", ...LARGE_DELTA],
-    "max-degree-poly": ["nk", "n"],
+    "max-degree-poly": ["sqrtn", "n"],
     // With eps a constant, these need Delta = Omega(log n), resp. Delta = Omega(log^2 log n * log log log n).
     "max-degree-log-eps2": ["log", "log2", "log3", ...LARGE_DELTA],
     "eps-greater-log-over-delta": ["log", "log2", "log3", ...LARGE_DELTA],
@@ -182,6 +185,14 @@
     },
   };
   const COLOR_TREE = (COLOR_TREES[PROBLEM] || COLOR_TREES["vertex-coloring"]).nodes;
+  // LLL criterion classes, from the weakest assumption to the strongest: the colored stripe on the left of a
+  // criterion cell (.crit-<id> in style.css) and its legend above the table.
+  const CRITERION_CLASSES = [
+    { id: "optimal", name: "Optimal", latex: "ep(d+1) < 1" },
+    { id: "polynomial", name: "Polynomial", latex: "p \\cdot \\mathrm{poly}(d) < 1" },
+    { id: "exponential", name: "Exponential", latex: "p < 2^{-\\Theta(d)}" },
+    { id: "any", name: "Any", latex: "p \\cdot f(d) < 1" },
+  ];
   const COLOR_NODE = Object.fromEntries(COLOR_TREE.map((n) => [n.id, n]));
   const RANDOMNESS_RANK = { deterministic: 0, randomized: 1 };
   const MODEL_RANK = { CONGEST: 0, LOCAL: 1 };   // a CONGEST algorithm also runs in LOCAL
@@ -360,11 +371,20 @@
   // Per-problem table options. bestColumn: false drops the "State of the art for" column (the badge stays).
   // epsTiebreak: algorithms that tie for every Delta (e.g. since eps counts as a constant) are compared by
   // their dependence on eps, so that O(eps^-1 log n) beats O(eps^-1 log(1/eps) log n).
+  // degree: the parameter the Delta slider sets (runtimes still write it Delta), as a symbol, its LaTeX and a name.
   const TABLE_OPTIONS = {
     "degree-splitting": { bestColumn: false, epsTiebreak: true,
       footer: "Algorithms that tie for every Δ are compared by their dependence on ε." },
+    // LLL runtimes depend on the criterion as well as on n and d, so the results are not ranked at all.
+    lll: { ranking: false, unrankedFooter: "Results are not ranked as state of the art: their runtimes depend on the criterion as well as on n and d.", degree: { symbol: "d", latex: "d", name: "Dependency degree", long: "dependency degree" } },
   };
-  const tableOptions = { bestColumn: true, epsTiebreak: false, footer: "", ...(TABLE_OPTIONS[PROBLEM] || {}) };
+  const tableOptions = {
+    bestColumn: true, ranking: true, epsTiebreak: false, footer: "",
+    degree: { symbol: "Δ", latex: "\\Delta", name: "Max. degree", long: "maximum degree" },
+    ...(TABLE_OPTIONS[PROBLEM] || {}),
+  };
+  if (!tableOptions.ranking) tableOptions.bestColumn = false;   // no state of the art, so no ranges of it either
+  const DEG = tableOptions.degree;
 
   function problemLink(id, text) {
     const p = problemInfo(id);
@@ -606,13 +626,13 @@
       </div>
       <div class="filter-item is-wide" id="regime-panel">
         <button type="button" class="filter-toggle" aria-expanded="false" aria-controls="fp-regime">
-          <span class="filter-label">Max. degree Δ</span>
+          <span class="filter-label">${DEG.name} <span class="filter-symbol">${DEG.symbol}</span></span>
           <span class="filter-value" id="regime-value"></span>
           <span class="chevron" aria-hidden="true"></span>
         </button>
-        <div class="filter-popover" id="fp-regime" role="group" aria-label="Max. degree Δ" hidden>
+        <div class="filter-popover" id="fp-regime" role="group" aria-label="${DEG.name} ${DEG.symbol}" hidden>
           <input type="range" id="regime-slider" min="0" max="5" step="1" value="0"
-                 aria-describedby="regime-note" aria-label="Asymptotic value of the maximum degree">
+                 aria-describedby="regime-note" aria-label="Asymptotic value of the ${DEG.long}">
           <div class="regime-ticks" id="regime-ticks"></div>
         </div>
       </div>
@@ -621,6 +641,7 @@
       </label>
     </div>
     <p class="regime-note" id="regime-note"></p>
+    <p class="crit-legend" id="crit-legend" hidden></p>
 
     <div class="table-scroll">
       <table class="results-table">
@@ -783,6 +804,42 @@
       .sort((a, b) => a[1].localeCompare(b[1]));
   }
 
+  // The Sources part of an edit form (results and reductions): one row per source, a paper or a document that is
+  // not a paper (a name and a link to it, maybe AI-generated). value() reads the rows back as source objects.
+  function sourcesEditor(list) {
+    const input = (value, attrs) => el("input", { value: value ?? "", ...attrs });
+    const paperChoices = Object.values(data.papers).map((p) => [p.id, `${p.label} — ${p.title}`])
+      .sort((a, b) => a[1].localeCompare(b[1]));
+    const sourceRow = (s) => {
+      const row = el("div", { class: "bib-row source-row" });
+      const other = s.paper === undefined;
+      row.append(other
+          ? input(s.name, { "data-k": "name", placeholder: "Name, e.g. DA-Slop", "aria-label": "Name" })
+          : el("select", { "data-k": "paper", "aria-label": "Paper" }, options(paperChoices, s.paper)),
+        input(s.reference, { "data-k": "reference", placeholder: "Reference, e.g. Theorem 1.3", "aria-label": "Reference" }),
+        input(s.url, { "data-k": "url", placeholder: other ? "Link to the document" : "Link to the theorem",
+                       "aria-label": "Link", type: "url" }),
+        ...(other ? [el("label", {}, [el("input", { type: "checkbox", "data-flag": "ai_generated",
+                                                    checked: s.ai_generated ? "" : null }), "AI-generated"])] : []),
+        removeButton(row));
+      return row;
+    };
+    const rows = el("div", { class: "bib-rows" }, (list || []).map(sourceRow));
+    const addSource = el("button", { type: "button", class: "bib-add", text: "+ Source" });
+    addSource.addEventListener("click", () => rows.append(sourceRow({ paper: paperChoices[0][0] })));
+    const addOther = el("button", { type: "button", class: "bib-add", text: "+ Other source" });
+    addOther.addEventListener("click", () => rows.append(sourceRow({})));
+    return {
+      fieldset: el("fieldset", {}, [el("legend", { text: "Sources" }), rows, addSource, addOther]),
+      value: () => [...rows.querySelectorAll(".source-row")].map((row) => {
+        const s = {};
+        for (const inp of row.querySelectorAll("[data-k]")) if (inp.value.trim()) s[inp.dataset.k] = inp.value.trim();
+        for (const box of row.querySelectorAll("[data-flag]")) if (box.checked) s[box.dataset.flag] = true;
+        return s;
+      }),
+    };
+  }
+
   // Open (or close) the edit form for result r in a table row below its row `tr`.
   function toggleResultForm(r, tr, btn) {
     const next = tr.nextElementSibling;
@@ -837,28 +894,7 @@
     const assumptions = el("div", { class: "checks assumption-checks" }, Object.entries(ASSUMPTIONS).map(([id, text]) =>
       el("label", {}, [el("input", { type: "checkbox", value: id, checked: (r.assumptions || []).includes(id) ? "" : null }), text])));
 
-    const paperChoices = Object.values(data.papers).map((p) => [p.id, `${p.label} — ${p.title}`])
-      .sort((a, b) => a[1].localeCompare(b[1]));
-    // A source is a paper, or a document that is not a paper (a name and a link to it, maybe AI-generated).
-    const sourceRow = (s) => {
-      const row = el("div", { class: "bib-row source-row" });
-      const other = s.paper === undefined;
-      row.append(other
-          ? input(s.name, { "data-k": "name", placeholder: "Name, e.g. DA-Slop", "aria-label": "Name" })
-          : select(paperChoices, s.paper, { "data-k": "paper", "aria-label": "Paper" }),
-        input(s.reference, { "data-k": "reference", placeholder: "Reference, e.g. Theorem 1.3", "aria-label": "Reference" }),
-        input(s.url, { "data-k": "url", placeholder: other ? "Link to the document" : "Link to the theorem",
-                       "aria-label": "Link", type: "url" }),
-        ...(other ? [el("label", {}, [el("input", { type: "checkbox", "data-flag": "ai_generated",
-                                                    checked: s.ai_generated ? "" : null }), "AI-generated"])] : []),
-        removeButton(row));
-      return row;
-    };
-    const sources = el("div", { class: "bib-rows" }, (r.sources || []).map(sourceRow));
-    const addSource = el("button", { type: "button", class: "bib-add", text: "+ Source" });
-    addSource.addEventListener("click", () => sources.append(sourceRow({ paper: paperChoices[0][0] })));
-    const addOther = el("button", { type: "button", class: "bib-add", text: "+ Other source" });
-    addOther.addEventListener("click", () => sources.append(sourceRow({})));
+    const sources = sourcesEditor(r.sources);
     const comments = input(r.comments, { maxlength: "80", "aria-label": "Comments" });
 
     const statusLine = el("p", { class: "bib-status", "aria-live": "polite" });
@@ -883,7 +919,7 @@
         field("Graph class", graphClass), field("Year", year), field("Status", status),
       ]),
       el("fieldset", {}, [el("legend", { text: "Assumptions" }), assumptions]),
-      el("fieldset", {}, [el("legend", { text: "Sources" }), sources, addSource, addOther]),
+      sources.fieldset,
       field("Comments (short, no full sentence)", comments),
       el("div", { class: "bib-actions" }, [save, cancel, statusLine]),
       yamlBox,
@@ -917,15 +953,139 @@
       if (chosen.length) out.assumptions = chosen;
       out.runtime = pair(runtime);
       out.year = Number(year.value);
-      out.sources = [...sources.querySelectorAll(".source-row")].map((row) => {
-        const s = {};
-        for (const inp of row.querySelectorAll("[data-k]")) if (inp.value.trim()) s[inp.dataset.k] = inp.value.trim();
-        for (const box of row.querySelectorAll("[data-flag]")) if (box.checked) s[box.dataset.flag] = true;
-        return s;
-      });
+      out.sources = sources.value();
       if (comments.value.trim()) out.comments = comments.value.trim();
       out.status = status.value;
       await saveEntry("results", r.id, out, statusLine, yamlBox, r.id);
+    });
+
+    const editRow = el("tr", { class: "edit-row" }, [el("td", { colspan: String(tr.children.length) }, [form])]);
+    tr.after(editRow);
+    title.focus();
+  }
+
+  // Open (or close) the edit form for reduction r (data/reductions/) in a table row below its row `tr`.
+  function toggleReductionForm(r, tr, btn) {
+    const next = tr.nextElementSibling;
+    if (next && next.classList.contains("edit-row")) {
+      next.remove();
+      btn.setAttribute("aria-expanded", "false");
+      return;
+    }
+    btn.setAttribute("aria-expanded", "true");
+    const close = () => { editRow.remove(); btn.setAttribute("aria-expanded", "false"); };
+
+    const input = (value, attrs) => el("input", { value: value ?? "", ...attrs });
+    const select = (pairs, selected, attrs) => el("select", attrs || {}, options(pairs, selected));
+    const exprPair = (label, x, example) => {
+      const latex = input(x && x.latex, { "aria-label": `${label} (LaTeX)`, placeholder: "LaTeX" });
+      const expr = input(x && x.expr, { "aria-label": `${label} (expression)`, placeholder: `Expression, e.g. ${example}` });
+      return { label, latex, expr, node: field(label, el("div", { class: "bib-row expr-pair" }, [latex, expr])) };
+    };
+    const pair = (p) => ({ latex: p.latex.value.trim(), expr: p.expr.value.trim() });
+
+    // A side of the reduction (from / to): the problem, with its number of colors for colorings and its
+    // criterion for the LLL. The parameter fields follow the chosen problem; values typed in stay when switching.
+    const problemChoices = Object.entries(PROBLEMS).map(([id, p]) => [id, p.name]);
+    const side = (label, s) => {
+      const problem = select(problemChoices, s.problem, { "aria-label": `${label}: problem` });
+      const colors = exprPair(`${label}: colors`, s.colors, "Delta + 1");
+      const critClass = select(COLOR_TREES.lll.nodes.map((n) => [n.keys[0], humanize(n.keys[0])]),
+        s.criterion && s.criterion.class, { "aria-label": `${label}: criterion class` });
+      const critLatex = input(s.criterion && s.criterion.latex,
+        { "aria-label": `${label}: criterion (LaTeX)`, placeholder: "LaTeX, e.g. p(ed)^{32} < 1" });
+      const crit = field(`${label}: criterion`, el("div", { class: "bib-row expr-pair" }, [critClass, critLatex]));
+      const params = el("div", { class: "reduction-side-params" });
+      const isColoring = () => ["vertex-coloring", "edge-coloring"].includes(problem.value);
+      const show = () => params.replaceChildren(...(isColoring() ? [colors.node] : []),
+                                                ...(problem.value === "lll" ? [crit] : []));
+      problem.addEventListener("change", show);
+      show();
+      return {
+        node: el("div", { class: "reduction-side" }, [field(label, problem), params]),
+        exprs: () => (isColoring() ? [colors] : []),
+        value: () => ({
+          problem: problem.value,
+          ...(isColoring() && (colors.latex.value.trim() || colors.expr.value.trim()) ? { colors: pair(colors) } : {}),
+          ...(problem.value === "lll" ? { criterion: { class: critClass.value, latex: critLatex.value.trim() } } : {}),
+        }),
+      };
+    };
+    const from = side("From", r.from);
+    const to = side("To", r.to);
+
+    const title = input(r.title, { "aria-label": "Title" });
+    const runtime = exprPair("Runtime", r.runtime, "T + O(C * D)");
+    const preview = el("div", { class: "runtime-preview" });
+    const showPreview = () => preview.replaceChildren(tex(runtime.latex.value || " "));
+    runtime.latex.addEventListener("input", showPreview);
+    showPreview();
+
+    const graph = select(Object.entries(INSTANCE_GRAPHS).map(([id, g]) => [id, g.name]), r.instance.graph,
+                         { "aria-label": "Instance graph" });
+    const instN = exprPair("Instance: n'", r.instance.n, "n");
+    const instDelta = exprPair("Instance: Δ'", r.instance.Delta, "Delta^2");
+
+    const models = el("div", { class: "checks" }, ["LOCAL", "CONGEST"].map((m) =>
+      el("label", {}, [el("input", { type: "checkbox", value: m, checked: r.models.includes(m) ? "" : null }), m])));
+    const randomness = select([["", "Deterministic"], ["randomized", "Randomized (the reduction uses randomness)"]],
+                              r.randomness || "");
+    const graphClass = select([["", "All graphs"], ...Object.entries(GRAPH_CLASSES)], r.graph_class || "");
+    const year = input(r.year, { type: "number", min: "1900", max: "2100", class: "bib-year", placeholder: "Folklore" });
+    const status = select([["approved", "Approved"], ["pending", "Pending"], ["rejected", "Rejected"]], r.status);
+    const assumptions = el("div", { class: "checks assumption-checks" }, Object.entries(ASSUMPTIONS).map(([id, text]) =>
+      el("label", {}, [el("input", { type: "checkbox", value: id, checked: (r.assumptions || []).includes(id) ? "" : null }), text])));
+    const sources = sourcesEditor(r.sources);
+    const comments = input(r.comments, { maxlength: "80", "aria-label": "Comments" });
+
+    const statusLine = el("p", { class: "bib-status", "aria-live": "polite" });
+    const yamlBox = el("pre", { class: "bib-yaml", hidden: "" });
+    const save = el("button", { type: "submit", class: "bib-save", text: editable ? "Save" : "Show YAML" });
+    const cancel = el("button", { type: "button", class: "bib-cancel", text: "Cancel" });
+    cancel.addEventListener("click", close);
+
+    const form = el("form", { class: "bib-form result-form reduction-form" }, [
+      field("Technique", title),
+      el("div", { class: "bib-row reduction-sides" }, [from.node, to.node]),
+      runtime.node, preview,
+      el("div", { class: "bib-row result-selects" }, [field("Instance graph", graph)]),
+      instN.node, instDelta.node,
+      el("div", { class: "bib-row result-selects" }, [
+        field("Randomness", randomness), field("Graph class", graphClass), field("Year", year), field("Status", status),
+      ]),
+      el("fieldset", {}, [el("legend", { text: "Models" }), models]),
+      el("fieldset", {}, [el("legend", { text: "Assumptions (carried by the algorithms derived through it)" }), assumptions]),
+      sources.fieldset,
+      field("Comments (short, no full sentence)", comments),
+      el("div", { class: "bib-actions" }, [save, cancel, statusLine]),
+      yamlBox,
+    ]);
+
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      // Check the expressions with the site's own parser before saving, so the pages keep working.
+      for (const p of [runtime, instN, instDelta, ...from.exprs(), ...to.exprs()]) {
+        try { A.parse(p.expr.value.trim()); } catch (err) {
+          statusLine.textContent = `Not saved: ${p.label} expression: ${err.message}`;
+          return;
+        }
+      }
+      const chosenModels = [...models.querySelectorAll("input:checked")].map((c) => c.value);
+      if (!chosenModels.length) { statusLine.textContent = "Not saved: choose at least one model."; return; }
+      const out = { id: r.id, title: title.value.trim(), from: from.value(), to: to.value() };
+      if (randomness.value) out.randomness = randomness.value;
+      out.instance = { graph: graph.value, n: pair(instN), Delta: pair(instDelta) };
+      if (graphClass.value) out.graph_class = graphClass.value;
+      const chosen = [...assumptions.querySelectorAll("input:checked")].map((c) => c.value);
+      if (chosen.length) out.assumptions = chosen;
+      out.runtime = pair(runtime);
+      out.models = chosenModels;
+      if (year.value.trim()) out.year = Number(year.value);
+      const list = sources.value();
+      if (list.length) out.sources = list;
+      if (comments.value.trim()) out.comments = comments.value.trim();
+      out.status = status.value;
+      await saveEntry("reductions", r.id, out, statusLine, yamlBox, r.id);
     });
 
     const editRow = el("tr", { class: "edit-row" }, [el("td", { colspan: String(tr.children.length) }, [form])]);
@@ -1107,6 +1267,45 @@
     btn.setAttribute("aria-expanded", "true");
     const close = () => { row.remove(); btn.setAttribute("aria-expanded", "false"); btn.focus(); };
     const { form, focus } = reportForm(resultReportInfo(r), close);
+    form.classList.add("result-form");
+    const row = el("tr", { class: "edit-row" }, [el("td", { colspan: String(tr.children.length) }, [form])]);
+    tr.after(row);
+    focus();
+  }
+
+  // The data a report about reduction r carries.
+  function reductionReportInfo(r) {
+    const side = (s) => `${problemInfo(s.problem).name}${s.colors ? ` ($${s.colors.latex}$ colors)` : ""}`
+      + `${s.criterion ? ` ($${s.criterion.latex}$)` : ""}`;
+    const sources = (r.sources || []).map((s) => {
+      const p = data.papers[s.paper];
+      const name = s.name ? `${s.name} (${s.url})` : p ? `${p.label}, “${p.title}”` : s.paper;
+      return [name, s.reference].filter(Boolean).join(", ");
+    });
+    const g = INSTANCE_GRAPHS[r.instance.graph];
+    return {
+      kind: "reductions", id: r.id, kindName: "Reduction", what: "this reduction", yaml: toYaml(r),
+      title: `${r.title}: ${problemInfo(r.from.problem).name} to ${problemInfo(r.to.problem).name}`,
+      details: [
+        `**From:** ${side(r.from)} · **To:** ${side(r.to)}`,
+        `**Runtime:** $${r.runtime.latex}$ · ${r.models.join(", ")}`,
+        `**Instance:** ${g ? g.name : r.instance.graph}, $n' = ${r.instance.n.latex}$, $\\Delta' = ${r.instance.Delta.latex}$`,
+        ...(sources.length ? [`**Source:** ${sources.join("; ")}`] : ["**Source:** folklore"]),
+      ],
+    };
+  }
+
+  // Open (or close) the report form for reduction r in a table row below its row `tr`.
+  function toggleReductionReport(r, tr, btn) {
+    const next = tr.nextElementSibling;
+    if (next && next.classList.contains("edit-row")) {
+      next.remove();
+      btn.setAttribute("aria-expanded", "false");
+      return;
+    }
+    btn.setAttribute("aria-expanded", "true");
+    const close = () => { row.remove(); btn.setAttribute("aria-expanded", "false"); btn.focus(); };
+    const { form, focus } = reportForm(reductionReportInfo(r), close);
     form.classList.add("result-form");
     const row = el("tr", { class: "edit-row" }, [el("td", { colspan: String(tr.children.length) }, [form])]);
     tr.after(row);
@@ -2013,6 +2212,14 @@
         .map((p) => el("div", { class: "criterion-line" }, [tex(p)]));
     }
 
+    // The palette cell; for the LLL with a stripe in the color of the criterion's class.
+    function criterionCell(r) {
+      if (!r.criterion) return el("td", { class: "col-colors" }, r.colors ? paletteNodes(r) : []);
+      const c = CRITERION_CLASSES.find((x) => x.id === r.criterion.class);
+      return el("td", { class: `col-colors crit crit-${r.criterion.class}`, title: c ? `${c.name} criterion` : "" },
+        paletteNodes(r));
+    }
+
     function isBest(r, regime) {
       const set = bestIn.get(r.id) || new Set();
       return regime ? set.has(regime.id) : set.size > 0;
@@ -2020,9 +2227,14 @@
 
     function row(r, regime) {
       const graphClass = el("td", { class: "col-class" }, [GRAPH_CLASSES[r.graph_class] || humanize(r.graph_class)]);
-      if (r.assumptions && r.assumptions.length) {
-        for (const a of r.assumptions) graphClass.append(el("span", { class: "sub assumption", text: ASSUMPTIONS[a] || humanize(a) }));
+      const assumptionText = (a) => ASSUMPTIONS[a] || humanize(a);
+      for (const a of r.assumptions || []) {
+        if (!ASSUMPTIONS_IN_COMMENTS.has(a)) graphClass.append(el("span", { class: "sub assumption", text: assumptionText(a) }));
       }
+      // Assumptions listed in ASSUMPTIONS_IN_COMMENTS lead the comment, e.g. "for d = O(log^(1/5) log n)".
+      const commentAssumptions = (r.assumptions || []).filter((a) => ASSUMPTIONS_IN_COMMENTS.has(a)).map(assumptionText);
+      const commentText = [...(commentAssumptions.length ? [`for ${commentAssumptions.join(", ")}`] : []),
+        ...(r.comments ? [r.comments] : [])].join("; ");
       const best = isBest(r, regime);
       const yearCell = el("td", { class: "col-year" }, [String(r.year)]);
       const runtime = runtimeCell(r, regime);
@@ -2038,7 +2250,7 @@
       const tr = el("tr", { id: r.id, class: [best ? "is-best" : null, `status-${status}`].filter(Boolean).join(" ") }, [
         yearCell,
         runtime,
-        ...(hasColors ? [el("td", { class: "col-colors" }, r.colors ? paletteNodes(r) : [])] : []),
+        ...(hasColors ? [criterionCell(r)] : []),
         ...(hasDiscrepancy ? [el("td", { class: "col-colors" }, r.discrepancy ? [tex(r.discrepancy.latex)] : [])] : []),
         ...(hasDecomp ? [
           el("td", { class: "col-colors" }, r.decomposition ? [tex(r.decomposition.colors.latex)] : []),
@@ -2053,8 +2265,8 @@
         ]),
         graphClass,
         sourceCell(r.sources),
-        el("td", { class: "col-comments" }, [reductionChips(r), ...(r.comments ? commentNodes(r.comments) : [])].filter(Boolean)),
-        el("td", { class: "col-edit" }, [statusChip, editBtn, reportBtn]),
+        el("td", { class: "col-comments" }, [reductionChips(r), ...(commentText ? commentNodes(commentText) : [])].filter(Boolean)),
+        el("td", { class: "col-edit" }, [el("div", { class: "edit-stack" }, [statusChip, editBtn, reportBtn])]),
       ]);
       editBtn.addEventListener("click", () => toggleResultForm(r, tr, editBtn));
       reportBtn.addEventListener("click", () => toggleResultReport(r, tr, reportBtn));
@@ -2096,7 +2308,7 @@
       const without = (...skip) => results.filter((r) => Object.entries(FILTERS).every(([k, f]) => skip.includes(k) || f(r)));
       const filtered = without(null);
       // Rejected results (only bundled for review, see build_site.py) are listed but not ranked.
-      bestIn = computeBest(filtered.filter((r) => r.status !== "rejected"));
+      bestIn = tableOptions.ranking ? computeBest(filtered.filter((r) => r.status !== "rejected")) : new Map();
       const rows = filtered.filter((r) => !state.onlyBest || isBest(r, regime)).sort(sorter(regime));
 
       // Options only appear when the active table has results for them. An option without results under the
@@ -2179,13 +2391,17 @@
       if (missingFor && missingFor !== state.bound) closeMissing();
       const footer = document.getElementById("footer-text");
       if (footer && !hasDecomp) {
-        let text = (isLower() ? FOOTER_LOWER : FOOTER).replace(/\s+/g, " ").trim();
+        let text = (isLower() ? FOOTER_LOWER : FOOTER).replace(/\s+/g, " ").trim().replace(/Δ/g, DEG.symbol);
         // Without the "State of the art for" column there are no ranges to qualify.
         if (!hasBestColumn) {
           text = text.replace(/^“State of the art for” compares the (results|lower bounds) at (.*?), so the ranges shown are approximate\./,
             "The state of the art is found by comparing the $1 at $2.");
         }
         if (tableOptions.footer && !isLower()) text += ` ${tableOptions.footer}`;
+        if (!tableOptions.ranking) {
+          text = `${tableOptions.unrankedFooter} Choose a value of ${DEG.symbol} to see the runtimes simplified to functions of n.`;
+          text += " Results obtained by a reduction from another problem say so in the Comments column (see Reductions).";
+        }
         footer.textContent = text;
       }
 
@@ -2195,7 +2411,7 @@
       yearBtn.classList.toggle("active", state.sort !== "runtime");
       runtimeBtn.classList.toggle("active", state.sort === "runtime");
       runtimeBtn.disabled = !regime && !hasDecomp;
-      runtimeBtn.title = hasDecomp ? "Sort by runtime" : regime ? "Sort by runtime in this regime" : "Choose a value of Δ to sort by runtime";
+      runtimeBtn.title = hasDecomp ? "Sort by runtime" : regime ? "Sort by runtime in this regime" : `Choose a value of ${DEG.symbol} to sort by runtime`;
       if (hasDecomp) return;
 
       document.getElementById("regime-value").replaceChildren(
@@ -2203,8 +2419,8 @@
       const note = document.getElementById("regime-note");
       note.hidden = !regime || !inTable.length;
       note.replaceChildren(...(regime
-        ? [document.createTextNode("Runtimes simplified to functions of n. Highlighted: state of the art for "),
-           tex(`\\Delta = ${regime.label}`),
+        ? [document.createTextNode("Runtimes simplified to functions of n" + (tableOptions.ranking ? ". Highlighted: state of the art for " : " for ")),
+           tex(`${DEG.latex} = ${regime.label}`),
            document.createTextNode(".")]
         : []));
       for (const [i, tick] of document.querySelectorAll("#regime-ticks button").entries()) {
@@ -2241,9 +2457,21 @@
     });
     // Filters a problem does not have at all are dropped (colors only for colorings, diameter only for decompositions).
     if (!hasColors) document.getElementById("colors-group").remove();
+    // Legend for the criterion stripes, for the LLL.
+    const legend = document.getElementById("crit-legend");
+    if (results.some((r) => r.criterion)) {
+      legend.append(el("span", { class: "crit-legend-label", text: "Criterion" }));
+      for (const c of CRITERION_CLASSES) {
+        legend.append(el("span", { class: "crit-legend-item" }, [
+          el("span", { class: `crit-swatch crit-${c.id}`, "aria-hidden": "true" }),
+          `${c.name} `, el("span", { class: "crit-legend-formula" }, [tex(c.latex)])]));
+      }
+      legend.hidden = false;
+    } else legend.remove();
     if (!hasDecomp) document.getElementById("diameter-group").remove();
     if (!hasVariant) document.getElementById("variant-group").remove();
     if (!hasDecomp && !hasBestColumn) document.getElementById("best-col").remove();
+    if (!tableOptions.ranking) document.getElementById("only-best").closest("label").hidden = true;
     if (hasDiscrepancy) {
       document.getElementById("sort-runtime").closest("th")
         .after(el("th", { scope: "col", text: "Discrepancy" }));
@@ -2664,25 +2892,40 @@
       return cell;
     }
 
-    const rows = reductions.map((r) => el("tr", { id: r.id }, [
-      problemCell(r.from),
-      el("td", { class: "col-with" }, [tex("T")]),
-      problemCell(r.to),
-      el("td", { class: "col-runtime" }, [runtimeTex(r.runtime.latex)]),
-      instanceCell(r),
-      el("td", { class: "col-model" }, [
-        ...modelChips(r.models),
-        ...randomnessChips(r.randomness),
-      ]),
-      sourceCell(r.sources),
-      el("td", { class: "col-technique" }, [
-        el("span", { class: "technique", text: r.title }),
-        ...(r.comments ? [el("span", { class: "sub" }, commentNodes(r.comments))] : []),
-      ]),
-    ]));
+    const rows = reductions.map((r) => {
+      // As in the result tables: the review status (only while editing), and Edit or Report an issue.
+      const status = r.status || "approved";
+      const statusChip = el("span", { class: `chip status-chip status-${status}`, title: `Status: ${status}`,
+                                      text: humanize(status) });
+      const editBtn = el("button", { type: "button", class: "bib-edit-btn entry-edit", "aria-expanded": "false",
+                                     title: "Edit this reduction", text: "Edit" });
+      const reportBtn = el("button", { type: "button", class: "bib-edit-btn entry-report", "aria-expanded": "false",
+                                       title: "Report an issue with this reduction", text: "Report an issue" });
+      const tr = el("tr", { id: r.id, class: `status-${status}` }, [
+        problemCell(r.from),
+        el("td", { class: "col-with" }, [tex("T")]),
+        problemCell(r.to),
+        el("td", { class: "col-runtime" }, [runtimeTex(r.runtime.latex)]),
+        instanceCell(r),
+        el("td", { class: "col-model" }, [
+          ...modelChips(r.models),
+          ...randomnessChips(r.randomness),
+        ]),
+        sourceCell(r.sources),
+        el("td", { class: "col-technique" }, [
+          el("span", { class: "technique", text: r.title }),
+          ...(r.comments ? [el("span", { class: "sub" }, commentNodes(r.comments))] : []),
+        ]),
+        el("td", { class: "col-edit" }, [el("div", { class: "edit-stack" }, [statusChip, editBtn, reportBtn])]),
+      ]);
+      editBtn.addEventListener("click", () => toggleReductionForm(r, tr, editBtn));
+      reportBtn.addEventListener("click", () => toggleReductionReport(r, tr, reportBtn));
+      return tr;
+    });
     document.getElementById("reductions-body").replaceChildren(...rows);
     const map = document.getElementById("reduction-map");
-    drawReductionMap(map, reductions);
+    // Rejected reductions (only bundled for review, see build_site.py) are listed but not drawn.
+    drawReductionMap(map, reductions.filter((r) => r.status !== "rejected"));
     renderMath(document.querySelector(".illustration figcaption"));
 
     // Problem filter: show the reductions from or to one problem (single choice).
@@ -2709,6 +2952,8 @@
       reductions.forEach((r, i) => {
         const on = involves(r, selected);
         rows[i].hidden = !on;
+        const form = rows[i].nextElementSibling;   // an open edit or report form goes with its row
+        if (form && form.classList.contains("edit-row")) form.hidden = !on;
         if (on) shown += 1;
       });
       for (const a of map.querySelectorAll(".map-arrow")) {
@@ -2772,6 +3017,11 @@
         line.append(document.createTextNode(" · "),
           el("a", { class: "bib-public", href: paper.public_url, target: "_blank", rel: "noopener",
                     text: `${publicLinkText(paper.public_url)} ↗` }));
+      }
+      // Further links (e.g. the conference a paper was submitted to), under their own name.
+      for (const link of paper.links || []) {
+        line.append(document.createTextNode(" · "),
+          el("a", { class: "bib-public", href: link.url, target: "_blank", rel: "noopener", text: `${link.name} ↗` }));
       }
       return line;
     }
@@ -2869,6 +3119,7 @@
           authors: [...authors.querySelectorAll("select")].map((s) => s.value),
         };
         if (url.value.trim()) out.public_url = url.value.trim();
+        if (raw.links && raw.links.length) out.links = raw.links;   // not editable in the form, kept as they are
         out.versions = [...versions.querySelectorAll(".bib-version-row")].map((row) => {
           const v = {};
           for (const inp of row.querySelectorAll("[data-k]")) {
@@ -2896,6 +3147,7 @@
           `**Authors:** ${joinAuthors(paper.authors)}`,
           ...(venues ? [`**Versions:** ${venues}`] : []),
           ...(paper.public_url ? [`**Link:** ${paper.public_url}`] : []),
+          ...(paper.links || []).map((l) => `**${l.name}:** ${l.url}`),
         ],
       };
       const { form, focus } = reportForm(info, () => { form.remove(); btn.setAttribute("aria-expanded", "false"); btn.focus(); });

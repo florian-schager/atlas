@@ -1,0 +1,24 @@
+id: lll-rg20-shattering
+title: Shattering, then derandomized Moser–Tardos
+problem: lll
+criterion:
+  class: polynomial
+  latex: c p d^{8} \leq 1
+bound: upper
+model: LOCAL
+randomness: randomized
+graph_class: general
+runtime:
+  latex: \mathcal{O}(d^{2}) + \mathrm{poly}(\log \log n)
+  expr: O(Delta^2) + poly(log(log(n)))
+year: 2019
+sources:
+- paper: rg20
+  reference: Corollary 3.9
+  url: https://arxiv.org/html/1907.10937v2#S3.Thmtheorem9
+- paper: fg17
+  reference: Lemma 3.2
+  url: https://arxiv.org/html/1705.04840v2#S3.Thmtheorem2
+- paper: gkm17
+comments: some constant c
+status: approved

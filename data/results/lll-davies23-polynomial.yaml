@@ -9,7 +9,7 @@ model: LOCAL
 randomness: randomized
 graph_class: general
 runtime:
-  latex: \mathcal{O}(d / \log d + \log^{\mathcal{O}(1)} \log n)
+  latex: \mathcal{O}(d / \log d) + \mathrm{poly}(\log \log n)
   expr: O(Delta / log(Delta)) + poly(log(log(n)))
 year: 2022
 sources:
@@ -17,4 +17,4 @@ sources:
   reference: Corollary 20
   url: https://arxiv.org/html/2208.08701v2#Thmtheorem20
 comments: some constant c; Theorem 2 trades the criterion for the runtime
-status: pending
+status: approved

@@ -4,7 +4,7 @@ problem: lll
 reduce_to: so-lb-ckp16-deterministic
 criterion:
   class: polynomial
-  latex: p = 2^{-d}
+  latex: p \geq 2^{-d}
 bound: lower
 model: LOCAL
 randomness: deterministic
@@ -15,10 +15,10 @@ runtime:
 year: 2016
 sources:
 - paper: ckp16
-  reference: Theorem 4
-  url: https://arxiv.org/html/1602.08166v2#Thmtheorem4
+  reference: Theorem 5
+  url: https://arxiv.org/html/1602.08166v2#Thmtheorem5
 - paper: bfhklrsu16
   reference: Theorem 5
   url: https://arxiv.org/html/1511.00900v1#Thmtheorem5
 comments: p = 2^{-d} meets every polynomial criterion for d ≥ d₀
-status: pending
+status: approved

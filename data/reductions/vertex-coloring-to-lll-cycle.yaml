@@ -30,4 +30,4 @@ sources:
 - paper: cps14
   reference: Proof of Theorem 3.14
 comments: oriented cycle; f(2) + 1 random colors, then reduced to 3
-status: pending
+status: approved

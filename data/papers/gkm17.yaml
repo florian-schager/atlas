@@ -1,0 +1,16 @@
+id: gkm17
+label: GKM, 2017
+title: On the Complexity of Local Distributed Graph Problems
+authors:
+- ghaffari-mohsen
+- kuhn-fabian
+- maus-yannic
+public_url: https://arxiv.org/abs/1611.02663
+versions:
+- type: preprint
+  venue: arxiv
+  year: 2016
+  arxiv: '1611.02663'
+- type: conference
+  venue: stoc
+  year: 2017

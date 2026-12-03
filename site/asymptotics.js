@@ -182,6 +182,7 @@
     // 2^(e · log* n), e.g. 10^(log* (1/eps)).
     if (kind === "star" && a.poly < 0 && !a.v.some((x, j) => j !== i && Math.abs(x) > EPS)) return term([[XSTAR, a.v[i]]]);
     if (kind !== "L" || a.poly >= 0) throw new Error("unsupported exponential");
+    if (a.v.some((x) => Math.abs(x) >= POLY / 2)) throw new Error("unsupported exponential");   // 2^poly(...)
     const e = a.v[i];
     const f = k < LEVELS ? a.v[L(k + 1)] : 0;
     const others = a.v.some((x, j) => j !== i && (k >= LEVELS || j !== L(k + 1)) && Math.abs(x) > EPS);
@@ -320,10 +321,14 @@
           case "log": return a.num ? num(Math.log2(a.x)) : log(a);
           case "logstar": return a.num ? num(1) : logstar(a);
           case "sqrt": return a.num ? num(Math.sqrt(a.x)) : powNum(a, 0.5);
-          // poly(f): f to an unspecified constant power; only known when f is constant.
+          // poly(f): f to an unspecified constant power. The power counts as POLY, larger than every fixed one,
+          // like the polylog factor of O~: poly(log log n) beats log^5 log n but stays below 2^sqrt(log log n)
+          // and log n, and two poly(log log n) tie.
           case "poly":
             if (a.num || lead(a) < 0) return num(1);
-            throw new Error("unspecified polynomial");
+            // Only for growing f: no negative powers (the exponents inside a 2^(...) factor may be negative).
+            if (a.v.some((x, i) => x < -EPS && !["X", "XP"].includes(slot(i).kind))) throw new Error("unspecified polynomial");
+            return powNum(a, POLY);
           default: throw new Error(`unknown function ${node.name}`);
         }
       }
@@ -365,6 +370,7 @@
 
   function logLatex(k, e) {
     const base = ["", "\\log n", "\\log\\log n", "\\log\\log\\log n"][k] || `\\log^{(${k})} n`;
+    if (e >= POLY / 2) return `\\mathrm{poly}(${base})`;      // an unspecified power, from poly(...)
     if (Math.abs(e - 1) < EPS) return base;
     if (Math.abs(e - 0.5) < EPS) return `\\sqrt{${base}}`;
     if (k === 1) return `\\log^{${frac(e)}} n`;
@@ -373,6 +379,7 @@
   }
 
   function nLatex(c, ik) {
+    if (c >= POLY / 2) return "\\mathrm{poly}(n)";
     let exp;
     if (Math.abs(ik) < EPS) exp = frac(c);
     else {
@@ -409,7 +416,8 @@
     }
     if (Math.abs(v[XSTAR]) > EPS) put(v[XSTAR], () => "2^{\\mathcal{O}(\\log^{*} n)}");
     if (Math.abs(v[LSTAR]) > EPS) {
-      put(v[LSTAR], (x) => (Math.abs(x - 1) < EPS ? "\\log^{*} n" : `(\\log^{*} n)^{${frac(x)}}`));
+      put(v[LSTAR], (x) => (x >= POLY / 2 ? "\\mathrm{poly}(\\log^{*} n)"
+        : Math.abs(x - 1) < EPS ? "\\log^{*} n" : `(\\log^{*} n)^{${frac(x)}}`));
       onlyExp = false;
     }
     if (Math.abs(v[LLSTAR]) > EPS) {
@@ -444,7 +452,7 @@
     { id: "exp13", point: "2^{\\log^{1/3} n}", delta: term([[X(1), 1 / 3], [XC(1), 1]]) },
     { id: "exp12", point: "2^{\\sqrt{\\log n}}", delta: term([[X(1), 0.5], [XC(1), 1]]) },
     { id: "exp23", point: "2^{\\log^{2/3} n}", delta: term([[X(1), 2 / 3], [XC(1), 1]]) },
-    { id: "nk", slider: true, label: "\\Theta(n^{1/k})", point: "n^{1/k}", delta: term([[IK, 1]]) },
+    { id: "sqrtn", slider: true, label: "\\Theta(\\sqrt{n})", point: "\\sqrt{n}", delta: term([[C, 0.5]]) },
     { id: "n", slider: true, label: "\\Theta(n)", point: "n", delta: term([[C, 1]]) },
   ];
 

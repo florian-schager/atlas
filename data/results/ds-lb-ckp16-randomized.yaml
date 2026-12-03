@@ -4,7 +4,7 @@ problem: degree-splitting
 reduce_to: so-lb-ckp16-randomized
 variant: directed
 discrepancy:
-  latex: \varepsilon\Delta
+  latex: \varepsilon \cdot \Delta
   expr: eps*Delta
 bound: lower
 model: LOCAL
@@ -16,7 +16,7 @@ runtime:
 year: 2016
 sources:
 - paper: ckp16
-  reference: Proof of Theorem 4
+  reference: Theorem 4
   url: https://arxiv.org/html/1602.08166v2#Thmtheorem4
 comments: any ε < 1
-status: pending
+status: approved

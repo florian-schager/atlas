@@ -8,8 +8,6 @@ bound: upper
 model: LOCAL
 randomness: randomized
 graph_class: general
-assumptions:
-- max-degree-loglog15
 runtime:
   latex: 2^{\mathcal{O}(\sqrt{\log\log n})}
   expr: 2^(O(sqrt(log(log(n)))))
@@ -18,4 +16,5 @@ sources:
 - paper: fg17
   reference: Theorem 1.1
   url: https://arxiv.org/html/1705.04840v2#S1.Thmtheorem1
-status: pending
+comments: for d = O(log^(1/5) log n)
+status: approved

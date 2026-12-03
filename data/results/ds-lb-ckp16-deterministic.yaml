@@ -4,7 +4,7 @@ problem: degree-splitting
 reduce_to: so-lb-ckp16-deterministic
 variant: directed
 discrepancy:
-  latex: \varepsilon\Delta
+  latex: \varepsilon \cdot \Delta
   expr: eps*Delta
 bound: lower
 model: LOCAL

@@ -19,4 +19,4 @@ sources:
 - paper: cps14
   reference: Section 1
 comments: an MIS of the violated events (Luby) in each resampling round
-status: pending
+status: approved

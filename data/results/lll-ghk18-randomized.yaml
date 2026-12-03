@@ -17,4 +17,4 @@ sources:
   reference: Theorem 1.6
   url: https://arxiv.org/html/1711.02194v4#S1.Thmtheorem6
 comments: case i = 1 of exp⁽ⁱ⁾(O(log d + √(log⁽ⁱ⁺¹⁾ n))), any i ≥ 1
-status: pending
+status: approved

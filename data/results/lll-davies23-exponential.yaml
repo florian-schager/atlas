@@ -3,13 +3,13 @@ title: Resilient instances
 problem: lll
 criterion:
   class: exponential
-  latex: p \leq d^{-c},\ p \leq 2^{-d / \log^{\mathcal{O}(1)} \log n}
+  latex: p \leq d^{-c},\ p \leq 2^{-d / \mathrm{poly}(\log \log n)}
 bound: upper
 model: LOCAL
 randomness: randomized
 graph_class: general
 runtime:
-  latex: \log^{\mathcal{O}(1)} \log n
+  latex: \mathrm{poly}(\log \log n)
   expr: poly(log(log(n)))
 year: 2022
 sources:
@@ -17,4 +17,4 @@ sources:
   reference: Corollary 21
   url: https://arxiv.org/html/2208.08701v2#Thmtheorem21
 comments: some constant c
-status: pending
+status: approved

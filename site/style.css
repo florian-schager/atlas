@@ -53,6 +53,11 @@
   --gap-exp-text: #962015;
   --gap-none-bg: #ecebe6;
   --gap-none-text: #5e5c56;
+  /* LLL criterion classes: the stripe on the left of a criterion cell. */
+  --crit-optimal: #3f8a4f;
+  --crit-polynomial: #2f6aa3;
+  --crit-exponential: #c98a12;
+  --crit-any: #9a968c;
 }
 
 @media (prefers-color-scheme: dark) {
@@ -106,6 +111,10 @@
     --gap-exp-text: #f4a198;
     --gap-none-bg: #2a2925;
     --gap-none-text: #a19f97;
+    --crit-optimal: #74c085;
+    --crit-polynomial: #6aa6e0;
+    --crit-exponential: #e3ad45;
+    --crit-any: #77746c;
   }
 }
 
@@ -373,6 +382,8 @@ h2 { font-family: var(--serif); font-weight: 600; font-size: 1.6rem; margin: 0; 
 .filter-group { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
 .filter-group[hidden] { display: none; }
 .filter-label { font-size: 0.82rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; }
+/* A variable in a label (Δ, d) keeps its case and is set in italics like in formulas. */
+.filter-symbol { text-transform: none; font-style: italic; letter-spacing: 0; }
 .segmented { display: inline-flex; border: 1px solid var(--border); border-radius: 8px; overflow: hidden; background: var(--surface); }
 .segmented button {
   font: inherit; font-size: 0.9rem; color: var(--text); background: transparent;
@@ -466,7 +477,9 @@ h2 { font-family: var(--serif); font-weight: 600; font-size: 1.6rem; margin: 0; 
   display: block; width: max-content; margin-top: 6px; font-size: 0.7rem; font-weight: 700;
   letter-spacing: 0.04em; text-transform: uppercase; color: var(--accent);
 }
-.col-best { white-space: nowrap; font-size: 0.9rem; }
+/* Narrow: a long range such as "log² n ≲ Δ ≲ 2^(…)" wraps after a relation (KaTeX allows breaks there). */
+.col-best { width: 8.5rem; min-width: 8.5rem; font-size: 0.85rem; }
+.results-table th#best-col { white-space: normal; }   /* "State of the art for" on two lines */
 .col-best div + div { margin-top: 4px; }
 .col-best .none, .col-runtime .none { color: var(--muted); }
 .sub.original { font-size: 0.78rem; }
@@ -497,7 +510,7 @@ a.chip.via:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px
 .sub { display: block; color: var(--muted); font-size: 0.82rem; margin-top: 2px; }
 .col-source { min-width: 17ch; }
 .col-source a, .col-source .label { font-weight: 600; }
-.col-comments { color: var(--muted); min-width: 24ch; max-width: 34ch; }
+.col-comments { color: var(--muted); width: 34ch; min-width: 24ch; max-width: 34ch; }
 .empty { color: var(--muted); margin-top: 16px; }
 
 /* Reductions */
@@ -559,12 +572,31 @@ a.chip.via:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px
 #colors-filter .katex { font-size: 1em; }
 .col-colors { white-space: nowrap; }
 .col-colors .criterion-line + .criterion-line { margin-top: 2px; }
+/* LLL criteria: a stripe in the color of the criterion's class, explained by the legend above the table. */
+.col-colors.crit {
+  padding-left: 16px;
+  /* Inset from the top and bottom, so the stripes of neighbouring rows stay apart. */
+  background-image: linear-gradient(var(--crit-color), var(--crit-color));
+  background-size: 4px calc(100% - 20px); background-position: 0 center; background-repeat: no-repeat;
+}
+.crit-optimal { --crit-color: var(--crit-optimal); }
+.crit-polynomial { --crit-color: var(--crit-polynomial); }
+.crit-exponential { --crit-color: var(--crit-exponential); }
+.crit-any { --crit-color: var(--crit-any); }
+.crit-legend { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 18px; margin: 0 0 14px;
+  font-size: 0.86rem; color: var(--muted); }
+.crit-legend[hidden] { display: none; }
+.crit-legend-label { text-transform: uppercase; letter-spacing: 0.06em; font-size: 0.75rem; }
+.crit-legend-item { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
+.crit-swatch { width: 4px; height: 1.1em; border-radius: 2px; background: var(--crit-color); }
+.crit-legend-formula { font-size: 0.92em; }
 /* Filter options without results under the current settings are hidden. */
 .pills button[hidden], .segmented button[hidden] { display: none; }
 
 
 /* "Only show state of the art" checkbox */
 .only-best { display: inline-flex; align-items: center; gap: 8px; font-size: 0.92rem; cursor: pointer; }
+.only-best[hidden] { display: none; }
 .only-best input { accent-color: var(--accent); width: 16px; height: 16px; margin: 0; }
 .only-best input:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 
@@ -708,11 +740,19 @@ html[data-editable] .results-table tbody tr.status-rejected > td:not(.col-edit) 
 /* Results: edit button at the end of each row, and the edit form in a row below */
 .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 .results-table .col-edit { width: 1%; white-space: nowrap; padding-left: 6px; }
+/* The status chip (while editing) with the Edit / Report button below it. */
+.results-table .col-edit .edit-stack { display: flex; flex-direction: column; align-items: center; gap: 6px; }
+.results-table .col-edit .edit-stack .chip.status-chip { margin-right: 0; }
 .results-table tbody tr.edit-row:hover { background: transparent; }
 .results-table tbody tr.edit-row > td { padding-top: 0; }
 .results-table tbody tr.is-target td { box-shadow: inset 0 0 0 1px var(--accent); }
 .result-form { margin-top: 4px; max-width: 980px; }
 .result-form .expr-pair input { flex: 1 1 14rem; }
+/* Reduction form: the From and To problems side by side, each with its parameters below. */
+.reduction-form .reduction-sides { align-items: flex-start; }
+.reduction-form .reduction-side { flex: 1 1 20rem; display: grid; gap: 10px; min-width: 0; }
+.reduction-form .reduction-side-params { display: grid; gap: 10px; }
+.reduction-form .reduction-side-params:empty { display: none; }
 .result-form .result-selects { align-items: flex-end; gap: 10px; }
 .result-form .result-selects .bib-field { flex: 0 1 auto; }
 .result-form .source-row select { flex: 1 1 16rem; max-width: 26rem; }
@@ -723,10 +763,12 @@ html[data-editable] .results-table tbody tr.status-rejected > td:not(.col-edit) 
 /* Results obtained by a reduction: "Reduction: Line graph applied to MIS (GG, 2024)" in the Comments column. */
 .reduction-chips { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 2px; }
 .reduction-chips + * { margin-top: 6px; }
-.reduction-chips .chip { margin-right: 0; }
+/* A long chip ("Cluster colors in turn, list coloring per cluster") wraps inside the comments column instead of
+   running into the next one; the radius keeps one-line chips round and two-line chips tidy. */
+.reduction-chips .chip { margin-right: 0; max-width: 100%; white-space: normal; border-radius: 11px; }
 .reduction-word { color: var(--muted); padding: 0 4px 0 0; }
 .reduction-target + .reduction-target .reduction-word { padding-left: 4px; }
-.reduction-target { display: inline-flex; align-items: center; white-space: nowrap; }
+.reduction-target { display: inline-flex; align-items: center; white-space: nowrap; max-width: 100%; }
 .chip.result { font-weight: 500; color: var(--text); text-decoration: none; background: transparent; border: 1px solid var(--border); }
 a.chip.result:hover { color: var(--accent); border-color: var(--accent); }
 a.chip.result:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }

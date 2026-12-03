@@ -1,0 +1,16 @@
+id: fghmn26
+label: FGHMN, 2026
+title: LOCAL LLL in poly(log log n) Rounds
+authors:
+- flin-maxime
+- ghaffari-mohsen
+- halldorsson-magnus
+- maus-yannic
+- nolin-alexandre
+versions:
+- type: preprint
+  venue: manuscript
+  year: 2026
+links:
+- name: STOC 2027 submission
+  url: https://sigact-stoc.github.io/stoc2027/

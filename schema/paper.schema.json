@@ -21,6 +21,19 @@
       "type": "string",
       "format": "uri"
     },
+    "links": {
+      "description": "Further links that are not a version of the paper, shown with their name in the bibliography, e.g. the page of the conference it was submitted to.",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["name", "url"],
+        "properties": {
+          "name": { "description": "Link text, e.g. 'STOC 2027 submission'.", "type": "string" },
+          "url": { "type": "string", "format": "uri" }
+        }
+      }
+    },
     "versions": {
       "type": "array",
       "minItems": 1,

@@ -12,6 +12,7 @@ window.ATLAS_DATA = {
    ],
    "sort_key": "alon-noga babai-laszlo itai-alon 1986",
    "public_url": "https://www.cs.tau.ac.il/~nogaa/PDFS/Publications2/A%20fast%20and%20simple%20randomized%20parallel%20algorithm%20for%20the%20maximal%20independent%20set%20problem.pdf",
+   "links": [],
    "versions": [
     {
      "type": "journal",
@@ -54,6 +55,7 @@ window.ATLAS_DATA = {
    ],
    "sort_key": "awerbuch-baruch goldberg-andrew luby-michael plotkin-serge 1989",
    "public_url": "https://www.researchgate.net/profile/Michael-Luby-2/publication/3501899_Network_decomposition_and_locality_in_distributed_computation/links/02bfe50f19d7746a53000000/Network-decomposition-and-locality-in-distributed-computation.pdf",
+   "links": [],
    "versions": [
     {
      "type": "conference",
@@ -94,6 +96,7 @@ window.ATLAS_DATA = {
    ],
    "sort_key": "barenboim-leonid 2015",
    "public_url": "https://dl.acm.org/doi/10.1145/2979675",
+   "links": [],
    "versions": [
     {
      "type": "conference",
@@ -150,6 +153,7 @@ window.ATLAS_DATA = {
    ],
    "sort_key": "balliu-alkida brandt-sebastian hirvonen-juho olivetti-dennis rabie-mikael suomela-jukka 2019",
    "public_url": "https://arxiv.org/abs/1901.02441",
+   "links": [],
    "versions": [
     {
      "type": "preprint",
@@ -224,6 +228,7 @@ window.ATLAS_DATA = {
    ],
    "sort_key": "balliu-alkida brandt-sebastian kuhn-fabian olivetti-dennis 2022",
    "public_url": "https://arxiv.org/abs/2206.00976",
+   "links": [],
    "versions": [
     {
      "type": "preprint",
@@ -282,6 +287,7 @@ window.ATLAS_DATA = {
    ],
    "sort_key": "balliu-alkida brandt-sebastian kuhn-fabian olivetti-dennis 2021",
    "public_url": "https://arxiv.org/abs/2110.00643",
+   "links": [],
    "versions": [
     {
      "type": "preprint",
@@ -340,6 +346,7 @@ window.ATLAS_DATA = {
    ],
    "sort_key": "bourreau-yann brandt-sebastian nolin-alexandre 2025",
    "public_url": "https://arxiv.org/abs/2503.04320",
+   "links": [],
    "versions": [
     {
      "type": "preprint",
@@ -397,6 +404,7 @@ window.ATLAS_DATA = {
    ],
    "sort_key": "balliu-alkida casagrande-filippo damore-francesco olivetti-dennis 2025",
    "public_url": "https://arxiv.org/abs/2510.19972",
+   "links": [],
    "versions": [
     {
      "type": "preprint",
@@ -454,6 +462,7 @@ window.ATLAS_DATA = {
    ],
    "sort_key": "bernshteyn-anton dhawan-abhishek 2023",
    "public_url": "https://arxiv.org/abs/2303.05408",
+   "links": [],
    "versions": [
     {
      "type": "preprint",
@@ -494,6 +503,7 @@ window.ATLAS_DATA = {
    ],
    "sort_key": "barenboim-leonid elkin-michael 2008",
    "public_url": "https://www.cs.bgu.ac.il/~elkinm/arb_mis.pdf",
+   "links": [],
    "versions": [
     {
      "type": "conference",
@@ -548,6 +558,7 @@ window.ATLAS_DATA = {
    ],
    "sort_key": "barenboim-leonid elkin-michael 2010",
    "public_url": "https://arxiv.org/abs/1010.2454",
+   "links": [],
    "versions": [
     {
      "type": "preprint",
@@ -616,6 +627,7 @@ window.ATLAS_DATA = {
    ],
    "sort_key": "barenboim-leonid elkin-michael 2013",
    "public_url": "https://www.cs.bgu.ac.il/~elkinm/book.pdf",
+   "links": [],
    "versions": [
     {
      "type": "book",
@@ -657,6 +669,7 @@ window.ATLAS_DATA = {
    ],
    "sort_key": "barenboim-leonid elkin-michael kuhn-fabian 2008",
    "public_url": "https://arxiv.org/abs/0812.1379",
+   "links": [],
    "versions": [
     {
      "type": "preprint",
@@ -728,6 +741,7 @@ window.ATLAS_DATA = {
    ],
    "sort_key": "barenboim-leonid elkin-michael pettie-seth schneider-johannes 2012",
    "public_url": "https://arxiv.org/abs/1202.1983",
+   "links": [],
    "versions": [
     {
      "type": "preprint",
@@ -797,6 +811,7 @@ window.ATLAS_DATA = {
    ],
    "sort_key": "bernshteyn-anton 2020",
    "public_url": "https://arxiv.org/abs/2006.15703",
+   "links": [],
    "versions": [
     {
      "type": "preprint",
@@ -856,6 +871,7 @@ window.ATLAS_DATA = {
    ],
    "sort_key": "brandt-sebastian fischer-orr hirvonen-juho keller-barbara lempiainen-tuomo rybicki-joel suomela-jukka uitto-jara 2015",
    "public_url": "https://arxiv.org/abs/1511.00900",
+   "links": [],
    "versions": [
     {
      "type": "preprint",
@@ -917,6 +933,7 @@ window.ATLAS_DATA = {
    ],
    "sort_key": "bamberger-philipp kuhn-fabian maus-yannic 2019",
    "public_url": "https://arxiv.org/abs/1912.02814",
+   "links": [],
    "versions": [
     {
      "type": "preprint",
@@ -973,6 +990,7 @@ window.ATLAS_DATA = {
    ],
    "sort_key": "balliu-alkida kuhn-fabian olivetti-dennis 2020",
    "public_url": "https://arxiv.org/abs/2002.10780",
+   "links": [],
    "versions": [
     {
      "type": "preprint",
@@ -1029,6 +1047,7 @@ window.ATLAS_DATA = {
    ],
    "sort_key": "brandt-sebastian kuhn-fabian parsaeian-zahra 2025",
    "public_url": "https://arxiv.org/abs/2510.21327",
+   "links": [],
    "versions": [
     {
      "type": "preprint",
@@ -1088,6 +1107,7 @@ window.ATLAS_DATA = {
    ],
    "sort_key": "brandt-sebastian maus-yannic narayanan-ananth schager-florian uitto-jara 2025",
    "public_url": "https://arxiv.org/abs/2501.03649",
+   "links": [],
    "versions": [
     {
      "type": "preprint",
@@ -1146,6 +1166,7 @@ window.ATLAS_DATA = {
    ],
    "sort_key": "brandt-sebastian maus-yannic uitto-jara 2019",
    "public_url": "https://arxiv.org/abs/1908.06270",
+   "links": [],
    "versions": [
     {
      "type": "preprint",
@@ -1202,6 +1223,7 @@ window.ATLAS_DATA = {
    ],
    "sort_key": "blikstad-joakim maus-yannic de-vos-tijn 2026",
    "public_url": "https://arxiv.org/abs/2603.02689",
+   "links": [],
    "versions": [
     {
      "type": "preprint",
@@ -1258,6 +1280,7 @@ window.ATLAS_DATA = {
    ],
    "sort_key": "brandt-sebastian narayanan-ananth 2025",
    "public_url": "https://arxiv.org/abs/2505.01410",
+   "links": [],
    "versions": [
     {
      "type": "preprint",
@@ -1312,6 +1335,7 @@ window.ATLAS_DATA = {
    ],
    "sort_key": "chang-yi-jun dolatabadi-nima 2026",
    "public_url": "https://arxiv.org/abs/2609.10044",
+   "links": [],
    "versions": [
     {
      "type": "preprint",
@@ -1353,6 +1377,7 @@ window.ATLAS_DATA = {
    ],
    "sort_key": "czygrinow-andrzej hanckowiak-michal karonski-michal 2001",
    "public_url": "https://link.springer.com/chapter/10.1007/3-540-44676-1_29",
+   "links": [],
    "versions": [
     {
      "type": "conference",
@@ -1396,6 +1421,7 @@ window.ATLAS_DATA = {
    ],
    "sort_key": "chang-yi-jun he-qizheng li-wenzheng pettie-seth uitto-jara 2017",
    "public_url": "https://arxiv.org/abs/1708.04290",
+   "links": [],
    "versions": [
     {
      "type": "preprint",
@@ -1469,6 +1495,7 @@ window.ATLAS_DATA = {
    ],
    "sort_key": "chang-yi-jun kopelowitz-tsvi pettie-seth 2016",
    "public_url": "https://arxiv.org/abs/1602.08166",
+   "links": [],
    "versions": [
     {
      "type": "preprint",
@@ -1539,6 +1566,7 @@ window.ATLAS_DATA = {
    ],
    "sort_key": "chang-yi-jun li-wenzheng pettie-seth 2017",
    "public_url": "https://arxiv.org/abs/1711.01361",
+   "links": [],
    "versions": [
     {
      "type": "preprint",
@@ -1595,6 +1623,7 @@ window.ATLAS_DATA = {
    ],
    "sort_key": "chung-kai-min pettie-seth su-hsin-hao 2014",
    "public_url": "https://web.eecs.umich.edu/~pettie/papers/LLL.pdf",
+   "links": [],
    "versions": [
     {
      "type": "conference",
@@ -1652,6 +1681,7 @@ window.ATLAS_DATA = {
    ],
    "sort_key": "censor-hillel-keren parter-merav schwartzman-gregory 2016",
    "public_url": "https://arxiv.org/abs/1608.01689",
+   "links": [],
    "versions": [
     {
      "type": "preprint",
@@ -1722,6 +1752,7 @@ window.ATLAS_DATA = {
    ],
    "sort_key": "cole-richard vishkin-uzi 1986",
    "public_url": "https://www.sciencedirect.com/science/article/pii/S0019995886800237",
+   "links": [],
    "versions": [
     {
      "type": "journal",
@@ -1760,6 +1791,7 @@ window.ATLAS_DATA = {
    ],
    "sort_key": "davies-peck-peter 2022",
    "public_url": "https://arxiv.org/abs/2208.08701",
+   "links": [],
    "versions": [
     {
      "type": "preprint",
@@ -1814,6 +1846,7 @@ window.ATLAS_DATA = {
    ],
    "sort_key": "dubhashi-devdatt grable-david panconesi-alessandro 1998",
    "public_url": "https://www.sciencedirect.com/science/article/pii/S030439759800022X",
+   "links": [],
    "versions": [
     {
      "type": "journal",
@@ -1856,6 +1889,7 @@ window.ATLAS_DATA = {
    ],
    "sort_key": "elkin-michael haeupler-bernhard rozhon-vaclav grunau-christoph 2022",
    "public_url": "https://arxiv.org/abs/2204.08254",
+   "links": [],
    "versions": [
     {
      "type": "conference",
@@ -1898,6 +1932,7 @@ window.ATLAS_DATA = {
    ],
    "sort_key": "elkin-michael pettie-seth su-hsin-hao 2015",
    "public_url": "https://dl.acm.org/doi/10.5555/2722129.2722155",
+   "links": [],
    "versions": [
     {
      "type": "conference",
@@ -1938,6 +1973,7 @@ window.ATLAS_DATA = {
    ],
    "sort_key": "fischer-manuela ghaffari-mohsen 2017",
    "public_url": "https://arxiv.org/abs/1705.04840",
+   "links": [],
    "versions": [
     {
      "type": "conference",
@@ -1980,6 +2016,7 @@ window.ATLAS_DATA = {
    ],
    "sort_key": "faour-salwa ghaffari-mohsen grunau-christoph kuhn-fabian rozhon-vaclav 2022",
    "public_url": "https://arxiv.org/abs/2209.11651",
+   "links": [],
    "versions": [
     {
      "type": "preprint",
@@ -2041,6 +2078,62 @@ window.ATLAS_DATA = {
     ]
    }
   },
+  "fghmn26": {
+   "id": "fghmn26",
+   "label": "FGHMN, 2026",
+   "title": "LOCAL LLL in poly(log log n) Rounds",
+   "authors": [
+    "Maxime Flin",
+    "Mohsen Ghaffari",
+    "Magnús M. Halldórsson",
+    "Yannic Maus",
+    "Alexandre Nolin"
+   ],
+   "sort_key": "flin-maxime ghaffari-mohsen halldorsson-magnus maus-yannic nolin-alexandre 2026",
+   "public_url": null,
+   "links": [
+    {
+     "name": "STOC 2027 submission",
+     "url": "https://sigact-stoc.github.io/stoc2027/"
+    }
+   ],
+   "versions": [
+    {
+     "type": "preprint",
+     "venue": "Manuscript",
+     "venue_name": "Manuscript, not yet peer-reviewed",
+     "year": 2026,
+     "title": null,
+     "doi": null,
+     "arxiv": null
+    }
+   ],
+   "raw": {
+    "id": "fghmn26",
+    "label": "FGHMN, 2026",
+    "title": "LOCAL LLL in poly(log log n) Rounds",
+    "authors": [
+     "flin-maxime",
+     "ghaffari-mohsen",
+     "halldorsson-magnus",
+     "maus-yannic",
+     "nolin-alexandre"
+    ],
+    "versions": [
+     {
+      "type": "preprint",
+      "venue": "manuscript",
+      "year": 2026
+     }
+    ],
+    "links": [
+     {
+      "name": "STOC 2027 submission",
+      "url": "https://sigact-stoc.github.io/stoc2027/"
+     }
+    ]
+   }
+  },
   "fgk17": {
    "id": "fgk17",
    "label": "FGK, 2017",
@@ -2052,6 +2145,7 @@ window.ATLAS_DATA = {
    ],
    "sort_key": "fischer-manuela ghaffari-mohsen kuhn-fabian 2017",
    "public_url": "https://arxiv.org/abs/1704.02767",
+   "links": [],
    "versions": [
     {
      "type": "preprint",
@@ -2108,6 +2202,7 @@ window.ATLAS_DATA = {
    ],
    "sort_key": "fraigniaud-pierre heinrich-marc kosowski-adrian 2015",
    "public_url": "https://arxiv.org/abs/1511.01287",
+   "links": [],
    "versions": [
     {
      "type": "preprint",
@@ -2164,6 +2259,7 @@ window.ATLAS_DATA = {
    ],
    "sort_key": "fischer-manuela halldorsson-magnus maus-yannic 2022",
    "public_url": "https://arxiv.org/abs/2211.07606",
+   "links": [],
    "versions": [
     {
      "type": "preprint",
@@ -2218,6 +2314,7 @@ window.ATLAS_DATA = {
    ],
    "sort_key": "fischer-manuela 2017",
    "public_url": "https://arxiv.org/abs/1703.00900",
+   "links": [],
    "versions": [
     {
      "type": "preprint",
@@ -2271,6 +2368,7 @@ window.ATLAS_DATA = {
    ],
    "sort_key": "fuchs-marc kuhn-fabian 2026",
    "public_url": "https://arxiv.org/abs/2610.16575",
+   "links": [],
    "versions": [
     {
      "type": "preprint",
@@ -2311,6 +2409,7 @@ window.ATLAS_DATA = {
    ],
    "sort_key": "ghaffari-mohsen grunau-christoph 2023",
    "public_url": "https://arxiv.org/abs/2303.16043",
+   "links": [],
    "versions": [
     {
      "type": "preprint",
@@ -2365,6 +2464,7 @@ window.ATLAS_DATA = {
    ],
    "sort_key": "ghaffari-mohsen grunau-christoph 2024",
    "public_url": "https://arxiv.org/abs/2410.19516",
+   "links": [],
    "versions": [
     {
      "type": "preprint",
@@ -2419,6 +2519,12 @@ window.ATLAS_DATA = {
    ],
    "sort_key": "ghaffari-mohsen grunau-christoph 2026",
    "public_url": null,
+   "links": [
+    {
+     "name": "STOC 2027 submission",
+     "url": "https://sigact-stoc.github.io/stoc2027/"
+    }
+   ],
    "versions": [
     {
      "type": "preprint",
@@ -2444,6 +2550,12 @@ window.ATLAS_DATA = {
       "venue": "manuscript",
       "year": 2026
      }
+    ],
+    "links": [
+     {
+      "name": "STOC 2027 submission",
+      "url": "https://sigact-stoc.github.io/stoc2027/"
+     }
     ]
    }
   },
@@ -2460,6 +2572,7 @@ window.ATLAS_DATA = {
    ],
    "sort_key": "ghaffari-mohsen grunau-christoph haeupler-bernhard ilchi-saeed rozhon-vaclav 2023",
    "public_url": "https://arxiv.org/abs/2209.11669",
+   "links": [],
    "versions": [
     {
      "type": "conference",
@@ -2503,6 +2616,7 @@ window.ATLAS_DATA = {
    ],
    "sort_key": "ghaffari-mohsen grunau-christoph rozhon-vaclav 2020",
    "public_url": "https://arxiv.org/abs/2007.08253",
+   "links": [],
    "versions": [
     {
      "type": "preprint",
@@ -2557,6 +2671,7 @@ window.ATLAS_DATA = {
    ],
    "sort_key": "ghaffari-mohsen 2015",
    "public_url": "https://arxiv.org/abs/1506.05093",
+   "links": [],
    "versions": [
     {
      "type": "preprint",
@@ -2611,6 +2726,7 @@ window.ATLAS_DATA = {
    ],
    "sort_key": "ghaffari-mohsen harris-david kuhn-fabian 2017",
    "public_url": "https://arxiv.org/abs/1711.02194",
+   "links": [],
    "versions": [
     {
      "type": "preprint",
@@ -2668,6 +2784,7 @@ window.ATLAS_DATA = {
    ],
    "sort_key": "ghaffari-mohsen hirvonen-juho kuhn-fabian maus-yannic 2018",
    "public_url": "https://arxiv.org/abs/1803.03248",
+   "links": [],
    "versions": [
     {
      "type": "preprint",
@@ -2728,6 +2845,7 @@ window.ATLAS_DATA = {
    ],
    "sort_key": "ghaffari-mohsen hirvonen-juho kuhn-fabian maus-yannic suomela-jukka uitto-jara 2017",
    "public_url": "https://arxiv.org/abs/1706.04746",
+   "links": [],
    "versions": [
     {
      "type": "preprint",
@@ -2800,6 +2918,7 @@ window.ATLAS_DATA = {
    ],
    "sort_key": "ghaffari-mohsen kuhn-fabian 2020",
    "public_url": "https://arxiv.org/abs/2011.04511",
+   "links": [],
    "versions": [
     {
      "type": "preprint",
@@ -2844,6 +2963,63 @@ window.ATLAS_DATA = {
     ]
    }
   },
+  "gkm17": {
+   "id": "gkm17",
+   "label": "GKM, 2017",
+   "title": "On the Complexity of Local Distributed Graph Problems",
+   "authors": [
+    "Mohsen Ghaffari",
+    "Fabian Kuhn",
+    "Yannic Maus"
+   ],
+   "sort_key": "ghaffari-mohsen kuhn-fabian maus-yannic 2016",
+   "public_url": "https://arxiv.org/abs/1611.02663",
+   "links": [],
+   "versions": [
+    {
+     "type": "preprint",
+     "venue": "arXiv",
+     "venue_name": "arXiv",
+     "year": 2016,
+     "title": null,
+     "doi": null,
+     "arxiv": "1611.02663"
+    },
+    {
+     "type": "conference",
+     "venue": "STOC",
+     "venue_name": "Annual ACM Symposium on Theory of Computing",
+     "year": 2017,
+     "title": null,
+     "doi": null,
+     "arxiv": null
+    }
+   ],
+   "raw": {
+    "id": "gkm17",
+    "label": "GKM, 2017",
+    "title": "On the Complexity of Local Distributed Graph Problems",
+    "authors": [
+     "ghaffari-mohsen",
+     "kuhn-fabian",
+     "maus-yannic"
+    ],
+    "public_url": "https://arxiv.org/abs/1611.02663",
+    "versions": [
+     {
+      "type": "preprint",
+      "venue": "arxiv",
+      "year": 2016,
+      "arxiv": "1611.02663"
+     },
+     {
+      "type": "conference",
+      "venue": "stoc",
+      "year": 2017
+     }
+    ]
+   }
+  },
   "gkmu18": {
    "id": "gkmu18",
    "label": "GKMU, 2018",
@@ -2856,6 +3032,7 @@ window.ATLAS_DATA = {
    ],
    "sort_key": "ghaffari-mohsen kuhn-fabian maus-yannic uitto-jara 2017",
    "public_url": "https://arxiv.org/abs/1711.05469",
+   "links": [],
    "versions": [
     {
      "type": "preprint",
@@ -2912,6 +3089,7 @@ window.ATLAS_DATA = {
    ],
    "sort_key": "ghaffari-mohsen portmann-julian 2019",
    "public_url": "https://arxiv.org/abs/1908.03500",
+   "links": [],
    "versions": [
     {
      "type": "preprint",
@@ -2967,6 +3145,7 @@ window.ATLAS_DATA = {
    ],
    "sort_key": "goldberg-andrew plotkin-serge 1987",
    "public_url": "https://www.sciencedirect.com/science/article/pii/0020019087901694",
+   "links": [],
    "versions": [
     {
      "type": "journal",
@@ -3007,6 +3186,7 @@ window.ATLAS_DATA = {
    ],
    "sort_key": "goldberg-andrew plotkin-serge shannon-gregory 1987",
    "public_url": "https://dl.acm.org/doi/10.1145/28395.28429",
+   "links": [],
    "versions": [
     {
      "type": "conference",
@@ -3047,6 +3227,7 @@ window.ATLAS_DATA = {
    ],
    "sort_key": "ghaffari-mohsen su-hsin-hao 2016",
    "public_url": "https://arxiv.org/abs/1608.03220",
+   "links": [],
    "versions": [
     {
      "type": "preprint",
@@ -3101,6 +3282,7 @@ window.ATLAS_DATA = {
    ],
    "sort_key": "gfeller-beat vicari-elias 2007",
    "public_url": "https://dl.acm.org/doi/10.1145/1281100.1281111",
+   "links": [],
    "versions": [
     {
      "type": "conference",
@@ -3139,6 +3321,7 @@ window.ATLAS_DATA = {
    ],
    "sort_key": "harris-david 2018",
    "public_url": "https://arxiv.org/abs/1807.07645",
+   "links": [],
    "versions": [
     {
      "type": "preprint",
@@ -3208,6 +3391,7 @@ window.ATLAS_DATA = {
    ],
    "sort_key": "halldorsson-magnus kuhn-fabian maus-yannic tonoyan-tigran 2020",
    "public_url": "https://arxiv.org/abs/2012.14169",
+   "links": [],
    "versions": [
     {
      "type": "preprint",
@@ -3266,6 +3450,7 @@ window.ATLAS_DATA = {
    ],
    "sort_key": "halldorsson-magnus kuhn-fabian nolin-alexandre tonoyan-tigran 2021",
    "public_url": "https://arxiv.org/abs/2112.00604",
+   "links": [],
    "versions": [
     {
      "type": "preprint",
@@ -3323,6 +3508,7 @@ window.ATLAS_DATA = {
    ],
    "sort_key": "hanckowiak-michal karonski-michal panconesi-alessandro 1998",
    "public_url": "https://www.brics.dk/RS/97/38/BRICS-RS-97-38.pdf",
+   "links": [],
    "versions": [
     {
      "type": "conference",
@@ -3379,6 +3565,7 @@ window.ATLAS_DATA = {
    ],
    "sort_key": "halldorsson-magnus maus-yannic nolin-alexandre 2022",
    "public_url": "https://arxiv.org/abs/2208.08119",
+   "links": [],
    "versions": [
     {
      "type": "preprint",
@@ -3435,6 +3622,7 @@ window.ATLAS_DATA = {
    ],
    "sort_key": "harris-david schneider-johannes su-hsin-hao 2016",
    "public_url": "https://arxiv.org/abs/1603.01486",
+   "links": [],
    "versions": [
     {
      "type": "preprint",
@@ -3490,6 +3678,7 @@ window.ATLAS_DATA = {
    ],
    "sort_key": "israeli-amos itai-alon 1986",
    "public_url": "https://doi.org/10.1016/0020-0190(86)90144-4",
+   "links": [],
    "versions": [
     {
      "type": "journal",
@@ -3528,6 +3717,7 @@ window.ATLAS_DATA = {
    ],
    "sort_key": "johansson-ojvind 1999",
    "public_url": null,
+   "links": [],
    "versions": [
     {
      "type": "journal",
@@ -3568,6 +3758,7 @@ window.ATLAS_DATA = {
    ],
    "sort_key": "kuhn-fabian moscibroda-thomas nieberg-tim wattenhofer-roger 2005",
    "public_url": "https://dl.acm.org/doi/10.1007/11561927_21",
+   "links": [],
    "versions": [
     {
      "type": "conference",
@@ -3610,6 +3801,7 @@ window.ATLAS_DATA = {
    ],
    "sort_key": "kuhn-fabian moscibroda-thomas wattenhofer-roger 2004",
    "public_url": "https://arxiv.org/abs/1011.5470",
+   "links": [],
    "versions": [
     {
      "type": "conference",
@@ -3680,6 +3872,7 @@ window.ATLAS_DATA = {
    ],
    "sort_key": "khoury-seri schild-aaron 2025",
    "public_url": "https://arxiv.org/abs/2505.15654",
+   "links": [],
    "versions": [
     {
      "type": "preprint",
@@ -3734,6 +3927,7 @@ window.ATLAS_DATA = {
    ],
    "sort_key": "khoury-seri schild-aaron 2026",
    "public_url": "https://arxiv.org/abs/2610.18215",
+   "links": [],
    "versions": [
     {
      "type": "preprint",
@@ -3774,6 +3968,7 @@ window.ATLAS_DATA = {
    ],
    "sort_key": "khoury-seri schild-aaron 2025",
    "public_url": "https://arxiv.org/abs/2505.15652",
+   "links": [],
    "versions": [
     {
      "type": "preprint",
@@ -3828,6 +4023,7 @@ window.ATLAS_DATA = {
    ],
    "sort_key": "kuhn-fabian 2009",
    "public_url": "https://arxiv.org/abs/0902.1868",
+   "links": [],
    "versions": [
     {
      "type": "preprint",
@@ -3880,6 +4076,7 @@ window.ATLAS_DATA = {
    ],
    "sort_key": "kuhn-fabian 2019",
    "public_url": "https://arxiv.org/abs/1907.03797",
+   "links": [],
    "versions": [
     {
      "type": "preprint",
@@ -3933,6 +4130,7 @@ window.ATLAS_DATA = {
    ],
    "sort_key": "kuhn-fabian wattenhofer-roger 2006",
    "public_url": "https://dl.acm.org/doi/10.1145/1146381.1146387",
+   "links": [],
    "versions": [
     {
      "type": "conference",
@@ -3971,6 +4169,7 @@ window.ATLAS_DATA = {
    ],
    "sort_key": "linial-nathan 1987",
    "public_url": "https://www.cs.huji.ac.il/~nati/PAPERS/locality_dist_graph_algs.pdf",
+   "links": [],
    "versions": [
     {
      "type": "conference",
@@ -4024,6 +4223,7 @@ window.ATLAS_DATA = {
    ],
    "sort_key": "linial-nathan saks-michael 1993",
    "public_url": "https://www.cs.huji.ac.il/~nati/PAPERS/low_diam_dcmps.pdf",
+   "links": [],
    "versions": [
     {
      "type": "journal",
@@ -4062,6 +4262,7 @@ window.ATLAS_DATA = {
    ],
    "sort_key": "luby-michael 1985",
    "public_url": "https://dl.acm.org/doi/10.1145/22145.22146",
+   "links": [],
    "versions": [
     {
      "type": "conference",
@@ -4114,6 +4315,7 @@ window.ATLAS_DATA = {
    ],
    "sort_key": "lenzen-christoph wattenhofer-roger 2011",
    "public_url": "https://dl.acm.org/doi/10.1145/1993806.1993813",
+   "links": [],
    "versions": [
     {
      "type": "conference",
@@ -4154,6 +4356,7 @@ window.ATLAS_DATA = {
    ],
    "sort_key": "maus-yannic nolin-alexandre schager-florian 2026",
    "public_url": "https://arxiv.org/abs/2604.00724",
+   "links": [],
    "versions": [
     {
      "type": "preprint",
@@ -4225,6 +4428,7 @@ window.ATLAS_DATA = {
    ],
    "sort_key": "moser-robin tardos-gabor 2009",
    "public_url": "https://arxiv.org/abs/0903.0544",
+   "links": [],
    "versions": [
     {
      "type": "preprint",
@@ -4279,6 +4483,7 @@ window.ATLAS_DATA = {
    ],
    "sort_key": "maus-yannic tonoyan-tigran 2020",
    "public_url": "https://arxiv.org/abs/2007.15251",
+   "links": [],
    "versions": [
     {
      "type": "preprint",
@@ -4332,6 +4537,7 @@ window.ATLAS_DATA = {
    ],
    "sort_key": "naor-moni 1991",
    "public_url": "https://www.wisdom.weizmann.ac.il/~/naor/PAPERS/local_coloring.pdf",
+   "links": [],
    "versions": [
     {
      "type": "journal",
@@ -4371,6 +4577,7 @@ window.ATLAS_DATA = {
    ],
    "sort_key": "panconesi-alessandro rizzi-romeo 2001",
    "public_url": "https://link.springer.com/article/10.1007/PL00008932",
+   "links": [],
    "versions": [
     {
      "type": "journal",
@@ -4410,6 +4617,7 @@ window.ATLAS_DATA = {
    ],
    "sort_key": "panconesi-alessandro srinivasan-aravind 1992",
    "public_url": "https://www.sciencedirect.com/science/article/pii/S0196677496900176",
+   "links": [],
    "versions": [
     {
      "type": "conference",
@@ -4464,6 +4672,7 @@ window.ATLAS_DATA = {
    ],
    "sort_key": "panconesi-alessandro srinivasan-aravind 1995",
    "public_url": "https://link.springer.com/content/pdf/10.1007/BF01200759.pdf",
+   "links": [],
    "versions": [
     {
      "type": "journal",
@@ -4503,6 +4712,7 @@ window.ATLAS_DATA = {
    ],
    "sort_key": "panconesi-alessandro srinivasan-aravind 1997",
    "public_url": "https://obj.umiacs.umd.edu/aravind/3ab3e938d34aeca99d463463d58a863ee97e.pdf",
+   "links": [],
    "versions": [
     {
      "type": "journal",
@@ -4542,6 +4752,7 @@ window.ATLAS_DATA = {
    ],
    "sort_key": "rozhon-vaclav ghaffari-mohsen 2019",
    "public_url": "https://arxiv.org/abs/1907.10937",
+   "links": [],
    "versions": [
     {
      "type": "preprint",
@@ -4596,6 +4807,7 @@ window.ATLAS_DATA = {
    ],
    "sort_key": "su-hsin-hao vu-hoa 2019",
    "public_url": "https://arxiv.org/abs/1901.00479",
+   "links": [],
    "versions": [
     {
      "type": "preprint",
@@ -4650,6 +4862,7 @@ window.ATLAS_DATA = {
    ],
    "sort_key": "szegedy-mario vishwanathan-sundar 1993",
    "public_url": "https://dl.acm.org/doi/pdf/10.1145/167088.167156",
+   "links": [],
    "versions": [
     {
      "type": "conference",
@@ -4689,6 +4902,7 @@ window.ATLAS_DATA = {
    ],
    "sort_key": "schneider-johannes wattenhofer-roger 2010",
    "public_url": "https://link.springer.com/article/10.1007/s00446-010-0097-1",
+   "links": [],
    "versions": [
     {
      "type": "journal",
@@ -4728,6 +4942,7 @@ window.ATLAS_DATA = {
    ],
    "sort_key": "schneider-johannes wattenhofer-roger 2010",
    "public_url": "https://tik-db.ee.ethz.ch/file/22a700b74fc2f37acb56d690e62c86cf/podcfp107_schneider_188.pdf",
+   "links": [],
    "versions": [
     {
      "type": "conference",
@@ -6175,7 +6390,7 @@ window.ATLAS_DATA = {
     }
    ],
    "comments": "an MIS of the violated events (Luby) in each resampling round",
-   "status": "pending"
+   "status": "approved"
   },
   {
    "id": "vc-kuhn09-multicoloring",
@@ -6552,11 +6767,11 @@ window.ATLAS_DATA = {
      "reference": "Corollary 3.4"
     }
    ],
-   "status": "pending"
+   "status": "approved"
   },
   {
    "id": "lll-cps14-sublogarithmic",
-   "title": "Resampling and dangerous components",
+   "title": "Sublogarithmic resampling algorithm for exponential criterion",
    "problem": "lll",
    "criterion": {
     "class": "exponential",
@@ -6577,8 +6792,8 @@ window.ATLAS_DATA = {
      "reference": "Corollary 3.13"
     }
    ],
-   "comments": "z = 4ep·2^d·d⁴; proof deferred to the full version",
-   "status": "pending"
+   "comments": "z = 4ep·2^d·d⁴",
+   "status": "approved"
   },
   {
    "id": "lll-cps14-weak-mis",
@@ -6604,7 +6819,7 @@ window.ATLAS_DATA = {
     }
    ],
    "comments": "a weak MIS in O(log² d) rounds per resampling round",
-   "status": "pending"
+   "status": "approved"
   },
   {
    "id": "lll-lb-cps14",
@@ -6733,11 +6948,16 @@ window.ATLAS_DATA = {
    "sources": [
     {
      "paper": "ghaffari16",
-     "reference": "Section 1.3 (C6)"
+     "reference": "Section 1.3 (C6)",
+     "url": "https://arxiv.org/html/1506.05093v2#S1.SS3"
+    },
+    {
+     "paper": "cps14",
+     "reference": "Corollary 3.8"
     }
    ],
-   "comments": "improves the weak MIS of [[lll-cps14-weak-mis]]",
-   "status": "pending"
+   "comments": "O(log d)-round weak MIS algorithm",
+   "status": "approved"
   },
   {
    "id": "mis-ghaffari15-local-complexity",
@@ -6758,6 +6978,29 @@ window.ATLAS_DATA = {
      "paper": "ghaffari16"
     }
    ],
+   "status": "approved"
+  },
+  {
+   "id": "mis-ghaffari15-simple",
+   "title": "Simple MIS via desire levels",
+   "problem": "mis",
+   "bound": "upper",
+   "model": "LOCAL",
+   "randomness": "randomized",
+   "graph_class": "general",
+   "runtime": {
+    "latex": "\\mathcal{O}(\\log n)",
+    "expr": "O(log(n))"
+   },
+   "year": 2015,
+   "sources": [
+    {
+     "paper": "ghaffari16",
+     "reference": "Theorem 1.1",
+     "url": "https://arxiv.org/html/1506.05093v2#S1.Thmtheorem1"
+    }
+   ],
+   "comments": "node v decides within O(log deg(v) + log 1/ε) rounds w.p. 1 − ε",
    "status": "approved"
   },
   {
@@ -7101,7 +7344,7 @@ window.ATLAS_DATA = {
    "reduce_to": "so-lb-ckp16-deterministic",
    "variant": "directed",
    "discrepancy": {
-    "latex": "\\varepsilon\\Delta",
+    "latex": "\\varepsilon \\cdot \\Delta",
     "expr": "eps*Delta"
    },
    "bound": "lower",
@@ -7130,7 +7373,7 @@ window.ATLAS_DATA = {
    "reduce_to": "so-lb-ckp16-randomized",
    "variant": "directed",
    "discrepancy": {
-    "latex": "\\varepsilon\\Delta",
+    "latex": "\\varepsilon \\cdot \\Delta",
     "expr": "eps*Delta"
    },
    "bound": "lower",
@@ -7145,12 +7388,12 @@ window.ATLAS_DATA = {
    "sources": [
     {
      "paper": "ckp16",
-     "reference": "Proof of Theorem 4",
+     "reference": "Theorem 4",
      "url": "https://arxiv.org/html/1602.08166v2#Thmtheorem4"
     }
    ],
    "comments": "any ε < 1",
-   "status": "pending"
+   "status": "approved"
   },
   {
    "id": "ec-gs17-degree-splitting",
@@ -7185,7 +7428,7 @@ window.ATLAS_DATA = {
    "reduce_to": "so-lb-ckp16-deterministic",
    "criterion": {
     "class": "polynomial",
-    "latex": "p = 2^{-d}"
+    "latex": "p \\geq 2^{-d}"
    },
    "bound": "lower",
    "model": "LOCAL",
@@ -7194,6 +7437,39 @@ window.ATLAS_DATA = {
    "runtime": {
     "latex": "\\Omega(\\log_{d} n)",
     "expr": "Omega(log(n)/log(Delta))"
+   },
+   "year": 2016,
+   "sources": [
+    {
+     "paper": "ckp16",
+     "reference": "Theorem 5",
+     "url": "https://arxiv.org/html/1602.08166v2#Thmtheorem5"
+    },
+    {
+     "paper": "bfhklrsu16",
+     "reference": "Theorem 5",
+     "url": "https://arxiv.org/html/1511.00900v1#Thmtheorem5"
+    }
+   ],
+   "comments": "p = 2^{-d} meets every polynomial criterion for d ≥ d₀",
+   "status": "approved"
+  },
+  {
+   "id": "lll-lb-ckp16-randomized",
+   "title": "Sinkless orientation",
+   "problem": "lll",
+   "reduce_to": "so-lb-ckp16-randomized",
+   "criterion": {
+    "class": "polynomial",
+    "latex": "p \\geq 2^{-d}"
+   },
+   "bound": "lower",
+   "model": "LOCAL",
+   "randomness": "randomized",
+   "graph_class": "general",
+   "runtime": {
+    "latex": "\\Omega(\\log_{d} \\log n)",
+    "expr": "Omega(log(log(n))/log(Delta))"
    },
    "year": 2016,
    "sources": [
@@ -7209,40 +7485,7 @@ window.ATLAS_DATA = {
     }
    ],
    "comments": "p = 2^{-d} meets every polynomial criterion for d ≥ d₀",
-   "status": "pending"
-  },
-  {
-   "id": "lll-lb-ckp16-randomized",
-   "title": "Sinkless orientation",
-   "problem": "lll",
-   "reduce_to": "so-lb-ckp16-randomized",
-   "criterion": {
-    "class": "polynomial",
-    "latex": "p = 2^{-d}"
-   },
-   "bound": "lower",
-   "model": "LOCAL",
-   "randomness": "randomized",
-   "graph_class": "general",
-   "runtime": {
-    "latex": "\\Omega(\\log_{d} \\log n)",
-    "expr": "Omega(log(log(n))/log(Delta))"
-   },
-   "year": 2016,
-   "sources": [
-    {
-     "paper": "ckp16",
-     "reference": "Proof of Theorem 4",
-     "url": "https://arxiv.org/html/1602.08166v2#Thmtheorem4"
-    },
-    {
-     "paper": "bfhklrsu16",
-     "reference": "Theorem 5",
-     "url": "https://arxiv.org/html/1511.00900v1#Thmtheorem5"
-    }
-   ],
-   "comments": "p = 2^{-d} meets every polynomial criterion for d ≥ d₀",
-   "status": "pending"
+   "status": "approved"
   },
   {
    "id": "mis-cps17-congest-diameter",
@@ -7720,9 +7963,6 @@ window.ATLAS_DATA = {
    "model": "LOCAL",
    "randomness": "randomized",
    "graph_class": "general",
-   "assumptions": [
-    "max-degree-loglog15"
-   ],
    "runtime": {
     "latex": "2^{\\mathcal{O}(\\sqrt{\\log\\log n})}",
     "expr": "2^(O(sqrt(log(log(n)))))"
@@ -7735,7 +7975,8 @@ window.ATLAS_DATA = {
      "url": "https://arxiv.org/html/1705.04840v2#S1.Thmtheorem1"
     }
    ],
-   "status": "pending"
+   "comments": "for d = O(log^(1/5) log n)",
+   "status": "approved"
   },
   {
    "id": "lll-fg17-deterministic",
@@ -7789,7 +8030,7 @@ window.ATLAS_DATA = {
      "url": "https://arxiv.org/html/1705.04840v2#S3.Thmtheorem1"
     }
    ],
-   "status": "pending"
+   "status": "approved"
   },
   {
    "id": "lll-ghk18-deterministic",
@@ -7843,7 +8084,7 @@ window.ATLAS_DATA = {
     }
    ],
    "comments": "case i = 1 of exp⁽ⁱ⁾(O(log d + √(log⁽ⁱ⁺¹⁾ n))), any i ≥ 1",
-   "status": "pending"
+   "status": "approved"
   },
   {
    "id": "mm-fischer17-rounding",
@@ -8228,6 +8469,41 @@ window.ATLAS_DATA = {
      "url": "https://arxiv.org/html/1908.06270v2#S1.Thmtheorem4"
     }
    ],
+   "status": "approved"
+  },
+  {
+   "id": "lll-rg20-shattering",
+   "title": "Shattering, then derandomized Moser–Tardos",
+   "problem": "lll",
+   "criterion": {
+    "class": "polynomial",
+    "latex": "c p d^{8} \\leq 1"
+   },
+   "bound": "upper",
+   "model": "LOCAL",
+   "randomness": "randomized",
+   "graph_class": "general",
+   "runtime": {
+    "latex": "\\mathcal{O}(d^{2}) + \\mathrm{poly}(\\log \\log n)",
+    "expr": "O(Delta^2) + poly(log(log(n)))"
+   },
+   "year": 2019,
+   "sources": [
+    {
+     "paper": "rg20",
+     "reference": "Corollary 3.9",
+     "url": "https://arxiv.org/html/1907.10937v2#S3.Thmtheorem9"
+    },
+    {
+     "paper": "fg17",
+     "reference": "Lemma 3.2",
+     "url": "https://arxiv.org/html/1705.04840v2#S3.Thmtheorem2"
+    },
+    {
+     "paper": "gkm17"
+    }
+   ],
+   "comments": "some constant c",
    "status": "approved"
   },
   {
@@ -9086,14 +9362,14 @@ window.ATLAS_DATA = {
    "problem": "lll",
    "criterion": {
     "class": "exponential",
-    "latex": "p \\leq d^{-c},\\ p \\leq 2^{-d / \\log^{\\mathcal{O}(1)} \\log n}"
+    "latex": "p \\leq d^{-c},\\ p \\leq 2^{-d / \\mathrm{poly}(\\log \\log n)}"
    },
    "bound": "upper",
    "model": "LOCAL",
    "randomness": "randomized",
    "graph_class": "general",
    "runtime": {
-    "latex": "\\log^{\\mathcal{O}(1)} \\log n",
+    "latex": "\\mathrm{poly}(\\log \\log n)",
     "expr": "poly(log(log(n)))"
    },
    "year": 2022,
@@ -9105,7 +9381,7 @@ window.ATLAS_DATA = {
     }
    ],
    "comments": "some constant c",
-   "status": "pending"
+   "status": "approved"
   },
   {
    "id": "lll-davies23-polynomial",
@@ -9120,7 +9396,7 @@ window.ATLAS_DATA = {
    "randomness": "randomized",
    "graph_class": "general",
    "runtime": {
-    "latex": "\\mathcal{O}(d / \\log d + \\log^{\\mathcal{O}(1)} \\log n)",
+    "latex": "\\mathcal{O}(d / \\log d) + \\mathrm{poly}(\\log \\log n)",
     "expr": "O(Delta / log(Delta)) + poly(log(log(n)))"
    },
    "year": 2022,
@@ -9132,7 +9408,7 @@ window.ATLAS_DATA = {
     }
    ],
    "comments": "some constant c; Theorem 2 trades the criterion for the runtime",
-   "status": "pending"
+   "status": "approved"
   },
   {
    "id": "mis-fggkr22-local-rounding",
@@ -10417,6 +10693,32 @@ window.ATLAS_DATA = {
    "status": "approved"
   },
   {
+   "id": "lll-fghmn26-polyloglog",
+   "title": "LLL exponent amplification",
+   "problem": "lll",
+   "criterion": {
+    "class": "polynomial",
+    "latex": "p d^{1000} < 1"
+   },
+   "bound": "upper",
+   "model": "LOCAL",
+   "randomness": "randomized",
+   "graph_class": "general",
+   "runtime": {
+    "latex": "\\mathrm{poly}(\\log \\log n)",
+    "expr": "poly(log(log(n)))"
+   },
+   "year": 2026,
+   "sources": [
+    {
+     "paper": "fghmn26",
+     "reference": "Theorem 1.1"
+    }
+   ],
+   "comments": "exponents not optimized",
+   "status": "approved"
+  },
+  {
    "id": "mis-lb-ks26",
    "title": "Round elimination on a non-treelike instance",
    "problem": "mis",
@@ -11112,7 +11414,7 @@ window.ATLAS_DATA = {
     }
    ],
    "comments": "oriented cycle; f(2) + 1 random colors, then reduced to 3",
-   "status": "pending"
+   "status": "approved"
   },
   {
    "id": "edge-coloring-to-vertex-coloring-line-graph",
@@ -11350,7 +11652,7 @@ window.ATLAS_DATA = {
     }
    ],
    "comments": "random orientation; a node of degree k is a sink with probability 2^-k",
-   "status": "pending"
+   "status": "approved"
   },
   {
    "id": "lll-to-network-decomposition-square",
@@ -11392,7 +11694,7 @@ window.ATLAS_DATA = {
     }
    ],
    "comments": "of the dependency graph; weak diameter suffices",
-   "status": "pending"
+   "status": "approved"
   }
  ],
  "authors": {
@@ -11422,6 +11724,7 @@ window.ATLAS_DATA = {
   "faour-salwa": "Salwa Faour",
   "fischer-manuela": "Manuela Fischer",
   "fischer-orr": "Orr Fischer",
+  "flin-maxime": "Maxime Flin",
   "fraigniaud-pierre": "Pierre Fraigniaud",
   "fuchs-marc": "Marc Fuchs",
   "gfeller-beat": "Beat Gfeller",

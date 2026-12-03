@@ -42,6 +42,7 @@ def main():
             # Author ids are "lastname-firstname", so they sort the bibliography by surname.
             "sort_key": " ".join(p["authors"]) + f" {versions[0]['year']}",
             "public_url": p.get("public_url"),
+            "links": p.get("links", []),
             "versions": [{
                 "type": v["type"],
                 "venue": venues[v["venue"]].get("short_name", venues[v["venue"]]["name"]),

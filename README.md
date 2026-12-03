@@ -78,7 +78,8 @@ Conventions:
   instead of `paper`; it is not listed in the bibliography. `ai_generated: true` marks an AI-generated document,
   and the site shows a warning next to it.
 - `public_url` on a paper points to a freely accessible version (preferably arXiv) and is left out if none is
-  known.
+  known. Other links that are not a version of the paper, such as the conference a paper was submitted to, go in
+  `links` as a `name` (the link text) and a `url`.
 - `status` of a result or reduction is `approved`, `pending` (not yet reviewed) or `rejected`. The site only
   shows approved entries; the others are bundled only for review (see below).
 

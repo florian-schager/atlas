@@ -1,5 +1,5 @@
 id: lll-cps14-sublogarithmic
-title: Resampling and dangerous components
+title: Sublogarithmic resampling algorithm for exponential criterion
 problem: lll
 criterion:
   class: exponential
@@ -15,5 +15,5 @@ year: 2014
 sources:
 - paper: cps14
   reference: Corollary 3.13
-comments: z = 4ep·2^d·d⁴; proof deferred to the full version
-status: pending
+comments: z = 4ep·2^d·d⁴
+status: approved

@@ -15,5 +15,8 @@ year: 2015
 sources:
 - paper: ghaffari16
   reference: Section 1.3 (C6)
-comments: improves the weak MIS of [[lll-cps14-weak-mis]]
-status: pending
+  url: https://arxiv.org/html/1506.05093v2#S1.SS3
+- paper: cps14
+  reference: Corollary 3.8
+comments: O(log d)-round weak MIS algorithm
+status: approved

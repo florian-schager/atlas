@@ -16,4 +16,4 @@ sources:
 - paper: cps14
   reference: Corollary 3.8
 comments: a weak MIS in O(log² d) rounds per resampling round
-status: pending
+status: approved

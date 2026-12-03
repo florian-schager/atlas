@@ -13,8 +13,12 @@ POST /api/papers/<id>    -> body: the paper as JSON (same fields as data/papers/
 POST /api/results/<id>   -> the same for a result: checked against schema/result.schema.json, the
                             existing papers and the year of the earliest source, then written to
                             data/results/<id>.yaml.
+POST /api/reductions/<id> -> the same for a reduction: checked against schema/reduction.schema.json, the
+                            existing papers and the year of the earliest source, then written to
+                            data/reductions/<id>.yaml.
 
-Only existing entries can be edited (id and problem stay), and the server only listens on localhost.
+Only existing entries can be edited (the id stays, and a result's problem too), and the server only listens on
+localhost.
 """
 import json
 import re
@@ -34,10 +38,14 @@ ROOT = Path(__file__).resolve().parent.parent
 SITE = ROOT / "site"
 PAPER_SCHEMA = json.loads((ROOT / "schema" / "paper.schema.json").read_text(encoding="utf-8"))
 RESULT_SCHEMA = json.loads((ROOT / "schema" / "result.schema.json").read_text(encoding="utf-8"))
-FIELD_ORDER = ["id", "label", "title", "authors", "public_url", "versions"]
+REDUCTION_SCHEMA = json.loads((ROOT / "schema" / "reduction.schema.json").read_text(encoding="utf-8"))
+FIELD_ORDER = ["id", "label", "title", "authors", "public_url", "links", "versions"]
 VERSION_ORDER = ["type", "venue", "year", "title", "doi", "arxiv", "url"]
 RESULT_ORDER = list(RESULT_SCHEMA["properties"])          # id, title, problem, ... status
 SOURCE_ORDER = ["paper", "name", "reference", "url", "ai_generated"]
+REDUCTION_ORDER = list(REDUCTION_SCHEMA["properties"])    # id, title, from, to, ... status
+SIDE_ORDER = ["problem", "colors", "criterion"]
+INSTANCE_ORDER = ["graph", "n", "Delta"]
 
 # Front-end files whose content hashes build_site.stamp_assets writes into the pages (data.js is its output).
 STAMPED_ASSETS = ("asymptotics.js", "app.js", "style.css", "favicon.svg")
@@ -106,6 +114,43 @@ def clean_result(result):
     return out
 
 
+def clean_reduction(reduction):
+    """Drop empty optional fields and put the keys in schema order (also inside from, to and instance)."""
+    out = {k: reduction[k] for k in REDUCTION_ORDER if reduction.get(k) not in (None, "", [], {})}
+    for side in ("from", "to"):
+        if isinstance(out.get(side), dict):
+            out[side] = {k: out[side][k] for k in SIDE_ORDER if out[side].get(k) not in (None, "", {})}
+    if isinstance(out.get("instance"), dict):
+        out["instance"] = {k: out["instance"][k] for k in INSTANCE_ORDER if k in out["instance"]}
+    if "sources" in out:
+        out["sources"] = [{k: s[k] for k in SOURCE_ORDER if s.get(k) not in (None, "")} for s in out["sources"]]
+    return out
+
+
+def source_years(entry, errors):
+    """Earliest publication year of each paper source of an entry; unknown papers are reported in errors."""
+    papers = load("papers")
+    years = []
+    for s in entry.get("sources", []):
+        if "name" in s:
+            continue   # a document that is not a paper (see the schemas)
+        if s.get("paper") not in papers:
+            errors.append(f"unknown paper '{s.get('paper')}'")
+        else:
+            years.append(min(v["year"] for v in papers[s["paper"]]["versions"]))
+    return years
+
+
+def check_reduction(reduction, rid):
+    errors = schema_errors(REDUCTION_SCHEMA, reduction)
+    if reduction.get("id") != rid:
+        errors.append(f"id must stay '{rid}'")
+    years = source_years(reduction, errors)
+    if years and isinstance(reduction.get("year"), int) and reduction["year"] < min(years):
+        errors.append(f"year {reduction['year']} is before all of its sources ({min(years)})")
+    return errors
+
+
 def check_result(result, rid, current):
     errors = schema_errors(RESULT_SCHEMA, result)
     if result.get("id") != rid:
@@ -118,15 +163,7 @@ def check_result(result, rid, current):
         errors.append("network decomposition results need colors and diameter")
     if result.get("problem") == "degree-splitting" and not ("discrepancy" in result and "variant" in result):
         errors.append("degree splitting results need a discrepancy and a variant")
-    papers = load("papers")
-    years = []
-    for s in result.get("sources", []):
-        if "name" in s:
-            continue   # a document that is not a paper (see the result schema)
-        if s.get("paper") not in papers:
-            errors.append(f"unknown paper '{s.get('paper')}'")
-        else:
-            years.append(min(v["year"] for v in papers[s["paper"]]["versions"]))
+    years = source_years(result, errors)
     if years and isinstance(result.get("year"), int) and result["year"] < min(years):
         errors.append(f"year {result['year']} is before all of its sources ({min(years)})")
     return errors
@@ -170,10 +207,29 @@ class Handler(SimpleHTTPRequestHandler):
         rebuild(force=True)
         return self._json(200, {"saved": f"data/results/{rid}.yaml"})
 
+    def _save_reduction(self, rid):
+        target = ROOT / "data" / "reductions" / f"{rid}.yaml"
+        if not target.exists():
+            return self._json(404, {"errors": [f"no reduction '{rid}'"]})
+        try:
+            reduction = clean_reduction(self._body())
+        except (ValueError, AttributeError, TypeError) as e:
+            return self._json(400, {"errors": [f"invalid request: {e}"]})
+        errors = check_reduction(reduction, rid)
+        if errors:
+            return self._json(400, {"errors": errors})
+        target.write_text(yaml.safe_dump(reduction, allow_unicode=True, sort_keys=False, width=1000),
+                          encoding="utf-8", newline="\n")
+        rebuild(force=True)
+        return self._json(200, {"saved": f"data/reductions/{rid}.yaml"})
+
     def do_POST(self):
         m = re.fullmatch(r"/api/results/([a-z0-9]+(?:-[a-z0-9]+)*)", self.path)
         if m:
             return self._save_result(m.group(1))
+        m = re.fullmatch(r"/api/reductions/([a-z0-9]+(?:-[a-z0-9]+)*)", self.path)
+        if m:
+            return self._save_reduction(m.group(1))
         m = re.fullmatch(r"/api/papers/([a-z0-9]+(?:-[a-z0-9]+)*)", self.path)
         if not m:
             return self._json(404, {"errors": ["unknown endpoint"]})

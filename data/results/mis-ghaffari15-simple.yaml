@@ -1,0 +1,17 @@
+id: mis-ghaffari15-simple
+title: Simple MIS via desire levels
+problem: mis
+bound: upper
+model: LOCAL
+randomness: randomized
+graph_class: general
+runtime:
+  latex: \mathcal{O}(\log n)
+  expr: O(log(n))
+year: 2015
+sources:
+- paper: ghaffari16
+  reference: Theorem 1.1
+  url: https://arxiv.org/html/1506.05093v2#S1.Thmtheorem1
+comments: node v decides within O(log deg(v) + log 1/ε) rounds w.p. 1 − ε
+status: approved
